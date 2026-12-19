@@ -1,25 +1,47 @@
-# Madar Timepieces — final watch conversion
+# Madar Timepieces
 
-60 educational watches, four collections of 15: classic, automatic, dress and sport. Arabic/English, JOD, light/dark controls, wishlist, comparison, email sharing, coupons and native nopCommerce checkout retained.
+## What the store is
+An educational watch boutique on nopCommerce 5.00.2 (.NET 10, ASP.NET Core MVC, SQL Server) with its own theme, `Themes/Madar`. 60 illustrative watches in four collections of 15, Arabic and English, JOD, light and dark.
 
-## Original 3D experience
-The local Three.js model is an original procedural, illustrative Madar watch. Drag rotates it; page scrolling changes its angle. Pause and reduced-motion controls are supported, with a static fallback for unavailable WebGL. This is not a Cartier model or an exact reproduction of its website animation. Cartier reference could not be inspected directly. No Cartier branding or models are distributed.
+## Design reference
+The Cartier "Roadster" universe page was inspected live at 1440x900 and 375x812. Madar follows its section order and interaction types with its own name, copy, fonts, imagery and 3D model; no Cartier asset is included. Page heights are within about 5% of the reference at both sizes.
 
-60 catalog images were rendered independently from this model with variant case, dial and strap colors. They illustrate educational products rather than commercial certified timepieces. Editorial photography: https://images.unsplash.com/photo-1524805444758-089113d48a6d and https://images.unsplash.com/photo-1523275335684-37898b6baf30 . Three.js MIT license is included beside the local module.
+Deliberate differences:
+- Ivory and burgundy palette instead of white and black; the hero closes into a circle.
+- Gallery and films are renders of Madar's model, not lifestyle or workshop photography.
+- The film is an exploded-view render with a pause control, not a filmed video with sound.
+- Store functions the brief requires are added: collections, cart/compare/wishlist on cards, concierge, offers, services.
+- No social links or boutique finder.
 
-## Verification
-- .NET build: zero warnings and errors.
-- 60 product pages: HTTP 200.
-- 48 page/viewport/language combinations sampled; no horizontal overflow.
-- Wishlist images checked after decoding: no broken images.
-- Original 3D canvas ready; drag changed pixels; pause state toggled.
-- Watch AI query returned HTTP 200 and 3 recommendations under 200 JOD.
-- CliQ demo order 11 completed; remains a non-paid simulated transfer.
-- PayPal Sandbox integration preserved. Currency suite passed 100,000 rounding/round-trip cases. Previous completed Sandbox capture was order 7; a new PayPal buyer capture was not repeated in this watch conversion.
-- Six editable PowerPoint slides with Arabic notes passed structural/layout and re-import checks.
+## Where things live
+| Area | File |
+|---|---|
+| Home page | `Themes/Madar/Views/Home/Index.cshtml` |
+| Header, footer | `Themes/Madar/Views/Shared/` |
+| Styles | `Themes/Madar/Content/css/maison.css`, `concierge.css` |
+| Behaviour | `Content/maison.js` (page), `watch-stage.js` + `watch-model.js` (3D), `chat.js` (concierge) |
+| Concierge API | `Controllers/MadarAssistantController.cs`, `MadarSpeechController.cs` |
+| Catalogue | `store-data/catalog.json`, `store-data/images/`, `tools/Apply-MadarCatalog.ps1` |
+| Render studio | `tools/studio/` |
 
-## Restore and run
-Restore MadarAutoStore.bak to a local SQL Server database and configure App_Data/appsettings.json using the included example. Build using Setup-Madar.ps1; run tools/Start-Madar.ps1. Restore is the preferred installation path for this finished catalog. Do not rerun the historical auto-parts seed script Initialize-Madar.ps1.
-PayPal client/secret and email passwords are removed from the delivery database. Configure your own Sandbox credentials to repeat PayPal tests; never use a real card. Ollama embeddinggemma:300m is required for semantic recommendations. Voice input requires browser support and user permission.
+## 3D, video and images
+- Real-time 3D: the "Find your Madar" configurator only (Three.js, procedural model). Drag, arrow keys, pause; reduced motion shows a still frame; without WebGL a still image is shown.
+- Pre-rendered: hero and film videos, scroll image sequences, product photos.
+- Product images are illustrative renders, not photographs of manufactured watches.
 
-Historical product URLs are retained for backwards compatibility; current visible names and SKUs are watches.
+## Database changes made by `Apply-MadarCatalog.ps1`
+Product text, slugs (old ones redirect), pictures, five filterable specifications, collection text and images, two topics, JOD format, thumbnail sizes (800/1000 px), and nopCommerce's two sample air shipping methods hidden through shipping restrictions (undo in Admin > Configuration > Shipping > Restrictions). Customers, orders, carts, wishlists and plugin settings are not touched.
+
+The local database also holds test data from 19 December: CliQ order #12 (pending, unpaid) and guest cart, wishlist and comparison rows.
+
+## Payments, coupons, shipping
+- CliQ Demo: simulated manual transfer; orders stay unpaid.
+- PayPal Commerce: Sandbox only, settlement in USD at a fixed educational rate of 1 USD = 0.709 JOD. PayPal's own buttons include "Debit or Credit Card": sandbox test cards only, never a real card.
+- MADAR10 (10%) and MADAR5 (5 JOD) do not stack; the larger applies.
+- Delivery 3 JOD, free from 100 JOD.
+
+## Backups
+Pre-redesign database and source, and the previous package, are kept locally in `backups-20261219-1931`.
+
+
+Run and restore instructions: `docs/Madar/START-HERE.md`. Test results: `docs/Madar/Madar-verification-report.md`.

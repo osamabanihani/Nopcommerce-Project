@@ -1,545 +1,2585 @@
 {
-  "status": "Educational watch catalog. Illustrative specifications, prices and stock.",
-  "products": [
+ "status": "Educational watch catalog. Illustrative specifications, prices and stock.",
+ "products": [
+  {
+   "sku": "MAD-WATCH-001",
+   "category": "classic-watches",
+   "name": "Madar Classic 01",
+   "nameAr": "مدار الكلاسيكية 01",
+   "price": 65.0,
+   "descriptionEn": "<p>Classic collection watch with a 40 mm case in a stainless-steel finish, an ivory dial and a brown leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل فولاذي قطره 40 مم، وميناء عاجي، وسوار جلد بني. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, ivory dial, brown leather strap.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء عاجي، سوار جلد بني.",
+   "specs": [
     {
-      "sku": "MAD-WATCH-001",
-      "category": "classic-watches",
-      "name": "Madar Classic 01",
-      "nameAr": "مدار الساعات الكلاسيكية 01",
-      "price": 65.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
     },
     {
-      "sku": "MAD-WATCH-002",
-      "category": "classic-watches",
-      "name": "Madar Classic 02",
-      "nameAr": "مدار الساعات الكلاسيكية 02",
-      "price": 82.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
     },
     {
-      "sku": "MAD-WATCH-003",
-      "category": "classic-watches",
-      "name": "Madar Classic 03",
-      "nameAr": "مدار الساعات الكلاسيكية 03",
-      "price": 100.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Ivory",
+     "valueAr": "عاجي"
     },
     {
-      "sku": "MAD-WATCH-004",
-      "category": "classic-watches",
-      "name": "Madar Classic 04",
-      "nameAr": "مدار الساعات الكلاسيكية 04",
-      "price": 117.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Brown leather strap",
+     "valueAr": "سوار جلد بني"
     },
     {
-      "sku": "MAD-WATCH-005",
-      "category": "classic-watches",
-      "name": "Madar Classic 05",
-      "nameAr": "مدار الساعات الكلاسيكية 05",
-      "price": 135.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-006",
-      "category": "classic-watches",
-      "name": "Madar Classic 06",
-      "nameAr": "مدار الساعات الكلاسيكية 06",
-      "price": 152.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-007",
-      "category": "classic-watches",
-      "name": "Madar Classic 07",
-      "nameAr": "مدار الساعات الكلاسيكية 07",
-      "price": 170.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-008",
-      "category": "classic-watches",
-      "name": "Madar Classic 08",
-      "nameAr": "مدار الساعات الكلاسيكية 08",
-      "price": 187.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-009",
-      "category": "classic-watches",
-      "name": "Madar Classic 09",
-      "nameAr": "مدار الساعات الكلاسيكية 09",
-      "price": 205.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-010",
-      "category": "classic-watches",
-      "name": "Madar Classic 10",
-      "nameAr": "مدار الساعات الكلاسيكية 10",
-      "price": 222.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-011",
-      "category": "classic-watches",
-      "name": "Madar Classic 11",
-      "nameAr": "مدار الساعات الكلاسيكية 11",
-      "price": 240.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-012",
-      "category": "classic-watches",
-      "name": "Madar Classic 12",
-      "nameAr": "مدار الساعات الكلاسيكية 12",
-      "price": 257.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-013",
-      "category": "classic-watches",
-      "name": "Madar Classic 13",
-      "nameAr": "مدار الساعات الكلاسيكية 13",
-      "price": 275.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-014",
-      "category": "classic-watches",
-      "name": "Madar Classic 14",
-      "nameAr": "مدار الساعات الكلاسيكية 14",
-      "price": 292.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-015",
-      "category": "classic-watches",
-      "name": "Madar Classic 15",
-      "nameAr": "مدار الساعات الكلاسيكية 15",
-      "price": 310.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-016",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 01",
-      "nameAr": "مدار الساعات الأوتوماتيكية 01",
-      "price": 155.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-017",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 02",
-      "nameAr": "مدار الساعات الأوتوماتيكية 02",
-      "price": 172.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-018",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 03",
-      "nameAr": "مدار الساعات الأوتوماتيكية 03",
-      "price": 190.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-019",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 04",
-      "nameAr": "مدار الساعات الأوتوماتيكية 04",
-      "price": 207.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-020",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 05",
-      "nameAr": "مدار الساعات الأوتوماتيكية 05",
-      "price": 225.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-021",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 06",
-      "nameAr": "مدار الساعات الأوتوماتيكية 06",
-      "price": 242.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-022",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 07",
-      "nameAr": "مدار الساعات الأوتوماتيكية 07",
-      "price": 260.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-023",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 08",
-      "nameAr": "مدار الساعات الأوتوماتيكية 08",
-      "price": 277.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-024",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 09",
-      "nameAr": "مدار الساعات الأوتوماتيكية 09",
-      "price": 295.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-025",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 10",
-      "nameAr": "مدار الساعات الأوتوماتيكية 10",
-      "price": 312.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-026",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 11",
-      "nameAr": "مدار الساعات الأوتوماتيكية 11",
-      "price": 330.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-027",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 12",
-      "nameAr": "مدار الساعات الأوتوماتيكية 12",
-      "price": 347.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-028",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 13",
-      "nameAr": "مدار الساعات الأوتوماتيكية 13",
-      "price": 365.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-029",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 14",
-      "nameAr": "مدار الساعات الأوتوماتيكية 14",
-      "price": 382.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-030",
-      "category": "automatic-watches",
-      "name": "Madar Automatic 15",
-      "nameAr": "مدار الساعات الأوتوماتيكية 15",
-      "price": 400.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-031",
-      "category": "dress-watches",
-      "name": "Madar Dress 01",
-      "nameAr": "مدار ساعات المناسبات 01",
-      "price": 245.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-032",
-      "category": "dress-watches",
-      "name": "Madar Dress 02",
-      "nameAr": "مدار ساعات المناسبات 02",
-      "price": 262.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-033",
-      "category": "dress-watches",
-      "name": "Madar Dress 03",
-      "nameAr": "مدار ساعات المناسبات 03",
-      "price": 280.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-034",
-      "category": "dress-watches",
-      "name": "Madar Dress 04",
-      "nameAr": "مدار ساعات المناسبات 04",
-      "price": 297.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-035",
-      "category": "dress-watches",
-      "name": "Madar Dress 05",
-      "nameAr": "مدار ساعات المناسبات 05",
-      "price": 315.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-036",
-      "category": "dress-watches",
-      "name": "Madar Dress 06",
-      "nameAr": "مدار ساعات المناسبات 06",
-      "price": 332.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-037",
-      "category": "dress-watches",
-      "name": "Madar Dress 07",
-      "nameAr": "مدار ساعات المناسبات 07",
-      "price": 350.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-038",
-      "category": "dress-watches",
-      "name": "Madar Dress 08",
-      "nameAr": "مدار ساعات المناسبات 08",
-      "price": 367.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-039",
-      "category": "dress-watches",
-      "name": "Madar Dress 09",
-      "nameAr": "مدار ساعات المناسبات 09",
-      "price": 385.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-040",
-      "category": "dress-watches",
-      "name": "Madar Dress 10",
-      "nameAr": "مدار ساعات المناسبات 10",
-      "price": 402.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-041",
-      "category": "dress-watches",
-      "name": "Madar Dress 11",
-      "nameAr": "مدار ساعات المناسبات 11",
-      "price": 420.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-042",
-      "category": "dress-watches",
-      "name": "Madar Dress 12",
-      "nameAr": "مدار ساعات المناسبات 12",
-      "price": 437.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-043",
-      "category": "dress-watches",
-      "name": "Madar Dress 13",
-      "nameAr": "مدار ساعات المناسبات 13",
-      "price": 455.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-044",
-      "category": "dress-watches",
-      "name": "Madar Dress 14",
-      "nameAr": "مدار ساعات المناسبات 14",
-      "price": 472.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-045",
-      "category": "dress-watches",
-      "name": "Madar Dress 15",
-      "nameAr": "مدار ساعات المناسبات 15",
-      "price": 490.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-046",
-      "category": "sport-watches",
-      "name": "Madar Sport 01",
-      "nameAr": "مدار الساعات الرياضية 01",
-      "price": 335.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-047",
-      "category": "sport-watches",
-      "name": "Madar Sport 02",
-      "nameAr": "مدار الساعات الرياضية 02",
-      "price": 352.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-048",
-      "category": "sport-watches",
-      "name": "Madar Sport 03",
-      "nameAr": "مدار الساعات الرياضية 03",
-      "price": 370.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-049",
-      "category": "sport-watches",
-      "name": "Madar Sport 04",
-      "nameAr": "مدار الساعات الرياضية 04",
-      "price": 387.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-050",
-      "category": "sport-watches",
-      "name": "Madar Sport 05",
-      "nameAr": "مدار الساعات الرياضية 05",
-      "price": 405.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-051",
-      "category": "sport-watches",
-      "name": "Madar Sport 06",
-      "nameAr": "مدار الساعات الرياضية 06",
-      "price": 422.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-052",
-      "category": "sport-watches",
-      "name": "Madar Sport 07",
-      "nameAr": "مدار الساعات الرياضية 07",
-      "price": 440.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-053",
-      "category": "sport-watches",
-      "name": "Madar Sport 08",
-      "nameAr": "مدار الساعات الرياضية 08",
-      "price": 457.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-054",
-      "category": "sport-watches",
-      "name": "Madar Sport 09",
-      "nameAr": "مدار الساعات الرياضية 09",
-      "price": 475.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-055",
-      "category": "sport-watches",
-      "name": "Madar Sport 10",
-      "nameAr": "مدار الساعات الرياضية 10",
-      "price": 492.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-056",
-      "category": "sport-watches",
-      "name": "Madar Sport 11",
-      "nameAr": "مدار الساعات الرياضية 11",
-      "price": 510.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 36 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 36 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-057",
-      "category": "sport-watches",
-      "name": "Madar Sport 12",
-      "nameAr": "مدار الساعات الرياضية 12",
-      "price": 527.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 38 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 38 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-058",
-      "category": "sport-watches",
-      "name": "Madar Sport 13",
-      "nameAr": "مدار الساعات الرياضية 13",
-      "price": 545.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 40 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 40 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-059",
-      "category": "sport-watches",
-      "name": "Madar Sport 14",
-      "nameAr": "مدار الساعات الرياضية 14",
-      "price": 562.5,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 42 mm case, steel bracelet. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 42 مم، سوار فولاذ. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
-    },
-    {
-      "sku": "MAD-WATCH-060",
-      "category": "sport-watches",
-      "name": "Madar Sport 15",
-      "nameAr": "مدار الساعات الرياضية 15",
-      "price": 580.0,
-      "descriptionEn": "Madar demonstration timepiece. Illustrative specification: 44 mm case, leather strap. Educational catalog; specifications, prices and imagery are illustrative. Confirm details before a real purchase.",
-      "descriptionAr": "ساعة مدار للعرض التعليمي. مواصفات توضيحية: هيكل 44 مم، سوار جلد. الأسعار والمواصفات والصور توضيحية وليست عرض بيع معتمدًا."
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
     }
-  ]
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-002",
+   "category": "classic-watches",
+   "name": "Madar Classic 02",
+   "nameAr": "مدار الكلاسيكية 02",
+   "price": 82.5,
+   "descriptionEn": "<p>Classic collection watch with a 38 mm case in a gold-tone finish, an ivory dial and a black leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل بلون ذهبي قطره 38 مم، وميناء عاجي، وسوار جلد أسود. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "38 mm, gold-tone finish, ivory dial, black leather strap.",
+   "shortAr": "قطر 38 مم، هيكل بلون ذهبي، ميناء عاجي، سوار جلد أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "38 mm",
+     "valueAr": "38 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Ivory",
+     "valueAr": "عاجي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black leather strap",
+     "valueAr": "سوار جلد أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-003",
+   "category": "classic-watches",
+   "name": "Madar Classic 03",
+   "nameAr": "مدار الكلاسيكية 03",
+   "price": 100.0,
+   "descriptionEn": "<p>Classic collection watch with a 40 mm case in a stainless-steel finish, a silver dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل فولاذي قطره 40 مم، وميناء فضي، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, silver dial, steel-link bracelet.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء فضي، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Silver",
+     "valueAr": "فضي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-004",
+   "category": "classic-watches",
+   "name": "Madar Classic 04",
+   "nameAr": "مدار الكلاسيكية 04",
+   "price": 117.5,
+   "descriptionEn": "<p>Classic collection watch with a 36 mm case in a rose-gold-tone finish, an ivory dial and a tan leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل بلون ذهبي وردي قطره 36 مم، وميناء عاجي، وسوار جلد عسلي. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "36 mm, rose-gold-tone finish, ivory dial, tan leather strap.",
+   "shortAr": "قطر 36 مم، هيكل بلون ذهبي وردي، ميناء عاجي، سوار جلد عسلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "36 mm",
+     "valueAr": "36 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Ivory",
+     "valueAr": "عاجي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Tan leather strap",
+     "valueAr": "سوار جلد عسلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-005",
+   "category": "classic-watches",
+   "name": "Madar Classic 05",
+   "nameAr": "مدار الكلاسيكية 05",
+   "price": 135.0,
+   "descriptionEn": "<p>Classic collection watch with a 40 mm case in a stainless-steel finish, a navy dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل فولاذي قطره 40 مم، وميناء كحلي، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, navy dial, steel-link bracelet.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء كحلي، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Navy",
+     "valueAr": "كحلي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-006",
+   "category": "classic-watches",
+   "name": "Madar Classic 06",
+   "nameAr": "مدار الكلاسيكية 06",
+   "price": 152.5,
+   "descriptionEn": "<p>Classic collection watch with a 38 mm case in a gold-tone finish, a champagne dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل بلون ذهبي قطره 38 مم، وميناء شمبانيا، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "38 mm, gold-tone finish, champagne dial, steel-link bracelet.",
+   "shortAr": "قطر 38 مم، هيكل بلون ذهبي، ميناء شمبانيا، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "38 mm",
+     "valueAr": "38 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Champagne",
+     "valueAr": "شمبانيا"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-007",
+   "category": "classic-watches",
+   "name": "Madar Classic 07",
+   "nameAr": "مدار الكلاسيكية 07",
+   "price": 170.0,
+   "descriptionEn": "<p>Classic collection watch with a 40 mm case in a stainless-steel finish, a black dial and a black leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل فولاذي قطره 40 مم، وميناء أسود، وسوار جلد أسود. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, black dial, black leather strap.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء أسود، سوار جلد أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black leather strap",
+     "valueAr": "سوار جلد أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-008",
+   "category": "classic-watches",
+   "name": "Madar Classic 08",
+   "nameAr": "مدار الكلاسيكية 08",
+   "price": 187.5,
+   "descriptionEn": "<p>Classic collection watch with a 36 mm case in a rose-gold-tone finish, a silver dial and a burgundy leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل بلون ذهبي وردي قطره 36 مم، وميناء فضي، وسوار جلد خمري. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "36 mm, rose-gold-tone finish, silver dial, burgundy leather strap.",
+   "shortAr": "قطر 36 مم، هيكل بلون ذهبي وردي، ميناء فضي، سوار جلد خمري.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "36 mm",
+     "valueAr": "36 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Silver",
+     "valueAr": "فضي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Burgundy leather strap",
+     "valueAr": "سوار جلد خمري"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-009",
+   "category": "classic-watches",
+   "name": "Madar Classic 09",
+   "nameAr": "مدار الكلاسيكية 09",
+   "price": 205.0,
+   "descriptionEn": "<p>Classic collection watch with a 40 mm case in a gold-tone finish, a black dial and a brown leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل بلون ذهبي قطره 40 مم، وميناء أسود، وسوار جلد بني. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, gold-tone finish, black dial, brown leather strap.",
+   "shortAr": "قطر 40 مم، هيكل بلون ذهبي، ميناء أسود، سوار جلد بني.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Brown leather strap",
+     "valueAr": "سوار جلد بني"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-010",
+   "category": "classic-watches",
+   "name": "Madar Classic 10",
+   "nameAr": "مدار الكلاسيكية 10",
+   "price": 222.5,
+   "descriptionEn": "<p>Classic collection watch with a 38 mm case in a stainless-steel finish, an ivory dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل فولاذي قطره 38 مم، وميناء عاجي، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "38 mm, stainless-steel finish, ivory dial, steel-link bracelet.",
+   "shortAr": "قطر 38 مم، هيكل فولاذي، ميناء عاجي، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "38 mm",
+     "valueAr": "38 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Ivory",
+     "valueAr": "عاجي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-011",
+   "category": "classic-watches",
+   "name": "Madar Classic 11",
+   "nameAr": "مدار الكلاسيكية 11",
+   "price": 240.0,
+   "descriptionEn": "<p>Classic collection watch with a 40 mm case in a stainless-steel finish, a navy dial and a navy leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل فولاذي قطره 40 مم، وميناء كحلي، وسوار جلد كحلي. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, navy dial, navy leather strap.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء كحلي، سوار جلد كحلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Navy",
+     "valueAr": "كحلي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Navy leather strap",
+     "valueAr": "سوار جلد كحلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-012",
+   "category": "classic-watches",
+   "name": "Madar Classic 12",
+   "nameAr": "مدار الكلاسيكية 12",
+   "price": 257.5,
+   "descriptionEn": "<p>Classic collection watch with a 36 mm case in a rose-gold-tone finish, a champagne dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل بلون ذهبي وردي قطره 36 مم، وميناء شمبانيا، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "36 mm, rose-gold-tone finish, champagne dial, steel-link bracelet.",
+   "shortAr": "قطر 36 مم، هيكل بلون ذهبي وردي، ميناء شمبانيا، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "36 mm",
+     "valueAr": "36 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Champagne",
+     "valueAr": "شمبانيا"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-013",
+   "category": "classic-watches",
+   "name": "Madar Classic 13",
+   "nameAr": "مدار الكلاسيكية 13",
+   "price": 275.0,
+   "descriptionEn": "<p>Classic collection watch with a 40 mm case in a gold-tone finish, an ivory dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل بلون ذهبي قطره 40 مم، وميناء عاجي، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, gold-tone finish, ivory dial, steel-link bracelet.",
+   "shortAr": "قطر 40 مم، هيكل بلون ذهبي، ميناء عاجي، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Ivory",
+     "valueAr": "عاجي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-014",
+   "category": "classic-watches",
+   "name": "Madar Classic 14",
+   "nameAr": "مدار الكلاسيكية 14",
+   "price": 292.5,
+   "descriptionEn": "<p>Classic collection watch with a 38 mm case in a stainless-steel finish, a silver dial and a tan leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل فولاذي قطره 38 مم، وميناء فضي، وسوار جلد عسلي. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "38 mm, stainless-steel finish, silver dial, tan leather strap.",
+   "shortAr": "قطر 38 مم، هيكل فولاذي، ميناء فضي، سوار جلد عسلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "38 mm",
+     "valueAr": "38 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Silver",
+     "valueAr": "فضي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Tan leather strap",
+     "valueAr": "سوار جلد عسلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-015",
+   "category": "classic-watches",
+   "name": "Madar Classic 15",
+   "nameAr": "مدار الكلاسيكية 15",
+   "price": 310.0,
+   "descriptionEn": "<p>Classic collection watch with a 40 mm case in a rose-gold-tone finish, a black dial and a black leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الكلاسيكية بهيكل بلون ذهبي وردي قطره 40 مم، وميناء أسود، وسوار جلد أسود. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, rose-gold-tone finish, black dial, black leather strap.",
+   "shortAr": "قطر 40 مم، هيكل بلون ذهبي وردي، ميناء أسود، سوار جلد أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black leather strap",
+     "valueAr": "سوار جلد أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-016",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 01",
+   "nameAr": "مدار الأوتوماتيكية 01",
+   "price": 155.0,
+   "descriptionEn": "<p>Automatic collection watch with a 42 mm case in a stainless-steel finish, a black dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل فولاذي قطره 42 مم، وميناء أسود، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "42 mm, stainless-steel finish, black dial, steel-link bracelet.",
+   "shortAr": "قطر 42 مم، هيكل فولاذي، ميناء أسود، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "42 mm",
+     "valueAr": "42 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-017",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 02",
+   "nameAr": "مدار الأوتوماتيكية 02",
+   "price": 172.5,
+   "descriptionEn": "<p>Automatic collection watch with a 40 mm case in a stainless-steel finish, a navy dial and a navy leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل فولاذي قطره 40 مم، وميناء كحلي، وسوار جلد كحلي. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, navy dial, navy leather strap.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء كحلي، سوار جلد كحلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Navy",
+     "valueAr": "كحلي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Navy leather strap",
+     "valueAr": "سوار جلد كحلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-018",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 03",
+   "nameAr": "مدار الأوتوماتيكية 03",
+   "price": 190.0,
+   "descriptionEn": "<p>Automatic collection watch with a 40 mm case in a rose-gold-tone finish, a silver dial and a brown leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل بلون ذهبي وردي قطره 40 مم، وميناء فضي، وسوار جلد بني. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, rose-gold-tone finish, silver dial, brown leather strap.",
+   "shortAr": "قطر 40 مم، هيكل بلون ذهبي وردي، ميناء فضي، سوار جلد بني.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Silver",
+     "valueAr": "فضي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Brown leather strap",
+     "valueAr": "سوار جلد بني"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-019",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 04",
+   "nameAr": "مدار الأوتوماتيكية 04",
+   "price": 207.5,
+   "descriptionEn": "<p>Automatic collection watch with a 42 mm case in a stainless-steel finish, a green dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل فولاذي قطره 42 مم، وميناء أخضر، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "42 mm, stainless-steel finish, green dial, steel-link bracelet.",
+   "shortAr": "قطر 42 مم، هيكل فولاذي، ميناء أخضر، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "42 mm",
+     "valueAr": "42 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Green",
+     "valueAr": "أخضر"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-020",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 05",
+   "nameAr": "مدار الأوتوماتيكية 05",
+   "price": 225.0,
+   "descriptionEn": "<p>Automatic collection watch with a 42 mm case in a black finish, a slate grey dial and a black leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل أسود قطره 42 مم، وميناء رمادي، وسوار جلد أسود. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "42 mm, black finish, slate grey dial, black leather strap.",
+   "shortAr": "قطر 42 مم، هيكل أسود، ميناء رمادي، سوار جلد أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "42 mm",
+     "valueAr": "42 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Black finish",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Slate grey",
+     "valueAr": "رمادي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black leather strap",
+     "valueAr": "سوار جلد أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-021",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 06",
+   "nameAr": "مدار الأوتوماتيكية 06",
+   "price": 242.5,
+   "descriptionEn": "<p>Automatic collection watch with a 39 mm case in a gold-tone finish, an ivory dial and a brown leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل بلون ذهبي قطره 39 مم، وميناء عاجي، وسوار جلد بني. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "39 mm, gold-tone finish, ivory dial, brown leather strap.",
+   "shortAr": "قطر 39 مم، هيكل بلون ذهبي، ميناء عاجي، سوار جلد بني.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "39 mm",
+     "valueAr": "39 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Ivory",
+     "valueAr": "عاجي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Brown leather strap",
+     "valueAr": "سوار جلد بني"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-022",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 07",
+   "nameAr": "مدار الأوتوماتيكية 07",
+   "price": 260.0,
+   "descriptionEn": "<p>Automatic collection watch with a 40 mm case in a stainless-steel finish, a silver dial and a black leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل فولاذي قطره 40 مم، وميناء فضي، وسوار جلد أسود. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, silver dial, black leather strap.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء فضي، سوار جلد أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Silver",
+     "valueAr": "فضي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black leather strap",
+     "valueAr": "سوار جلد أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-023",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 08",
+   "nameAr": "مدار الأوتوماتيكية 08",
+   "price": 277.5,
+   "descriptionEn": "<p>Automatic collection watch with a 40 mm case in a stainless-steel finish, a slate grey dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل فولاذي قطره 40 مم، وميناء رمادي، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, slate grey dial, steel-link bracelet.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء رمادي، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Slate grey",
+     "valueAr": "رمادي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-024",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 09",
+   "nameAr": "مدار الأوتوماتيكية 09",
+   "price": 295.0,
+   "descriptionEn": "<p>Automatic collection watch with a 40 mm case in a gold-tone finish, a green dial and a green leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل بلون ذهبي قطره 40 مم، وميناء أخضر، وسوار جلد أخضر. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, gold-tone finish, green dial, green leather strap.",
+   "shortAr": "قطر 40 مم، هيكل بلون ذهبي، ميناء أخضر، سوار جلد أخضر.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Green",
+     "valueAr": "أخضر"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Green leather strap",
+     "valueAr": "سوار جلد أخضر"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-025",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 10",
+   "nameAr": "مدار الأوتوماتيكية 10",
+   "price": 312.5,
+   "descriptionEn": "<p>Automatic collection watch with a 42 mm case in a black finish, a black dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل أسود قطره 42 مم، وميناء أسود، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "42 mm, black finish, black dial, steel-link bracelet.",
+   "shortAr": "قطر 42 مم، هيكل أسود، ميناء أسود، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "42 mm",
+     "valueAr": "42 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Black finish",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-026",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 11",
+   "nameAr": "مدار الأوتوماتيكية 11",
+   "price": 330.0,
+   "descriptionEn": "<p>Automatic collection watch with a 39 mm case in a rose-gold-tone finish, a navy dial and a navy leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل بلون ذهبي وردي قطره 39 مم، وميناء كحلي، وسوار جلد كحلي. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "39 mm, rose-gold-tone finish, navy dial, navy leather strap.",
+   "shortAr": "قطر 39 مم، هيكل بلون ذهبي وردي، ميناء كحلي، سوار جلد كحلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "39 mm",
+     "valueAr": "39 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Navy",
+     "valueAr": "كحلي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Navy leather strap",
+     "valueAr": "سوار جلد كحلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-027",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 12",
+   "nameAr": "مدار الأوتوماتيكية 12",
+   "price": 347.5,
+   "descriptionEn": "<p>Automatic collection watch with a 40 mm case in a stainless-steel finish, an ivory dial and a tan leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل فولاذي قطره 40 مم، وميناء عاجي، وسوار جلد عسلي. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, ivory dial, tan leather strap.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء عاجي، سوار جلد عسلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Ivory",
+     "valueAr": "عاجي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Tan leather strap",
+     "valueAr": "سوار جلد عسلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-028",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 13",
+   "nameAr": "مدار الأوتوماتيكية 13",
+   "price": 365.0,
+   "descriptionEn": "<p>Automatic collection watch with a 42 mm case in a gold-tone finish, a black dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل بلون ذهبي قطره 42 مم، وميناء أسود، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "42 mm, gold-tone finish, black dial, steel-link bracelet.",
+   "shortAr": "قطر 42 مم، هيكل بلون ذهبي، ميناء أسود، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "42 mm",
+     "valueAr": "42 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-029",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 14",
+   "nameAr": "مدار الأوتوماتيكية 14",
+   "price": 382.5,
+   "descriptionEn": "<p>Automatic collection watch with a 40 mm case in a rose-gold-tone finish, a slate grey dial and a black leather strap. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل بلون ذهبي وردي قطره 40 مم، وميناء رمادي، وسوار جلد أسود. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, rose-gold-tone finish, slate grey dial, black leather strap.",
+   "shortAr": "قطر 40 مم، هيكل بلون ذهبي وردي، ميناء رمادي، سوار جلد أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Slate grey",
+     "valueAr": "رمادي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black leather strap",
+     "valueAr": "سوار جلد أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-030",
+   "category": "automatic-watches",
+   "name": "Madar Automatic 15",
+   "nameAr": "مدار الأوتوماتيكية 15",
+   "price": 400.0,
+   "descriptionEn": "<p>Automatic collection watch with a 39 mm case in a stainless-steel finish, a navy dial and a steel-link bracelet. Movement: automatic (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الأوتوماتيكية بهيكل فولاذي قطره 39 مم، وميناء كحلي، وسوار معدني بحلقات. الحركة: أوتوماتيكية (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "39 mm, stainless-steel finish, navy dial, steel-link bracelet.",
+   "shortAr": "قطر 39 مم، هيكل فولاذي، ميناء كحلي، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "39 mm",
+     "valueAr": "39 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Navy",
+     "valueAr": "كحلي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Automatic (illustrative)",
+     "valueAr": "أوتوماتيكية (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-031",
+   "category": "dress-watches",
+   "name": "Madar Dress 01",
+   "nameAr": "مدار للمناسبات 01",
+   "price": 245.0,
+   "descriptionEn": "<p>Dress collection watch with a 36 mm case in a gold-tone finish, an ivory dial and a black leather strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل بلون ذهبي قطره 36 مم، وميناء عاجي، وسوار جلد أسود. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "36 mm, gold-tone finish, ivory dial, black leather strap.",
+   "shortAr": "قطر 36 مم، هيكل بلون ذهبي، ميناء عاجي، سوار جلد أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "36 mm",
+     "valueAr": "36 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Ivory",
+     "valueAr": "عاجي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black leather strap",
+     "valueAr": "سوار جلد أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-032",
+   "category": "dress-watches",
+   "name": "Madar Dress 02",
+   "nameAr": "مدار للمناسبات 02",
+   "price": 262.5,
+   "descriptionEn": "<p>Dress collection watch with a 34 mm case in a rose-gold-tone finish, an ivory dial and a burgundy leather strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل بلون ذهبي وردي قطره 34 مم، وميناء عاجي، وسوار جلد خمري. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "34 mm, rose-gold-tone finish, ivory dial, burgundy leather strap.",
+   "shortAr": "قطر 34 مم، هيكل بلون ذهبي وردي، ميناء عاجي، سوار جلد خمري.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "34 mm",
+     "valueAr": "34 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Ivory",
+     "valueAr": "عاجي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Burgundy leather strap",
+     "valueAr": "سوار جلد خمري"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-033",
+   "category": "dress-watches",
+   "name": "Madar Dress 03",
+   "nameAr": "مدار للمناسبات 03",
+   "price": 280.0,
+   "descriptionEn": "<p>Dress collection watch with a 38 mm case in a stainless-steel finish, a silver dial and a black leather strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل فولاذي قطره 38 مم، وميناء فضي، وسوار جلد أسود. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "38 mm, stainless-steel finish, silver dial, black leather strap.",
+   "shortAr": "قطر 38 مم، هيكل فولاذي، ميناء فضي، سوار جلد أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "38 mm",
+     "valueAr": "38 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Silver",
+     "valueAr": "فضي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black leather strap",
+     "valueAr": "سوار جلد أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-034",
+   "category": "dress-watches",
+   "name": "Madar Dress 04",
+   "nameAr": "مدار للمناسبات 04",
+   "price": 297.5,
+   "descriptionEn": "<p>Dress collection watch with a 34 mm case in a gold-tone finish, a champagne dial and a steel-link bracelet. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل بلون ذهبي قطره 34 مم، وميناء شمبانيا، وسوار معدني بحلقات. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "34 mm, gold-tone finish, champagne dial, steel-link bracelet.",
+   "shortAr": "قطر 34 مم، هيكل بلون ذهبي، ميناء شمبانيا، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "34 mm",
+     "valueAr": "34 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Champagne",
+     "valueAr": "شمبانيا"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-035",
+   "category": "dress-watches",
+   "name": "Madar Dress 05",
+   "nameAr": "مدار للمناسبات 05",
+   "price": 315.0,
+   "descriptionEn": "<p>Dress collection watch with a 36 mm case in a stainless-steel finish, a burgundy dial and a burgundy leather strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل فولاذي قطره 36 مم، وميناء خمري، وسوار جلد خمري. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "36 mm, stainless-steel finish, burgundy dial, burgundy leather strap.",
+   "shortAr": "قطر 36 مم، هيكل فولاذي، ميناء خمري، سوار جلد خمري.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "36 mm",
+     "valueAr": "36 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Burgundy",
+     "valueAr": "خمري"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Burgundy leather strap",
+     "valueAr": "سوار جلد خمري"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-036",
+   "category": "dress-watches",
+   "name": "Madar Dress 06",
+   "nameAr": "مدار للمناسبات 06",
+   "price": 332.5,
+   "descriptionEn": "<p>Dress collection watch with a 34 mm case in a rose-gold-tone finish, a silver dial and a steel-link bracelet. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل بلون ذهبي وردي قطره 34 مم، وميناء فضي، وسوار معدني بحلقات. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "34 mm, rose-gold-tone finish, silver dial, steel-link bracelet.",
+   "shortAr": "قطر 34 مم، هيكل بلون ذهبي وردي، ميناء فضي، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "34 mm",
+     "valueAr": "34 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Silver",
+     "valueAr": "فضي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-037",
+   "category": "dress-watches",
+   "name": "Madar Dress 07",
+   "nameAr": "مدار للمناسبات 07",
+   "price": 350.0,
+   "descriptionEn": "<p>Dress collection watch with a 38 mm case in a gold-tone finish, a black dial and a black leather strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل بلون ذهبي قطره 38 مم، وميناء أسود، وسوار جلد أسود. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "38 mm, gold-tone finish, black dial, black leather strap.",
+   "shortAr": "قطر 38 مم، هيكل بلون ذهبي، ميناء أسود، سوار جلد أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "38 mm",
+     "valueAr": "38 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black leather strap",
+     "valueAr": "سوار جلد أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-038",
+   "category": "dress-watches",
+   "name": "Madar Dress 08",
+   "nameAr": "مدار للمناسبات 08",
+   "price": 367.5,
+   "descriptionEn": "<p>Dress collection watch with a 36 mm case in a stainless-steel finish, an ivory dial and a steel-link bracelet. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل فولاذي قطره 36 مم، وميناء عاجي، وسوار معدني بحلقات. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "36 mm, stainless-steel finish, ivory dial, steel-link bracelet.",
+   "shortAr": "قطر 36 مم، هيكل فولاذي، ميناء عاجي، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "36 mm",
+     "valueAr": "36 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Ivory",
+     "valueAr": "عاجي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-039",
+   "category": "dress-watches",
+   "name": "Madar Dress 09",
+   "nameAr": "مدار للمناسبات 09",
+   "price": 385.0,
+   "descriptionEn": "<p>Dress collection watch with a 36 mm case in a rose-gold-tone finish, a champagne dial and a brown leather strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل بلون ذهبي وردي قطره 36 مم، وميناء شمبانيا، وسوار جلد بني. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "36 mm, rose-gold-tone finish, champagne dial, brown leather strap.",
+   "shortAr": "قطر 36 مم، هيكل بلون ذهبي وردي، ميناء شمبانيا، سوار جلد بني.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "36 mm",
+     "valueAr": "36 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Champagne",
+     "valueAr": "شمبانيا"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Brown leather strap",
+     "valueAr": "سوار جلد بني"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-040",
+   "category": "dress-watches",
+   "name": "Madar Dress 10",
+   "nameAr": "مدار للمناسبات 10",
+   "price": 402.5,
+   "descriptionEn": "<p>Dress collection watch with a 34 mm case in a gold-tone finish, a burgundy dial and a burgundy leather strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل بلون ذهبي قطره 34 مم، وميناء خمري، وسوار جلد خمري. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "34 mm, gold-tone finish, burgundy dial, burgundy leather strap.",
+   "shortAr": "قطر 34 مم، هيكل بلون ذهبي، ميناء خمري، سوار جلد خمري.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "34 mm",
+     "valueAr": "34 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Burgundy",
+     "valueAr": "خمري"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Burgundy leather strap",
+     "valueAr": "سوار جلد خمري"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-041",
+   "category": "dress-watches",
+   "name": "Madar Dress 11",
+   "nameAr": "مدار للمناسبات 11",
+   "price": 420.0,
+   "descriptionEn": "<p>Dress collection watch with a 38 mm case in a stainless-steel finish, a black dial and a navy leather strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل فولاذي قطره 38 مم، وميناء أسود، وسوار جلد كحلي. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "38 mm, stainless-steel finish, black dial, navy leather strap.",
+   "shortAr": "قطر 38 مم، هيكل فولاذي، ميناء أسود، سوار جلد كحلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "38 mm",
+     "valueAr": "38 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Navy leather strap",
+     "valueAr": "سوار جلد كحلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-042",
+   "category": "dress-watches",
+   "name": "Madar Dress 12",
+   "nameAr": "مدار للمناسبات 12",
+   "price": 437.5,
+   "descriptionEn": "<p>Dress collection watch with a 36 mm case in a rose-gold-tone finish, a black dial and a black leather strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل بلون ذهبي وردي قطره 36 مم، وميناء أسود، وسوار جلد أسود. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "36 mm, rose-gold-tone finish, black dial, black leather strap.",
+   "shortAr": "قطر 36 مم، هيكل بلون ذهبي وردي، ميناء أسود، سوار جلد أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "36 mm",
+     "valueAr": "36 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black leather strap",
+     "valueAr": "سوار جلد أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-043",
+   "category": "dress-watches",
+   "name": "Madar Dress 13",
+   "nameAr": "مدار للمناسبات 13",
+   "price": 455.0,
+   "descriptionEn": "<p>Dress collection watch with a 38 mm case in a gold-tone finish, a silver dial and a brown leather strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل بلون ذهبي قطره 38 مم، وميناء فضي، وسوار جلد بني. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "38 mm, gold-tone finish, silver dial, brown leather strap.",
+   "shortAr": "قطر 38 مم، هيكل بلون ذهبي، ميناء فضي، سوار جلد بني.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "38 mm",
+     "valueAr": "38 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Gold-tone finish",
+     "valueAr": "بلون ذهبي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Silver",
+     "valueAr": "فضي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Brown leather strap",
+     "valueAr": "سوار جلد بني"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-044",
+   "category": "dress-watches",
+   "name": "Madar Dress 14",
+   "nameAr": "مدار للمناسبات 14",
+   "price": 472.5,
+   "descriptionEn": "<p>Dress collection watch with a 36 mm case in a stainless-steel finish, a champagne dial and a tan leather strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل فولاذي قطره 36 مم، وميناء شمبانيا، وسوار جلد عسلي. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "36 mm, stainless-steel finish, champagne dial, tan leather strap.",
+   "shortAr": "قطر 36 مم، هيكل فولاذي، ميناء شمبانيا، سوار جلد عسلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "36 mm",
+     "valueAr": "36 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Champagne",
+     "valueAr": "شمبانيا"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Tan leather strap",
+     "valueAr": "سوار جلد عسلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-045",
+   "category": "dress-watches",
+   "name": "Madar Dress 15",
+   "nameAr": "مدار للمناسبات 15",
+   "price": 490.0,
+   "descriptionEn": "<p>Dress collection watch with a 34 mm case in a rose-gold-tone finish, a burgundy dial and a steel-link bracelet. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الخاصة بالمناسبات بهيكل بلون ذهبي وردي قطره 34 مم، وميناء خمري، وسوار معدني بحلقات. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "34 mm, rose-gold-tone finish, burgundy dial, steel-link bracelet.",
+   "shortAr": "قطر 34 مم، هيكل بلون ذهبي وردي، ميناء خمري، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "34 mm",
+     "valueAr": "34 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Burgundy",
+     "valueAr": "خمري"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-046",
+   "category": "sport-watches",
+   "name": "Madar Sport 01",
+   "nameAr": "مدار الرياضية 01",
+   "price": 335.0,
+   "descriptionEn": "<p>Sport collection watch with a 42 mm case in a stainless-steel finish, a black dial and a steel-link bracelet. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل فولاذي قطره 42 مم، وميناء أسود، وسوار معدني بحلقات. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "42 mm, stainless-steel finish, black dial, steel-link bracelet.",
+   "shortAr": "قطر 42 مم، هيكل فولاذي، ميناء أسود، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "42 mm",
+     "valueAr": "42 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-047",
+   "category": "sport-watches",
+   "name": "Madar Sport 02",
+   "nameAr": "مدار الرياضية 02",
+   "price": 352.5,
+   "descriptionEn": "<p>Sport collection watch with a 44 mm case in a black finish, a black dial and a black rubber strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل أسود قطره 44 مم، وميناء أسود، وسوار مطاطي أسود. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "44 mm, black finish, black dial, black rubber strap.",
+   "shortAr": "قطر 44 مم، هيكل أسود، ميناء أسود، سوار مطاطي أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "44 mm",
+     "valueAr": "44 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Black finish",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black rubber strap",
+     "valueAr": "سوار مطاطي أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-048",
+   "category": "sport-watches",
+   "name": "Madar Sport 03",
+   "nameAr": "مدار الرياضية 03",
+   "price": 370.0,
+   "descriptionEn": "<p>Sport collection watch with a 42 mm case in a stainless-steel finish, a navy dial and a navy rubber strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل فولاذي قطره 42 مم، وميناء كحلي، وسوار مطاطي كحلي. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "42 mm, stainless-steel finish, navy dial, navy rubber strap.",
+   "shortAr": "قطر 42 مم، هيكل فولاذي، ميناء كحلي، سوار مطاطي كحلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "42 mm",
+     "valueAr": "42 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Navy",
+     "valueAr": "كحلي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Navy rubber strap",
+     "valueAr": "سوار مطاطي كحلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-049",
+   "category": "sport-watches",
+   "name": "Madar Sport 04",
+   "nameAr": "مدار الرياضية 04",
+   "price": 387.5,
+   "descriptionEn": "<p>Sport collection watch with a 42 mm case in a stainless-steel finish, a green dial and a steel-link bracelet. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل فولاذي قطره 42 مم، وميناء أخضر، وسوار معدني بحلقات. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "42 mm, stainless-steel finish, green dial, steel-link bracelet.",
+   "shortAr": "قطر 42 مم، هيكل فولاذي، ميناء أخضر، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "42 mm",
+     "valueAr": "42 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Green",
+     "valueAr": "أخضر"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-050",
+   "category": "sport-watches",
+   "name": "Madar Sport 05",
+   "nameAr": "مدار الرياضية 05",
+   "price": 405.0,
+   "descriptionEn": "<p>Sport collection watch with a 42 mm case in a black finish, a slate grey dial and a black rubber strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل أسود قطره 42 مم، وميناء رمادي، وسوار مطاطي أسود. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "42 mm, black finish, slate grey dial, black rubber strap.",
+   "shortAr": "قطر 42 مم، هيكل أسود، ميناء رمادي، سوار مطاطي أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "42 mm",
+     "valueAr": "42 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Black finish",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Slate grey",
+     "valueAr": "رمادي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black rubber strap",
+     "valueAr": "سوار مطاطي أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-051",
+   "category": "sport-watches",
+   "name": "Madar Sport 06",
+   "nameAr": "مدار الرياضية 06",
+   "price": 422.5,
+   "descriptionEn": "<p>Sport collection watch with a 40 mm case in a stainless-steel finish, a slate grey dial and a black rubber strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل فولاذي قطره 40 مم، وميناء رمادي، وسوار مطاطي أسود. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, slate grey dial, black rubber strap.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء رمادي، سوار مطاطي أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Slate grey",
+     "valueAr": "رمادي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black rubber strap",
+     "valueAr": "سوار مطاطي أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-052",
+   "category": "sport-watches",
+   "name": "Madar Sport 07",
+   "nameAr": "مدار الرياضية 07",
+   "price": 440.0,
+   "descriptionEn": "<p>Sport collection watch with a 40 mm case in a stainless-steel finish, a burgundy dial and a steel-link bracelet. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل فولاذي قطره 40 مم، وميناء خمري، وسوار معدني بحلقات. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, burgundy dial, steel-link bracelet.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء خمري، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Burgundy",
+     "valueAr": "خمري"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-053",
+   "category": "sport-watches",
+   "name": "Madar Sport 08",
+   "nameAr": "مدار الرياضية 08",
+   "price": 457.5,
+   "descriptionEn": "<p>Sport collection watch with a 44 mm case in a black finish, a navy dial and a navy rubber strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل أسود قطره 44 مم، وميناء كحلي، وسوار مطاطي كحلي. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "44 mm, black finish, navy dial, navy rubber strap.",
+   "shortAr": "قطر 44 مم، هيكل أسود، ميناء كحلي، سوار مطاطي كحلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "44 mm",
+     "valueAr": "44 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Black finish",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Navy",
+     "valueAr": "كحلي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Navy rubber strap",
+     "valueAr": "سوار مطاطي كحلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-054",
+   "category": "sport-watches",
+   "name": "Madar Sport 09",
+   "nameAr": "مدار الرياضية 09",
+   "price": 475.0,
+   "descriptionEn": "<p>Sport collection watch with a 40 mm case in a stainless-steel finish, a silver dial and a navy rubber strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل فولاذي قطره 40 مم، وميناء فضي، وسوار مطاطي كحلي. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, silver dial, navy rubber strap.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء فضي، سوار مطاطي كحلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Silver",
+     "valueAr": "فضي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Navy rubber strap",
+     "valueAr": "سوار مطاطي كحلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-055",
+   "category": "sport-watches",
+   "name": "Madar Sport 10",
+   "nameAr": "مدار الرياضية 10",
+   "price": 492.5,
+   "descriptionEn": "<p>Sport collection watch with a 42 mm case in a rose-gold-tone finish, a black dial and a black rubber strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل بلون ذهبي وردي قطره 42 مم، وميناء أسود، وسوار مطاطي أسود. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "42 mm, rose-gold-tone finish, black dial, black rubber strap.",
+   "shortAr": "قطر 42 مم، هيكل بلون ذهبي وردي، ميناء أسود، سوار مطاطي أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "42 mm",
+     "valueAr": "42 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black rubber strap",
+     "valueAr": "سوار مطاطي أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-056",
+   "category": "sport-watches",
+   "name": "Madar Sport 11",
+   "nameAr": "مدار الرياضية 11",
+   "price": 510.0,
+   "descriptionEn": "<p>Sport collection watch with a 44 mm case in a black finish, a green dial and a black rubber strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل أسود قطره 44 مم، وميناء أخضر، وسوار مطاطي أسود. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "44 mm, black finish, green dial, black rubber strap.",
+   "shortAr": "قطر 44 مم، هيكل أسود، ميناء أخضر، سوار مطاطي أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "44 mm",
+     "valueAr": "44 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Black finish",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Green",
+     "valueAr": "أخضر"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black rubber strap",
+     "valueAr": "سوار مطاطي أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-057",
+   "category": "sport-watches",
+   "name": "Madar Sport 12",
+   "nameAr": "مدار الرياضية 12",
+   "price": 527.5,
+   "descriptionEn": "<p>Sport collection watch with a 44 mm case in a stainless-steel finish, a navy dial and a steel-link bracelet. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل فولاذي قطره 44 مم، وميناء كحلي، وسوار معدني بحلقات. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "44 mm, stainless-steel finish, navy dial, steel-link bracelet.",
+   "shortAr": "قطر 44 مم، هيكل فولاذي، ميناء كحلي، سوار معدني بحلقات.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "44 mm",
+     "valueAr": "44 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Navy",
+     "valueAr": "كحلي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Steel-link bracelet",
+     "valueAr": "سوار معدني بحلقات"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-058",
+   "category": "sport-watches",
+   "name": "Madar Sport 13",
+   "nameAr": "مدار الرياضية 13",
+   "price": 545.0,
+   "descriptionEn": "<p>Sport collection watch with a 42 mm case in a black finish, a burgundy dial and a black rubber strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل أسود قطره 42 مم، وميناء خمري، وسوار مطاطي أسود. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "42 mm, black finish, burgundy dial, black rubber strap.",
+   "shortAr": "قطر 42 مم، هيكل أسود، ميناء خمري، سوار مطاطي أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "42 mm",
+     "valueAr": "42 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Black finish",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Burgundy",
+     "valueAr": "خمري"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black rubber strap",
+     "valueAr": "سوار مطاطي أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-059",
+   "category": "sport-watches",
+   "name": "Madar Sport 14",
+   "nameAr": "مدار الرياضية 14",
+   "price": 562.5,
+   "descriptionEn": "<p>Sport collection watch with a 40 mm case in a stainless-steel finish, a black dial and a black rubber strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل فولاذي قطره 40 مم، وميناء أسود، وسوار مطاطي أسود. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "40 mm, stainless-steel finish, black dial, black rubber strap.",
+   "shortAr": "قطر 40 مم، هيكل فولاذي، ميناء أسود، سوار مطاطي أسود.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "40 mm",
+     "valueAr": "40 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Stainless-steel finish",
+     "valueAr": "فولاذي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Black",
+     "valueAr": "أسود"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Black rubber strap",
+     "valueAr": "سوار مطاطي أسود"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  },
+  {
+   "sku": "MAD-WATCH-060",
+   "category": "sport-watches",
+   "name": "Madar Sport 15",
+   "nameAr": "مدار الرياضية 15",
+   "price": 580.0,
+   "descriptionEn": "<p>Sport collection watch with a 44 mm case in a rose-gold-tone finish, a navy dial and a navy rubber strap. Movement: quartz (illustrative).</p><p>Educational catalog. Images are renders of Madar's own illustrative 3D model; specifications, price and stock are for demonstration. No water-resistance rating, certification or warranty is claimed.</p>",
+   "descriptionAr": "<p>ساعة من المجموعة الرياضية بهيكل بلون ذهبي وردي قطره 44 مم، وميناء كحلي، وسوار مطاطي كحلي. الحركة: كوارتز (توضيحية).</p><p>كتالوج تعليمي. الصور مُنشأة من مجسم مدار التوضيحي ثلاثي الأبعاد، والمواصفات والسعر والمخزون للعرض فقط. لا ندّعي مقاومة ماء أو شهادات أو ضمانًا.</p>",
+   "shortEn": "44 mm, rose-gold-tone finish, navy dial, navy rubber strap.",
+   "shortAr": "قطر 44 مم، هيكل بلون ذهبي وردي، ميناء كحلي، سوار مطاطي كحلي.",
+   "specs": [
+    {
+     "key": "Case diameter",
+     "keyAr": "قطر الهيكل",
+     "value": "44 mm",
+     "valueAr": "44 مم"
+    },
+    {
+     "key": "Case finish",
+     "keyAr": "لون الهيكل",
+     "value": "Rose-gold-tone finish",
+     "valueAr": "بلون ذهبي وردي"
+    },
+    {
+     "key": "Dial colour",
+     "keyAr": "لون الميناء",
+     "value": "Navy",
+     "valueAr": "كحلي"
+    },
+    {
+     "key": "Strap",
+     "keyAr": "السوار",
+     "value": "Navy rubber strap",
+     "valueAr": "سوار مطاطي كحلي"
+    },
+    {
+     "key": "Movement",
+     "keyAr": "الحركة",
+     "value": "Quartz (illustrative)",
+     "valueAr": "كوارتز (توضيحية)"
+    }
+   ]
+  }
+ ]
 }

@@ -80,10 +80,10 @@
    const bubble=make('div','madar-chat-bubble madar-chat-bubble--assistant');const content=make('p','',t('أبحث لك…','Looking that up…'));bubble.append(content);out.append(bubble);out.setAttribute('aria-busy','true');send.disabled=true;mic.disabled=true;status.textContent='';
    request=new AbortController();const timeout=setTimeout(()=>request?.abort(),90000);const data=new FormData(form);data.set('query',message);
    try{
-    const response=await fetch(form.action,{method:'POST',body:data,signal:request.signal});if(!response.ok)throw new Error('request failed');const answer=await response.json();content.textContent=answer.message||t('ما لقيت إجابة. جرّب سؤالًا أوضح.','No answer found. Try a more specific question.');
+    const response=await fetch(form.action,{method:'POST',body:data,signal:request.signal});const answer=await response.json().catch(()=>({}));if(!response.ok)throw new Error(answer.message||'');content.textContent=answer.message||t('ما لقيت إجابة. جرّب سؤالًا أوضح.','No answer found. Try a more specific question.');
     const products=make('div','madar-chat-products');for(const p of answer.products||[]){const link=make('a','madar-chat-product');link.href=p.url;const image=make('img','');image.src=p.image;image.alt=p.name;image.width=image.height=64;const info=make('span','');info.append(make('strong','',p.name),make('small','',p.price));link.append(image,info);products.append(link)}bubble.append(products);
     const read=readButton(content.textContent);if(read)bubble.append(read);
-   }catch{content.textContent=t('تعذر الرد الآن. حاول مرة ثانية.','Could not get a reply. Please try again.');query.value=message}
+   }catch(error){content.textContent=(error.name==='Error'&&error.message)||t('تعذر الرد الآن. حاول مرة ثانية.','Could not get a reply. Please try again.');query.value=message}
    finally{clearTimeout(timeout);request=null;send.disabled=false;mic.disabled=!Recognition;out.removeAttribute('aria-busy');while(out.children.length>20)out.firstElementChild.remove();bubble.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
   });
   query.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}});

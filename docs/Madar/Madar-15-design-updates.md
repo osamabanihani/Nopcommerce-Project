@@ -1,3 +1,5 @@
+> **Historical note / سجل تاريخي:** an earlier stage of the project; it may not match the current store. See `START-HERE.md`.
+
 # تعديلات تصميم مدار — البنود الـ١٥
 
 | البند | النتيجة |

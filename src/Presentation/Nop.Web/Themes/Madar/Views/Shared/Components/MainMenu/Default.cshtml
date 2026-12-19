@@ -1,15 +1,1 @@
-@model Nop.Web.Models.Menus.MenuModel
-@using Nop.Core
-@using Nop.Services.Catalog
-@using Nop.Services.Seo
-@inject IWorkContext workContext
-@inject IStoreContext storeContext
-@inject ICategoryService categoryService
-@inject IUrlRecordService urlRecordService
-@inject Nop.Services.Localization.ILocalizationService localizationService
-@{var ar=(await workContext.GetWorkingLanguageAsync()).Rtl; var cats=await categoryService.GetAllCategoriesAsync((await storeContext.GetCurrentStoreAsync()).Id);}
-<nav class="madar-navigation" aria-label="@(ar?"التنقل الرئيسي":"Main navigation")"><a href="/">@(ar?"الرئيسية":"Home")</a>
-@foreach(var c in cats.Where(c=>c.Published && !c.Deleted && c.ParentCategoryId==0)){
-<a href="/@(await urlRecordService.GetSeNameAsync(c))">@(await localizationService.GetLocalizedAsync(c,x=>x.Name))</a>
-}
-<a class="madar-nav-ai" href="/parts-assistant">@(ar?"المساعد الذكي":"AI assistant") ↗</a></nav>
+@* The Madar header renders its own navigation; see Views/Shared/_Header.cshtml. *@

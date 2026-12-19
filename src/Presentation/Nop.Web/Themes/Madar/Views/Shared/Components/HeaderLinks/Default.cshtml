@@ -1,0 +1,58 @@
+@model HeaderLinksModel
+@using Nop.Core
+@using Nop.Core.Domain.Customers
+@inject IWorkContext workContext
+@{
+    var ar = (await workContext.GetWorkingLanguageAsync()).Rtl;
+    var accountText = Model.IsAuthenticated ? (ar ? "حسابي" : "My account") : (ar ? "تسجيل الدخول" : "Sign in");
+}
+<div class="header-links">
+    <ul>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksBefore, additionalData = Model })
+        @if (Model.WishlistEnabled)
+        {
+            <li>
+                <a href="@Url.RouteUrl(NopRouteNames.General.WISHLIST)" class="ico-wishlist mz-icon" aria-label="@(ar ? "المفضلة" : "Wishlist")" title="@(ar ? "المفضلة" : "Wishlist")">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" /></svg>
+                    <span class="wishlist-qty">@(string.Format(T("Wishlist.HeaderQuantity").Text, Model.WishlistItems))</span>
+                </a>
+            </li>
+        }
+        <li class="mz-wide">
+            <a href="@Url.RouteUrl(NopRouteNames.General.COMPARE_PRODUCTS)" class="mz-icon" aria-label="@(ar ? "مقارنة الساعات" : "Compare watches")" title="@(ar ? "مقارنة الساعات" : "Compare watches")">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4" /></svg>
+            </a>
+        </li>
+        <li>
+            <a href="@Url.RouteUrl(Model.IsAuthenticated ? NopRouteNames.General.CUSTOMER_INFO : NopRouteNames.General.LOGIN)" class="ico-account mz-icon" aria-label="@accountText" title="@accountText">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2" /></svg>
+            </a>
+        </li>
+        @if (Model.IsAuthenticated)
+        {
+            <li class="mz-wide">
+                <a href="@Url.RouteUrl(NopRouteNames.Standard.LOGOUT)" class="ico-logout mz-icon" aria-label="@T("Account.Logout")" title="@T("Account.Logout")">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9" /></svg>
+                </a>
+            </li>
+        }
+        @if (Model.ShoppingCartEnabled)
+        {
+            <li id="topcartlink">
+                <a href="@Url.RouteUrl(NopRouteNames.General.CART)" class="ico-cart mz-icon" aria-label="@(ar ? "سلة التسوق" : "Shopping cart")" title="@(ar ? "سلة التسوق" : "Shopping cart")">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Zm4 0V7a3 3 0 0 1 6 0v1" /></svg>
+                    <span class="cart-qty">@(string.Format(T("ShoppingCart.HeaderQuantity").Text, Model.ShoppingCartItems))</span>
+                </a>
+            </li>
+        }
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderLinksAfter, additionalData = Model })
+    </ul>
+    <script asp-location="Footer">
+        $(function() {
+            var localized_data = {
+                AjaxCartFailure: "@T("AjaxCart.Failure")"
+            };
+            AjaxCart.init(@Model.UsePopupNotifications.ToString().ToLowerInvariant(), '.header-links .cart-qty', '.header-links .wishlist-qty', '#flyout-cart', localized_data);
+        });
+    </script>
+</div>

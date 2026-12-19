@@ -1,11 +1,262 @@
+@using System.Text.Json
 @using Nop.Core
+@using Nop.Core.Domain.Orders
+@using Nop.Core.Infrastructure
+@using Nop.Services.Catalog
+@using Nop.Web.Factories
 @inject IWorkContext workContext
-@{Layout="_ColumnsOne";var ar=(await workContext.GetWorkingLanguageAsync()).Rtl;NopHtml.AppendPageCssClassParts("html-home-page");}
-<div class="watch-home">
-<section class="watch-hero"><img src="/Themes/Madar/Content/images/watch-editorial.jpg" alt="@(ar?"ساعة بسوار جلدي":"Watch with a leather strap")"/><div class="watch-hero-copy"><span>MADAR — MAISON DU TEMPS</span><h1>@(ar?"للوقت، حضور آخر.":"Time, with presence.")</h1><p>@(ar?"ساعات تختارها لأسلوبك. وتحتفظ بها للحظاتك.":"Chosen for your style. Kept for your moments.")</p><a href="#madar-categories">@(ar?"اكتشف المجموعات":"Discover the collections")</a></div><a class="watch-scroll" href="#madar-categories">↓</a></section>
-<section class="watch-sculpture" aria-label="@(ar?"اكتشف الساعة ثلاثية الأبعاد":"Explore the watch in 3D")"><div class="watch-sculpture-copy"><span>MADAR / 01</span><h2>@(ar?"الجمال، من كل زاوية.":"A new perspective.")</h2><p>@(ar?"اسحب لتدير الساعة. مرّر لتكتشف تفاصيلها.":"Drag to rotate. Scroll to explore the details.")</p><button data-watch-pause type="button" aria-pressed="false">@(ar?"إيقاف / تشغيل الحركة":"Pause / resume motion")</button></div><div data-watch-stage><img src="/Themes/Madar/Content/images/watch-studio.jpg" alt="@(ar?"ساعة مدار توضيحية":"Illustrative Madar watch")"/></div></section><section id="madar-categories" class="watch-section watch-reveal"><div class="watch-heading"><span>@(ar?"عالم مدار":"The world of Madar")</span><h2>@(ar?"لكل لحظة، اختيار.":"A collection for every moment.")</h2></div>@await Component.InvokeAsync(typeof(HomepageCategoriesViewComponent))</section>
-<section class="watch-story watch-reveal"><div><span>@(ar?"التفاصيل تصنع الفرق":"The art of detail")</span><h2>@(ar?"أكثر من قراءة للوقت.":"More than telling time.")</h2><p>@(ar?"خطوط هادئة، خامات متوازنة، وحضور يرافق يومك. اكتشف الساعة الأقرب إلك.":"Considered lines, balanced materials, and a presence that stays with you. Find the watch that feels your own.")</p><a href="/search">@(ar?"تصفّح الساعات":"Explore timepieces")</a></div><img loading="lazy" src="/Themes/Madar/Content/images/watch-studio.jpg" alt="@(ar?"تفاصيل ساعة":"Timepiece details")"/></section>
-<section id="featured-parts" class="watch-section watch-reveal"><div class="watch-heading"><span>@(ar?"اختيارات مدار":"The Madar selection")</span><h2>@(ar?"حضور يستحق التأمل.":"Worth a closer look.")</h2></div>@await Component.InvokeAsync(typeof(HomepageProductsViewComponent))</section>
-<section id="madar-assistant-section" class="watch-concierge watch-reveal"><span>@(ar?"مساعدك الشخصي":"Your personal concierge")</span><h2>@(ar?"ساعة تشبهك. اختيار أسهل.":"Your style. Your timepiece.")</h2><p>@(ar?"احكي لنا عن ذوقك وميزانيتك. مساعد مدار يقترح من مجموعات المتجر، بالكتابة أو بالصوت.":"Tell us your style and budget. Our AI concierge explores the catalog with you, by text or voice.")</p><a href="/parts-assistant">@(ar?"ابدأ المحادثة":"Meet your concierge")</a></section>
-<section id="madar-offers" class="watch-section watch-offers watch-reveal"><div class="watch-heading"><span>@(ar?"عروض مدار":"A considered extra")</span><h2>@(ar?"تفاصيل صغيرة. قيمة أكبر.":"A little extra, from Madar.")</h2></div><button class="madar-copy-code" data-code="MADAR10" type="button"><strong>10%</strong><span>MADAR10 · @(ar?"انسخ الكود":"Copy code")</span></button><button class="madar-copy-code" data-code="MADAR5" type="button"><strong>5 JOD</strong><span>MADAR5 · @(ar?"انسخ الكود":"Copy code")</span></button><p>@(ar?"يطبق الخصم الأكبر دون جمع الكودين. الأسعار والدفع للعرض التعليمي.":"The larger discount applies; codes do not stack. Educational prices and demo payments.")</p><p id="madar-copy-status" aria-live="polite"></p></section>
+@inject IStoreContext storeContext
+@inject IProductService productService
+@inject IProductModelFactory productModelFactory
+@inject INopFileProvider fileProvider
+@{
+    Layout = "_ColumnsOne";
+    var ar = (await workContext.GetWorkingLanguageAsync()).Rtl;
+    NopHtml.AppendPageCssClassParts("html-home-page");
+    const string media = "/Themes/Madar/Content/media/";
+
+    // Join the model's variant attributes with live catalog data: name, price and URL always come from nopCommerce.
+    var variants = JsonSerializer.Deserialize<List<Dictionary<string, JsonElement>>>(
+        await fileProvider.ReadAllTextAsync(fileProvider.MapPath("~/Themes/Madar/Content/data/variants.json"), System.Text.Encoding.UTF8));
+    var store = await storeContext.GetCurrentStoreAsync();
+    var catalog = (await productService.SearchProductsAsync(pageSize: 200, storeId: store.Id, visibleIndividuallyOnly: true))
+        .Where(p => p.Sku != null && p.Sku.StartsWith("MAD-WATCH-", StringComparison.Ordinal)).ToList();
+    var overviews = (await productModelFactory.PrepareProductOverviewModelsAsync(catalog)).ToDictionary(o => o.Id);
+    var products = catalog.ToDictionary(p => p.Sku);
+    var watches = new List<object>();
+    foreach (var variant in variants)
+    {
+        if (!products.TryGetValue(variant["sku"].GetString(), out var product) || !overviews.TryGetValue(product.Id, out var card))
+        {
+            continue;
+        }
+        watches.Add(new
+        {
+            id = product.Id,
+            category = variant["category"].GetString(),
+            style = variant["style"].GetString(),
+            size = variant["size"].GetInt32(),
+            finish = variant["finish"].GetString(),
+            dial = variant["dial"].GetString(),
+            strap = variant["strap"].GetString(),
+            date = variant["date"].GetBoolean(),
+            name = card.Name,
+            price = card.ProductPrice.Price,
+            url = "/" + card.SeName,
+            cart = card.ProductPrice.DisableBuyButton ? null : Url.RouteUrl(NopRouteNames.Ajax.ADD_PRODUCT_TO_CART_CATALOG,
+                new { productId = product.Id, shoppingCartTypeId = (int)ShoppingCartType.ShoppingCart, quantity = 1 })
+        });
+    }
+
+    var chapters = new (string Id, string Label)[]
+    {
+        ("ch-intro", ar ? "مدار" : "Madar"),
+        ("ch-gallery", ar ? "المعرض" : "Gallery"),
+        ("find-your-madar", ar ? "اختر ساعتك" : "Find your Madar"),
+        ("ch-design", ar ? "التصميم" : "Design"),
+        ("ch-inside", ar ? "من الداخل" : "Inside the watch"),
+        ("madar-categories", ar ? "المجموعات" : "Collections"),
+        ("featured-parts", ar ? "تسوّق المجموعة" : "Shop the collection")
+    };
+    var gallery = new (string File, string Alt)[]
+    {
+        ("still-pair", ar ? "ساعة كلاسيكية بميناء كحلي وساعة مناسبات بسوار خمري" : "A navy-dial classic watch beside a burgundy-strap dress watch"),
+        ("still-fabric", ar ? "ساعة مناسبات ذهبية على خلفية خمرية" : "A gold-tone dress watch on burgundy"),
+        ("still-profile", ar ? "ساعة رياضية سوداء بسوار مطاطي" : "A black sport watch with a rubber strap"),
+        ("still-collections", ar ? "أربع ساعات تمثل المجموعات الأربع" : "Four watches representing the four collections")
+    };
+    var designs = new (string Key, string Title, string Text)[]
+    {
+        ("dial", ar ? "ميناء يُقرأ بهدوء" : "A dial made to be read",
+            ar ? "أرقام رومانية، ومسار دقائق رفيع، وعقارب نحيلة بلون أزرق عميق. كل عنصر في مكانه، ليصلك الوقت من نظرة واحدة."
+               : "Roman numerals, a fine minute track and slender deep-blue hands. Every element keeps to its place, so the time arrives at a glance."),
+        ("case", ar ? "هيكل له ملمس" : "A case you can feel",
+            ar ? "إطار دوّار بحافة مسننة، وتاج محمي بين كتفين. أسطح مصقولة وأخرى مطفأة تفصل بين ما تراه وما تمسكه."
+               : "A toothed rotating bezel and a crown held between two guards. Polished and brushed surfaces separate what you see from what you hold."),
+        ("bracelet", ar ? "حلقة تلتف حولك" : "A loop that closes around you",
+            ar ? "ثلاثة صفوف من الحلقات: وسط لامع وجانبان مطفآن، تضيق تدريجيًا نحو المشبك لتجلس قريبة من المعصم."
+               : "Three rows of links, polished at the centre and brushed at the sides, narrowing toward the clasp to sit close on the wrist.")
+    };
+    var collections = new (string Slug, string Tile, string Name, string Line)[]
+    {
+        ("classic-watches", "classic", ar ? "الكلاسيكية" : "Classic", ar ? "أرقام رومانية وحضور ثابت" : "Roman numerals, steady presence"),
+        ("automatic-watches", "automatic", ar ? "الأوتوماتيكية" : "Automatic", ar ? "قلب مكشوف عند السادسة" : "An open heart at six"),
+        ("dress-watches", "dress", ar ? "المناسبات" : "Dress", ar ? "نحيلة وهادئة" : "Slim and quiet"),
+        ("sport-watches", "sport", ar ? "الرياضية" : "Sport", ar ? "إطار دوّار وسوار متين" : "Rotating bezel, hard-wearing strap")
+    };
+}
+<div class="mz-home" data-home>
+    <nav class="mz-chapters" data-chapters aria-label="@(ar ? "أقسام الصفحة" : "Page sections")">
+        <button type="button" class="mz-chapter-toggle" aria-expanded="false" aria-controls="mz-chapter-list">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            <span data-chapter-current>@chapters[0].Label</span>
+        </button>
+        <ol id="mz-chapter-list" hidden>
+            @foreach (var chapter in chapters)
+            {
+                <li><a href="#@chapter.Id">@chapter.Label</a></li>
+            }
+        </ol>
+        <a class="mz-button mz-button-small" href="#featured-parts">@(ar ? "تسوّق" : "Shop")</a>
+    </nav>
+
+    <section class="mz-hero" id="ch-intro" data-chapter="@chapters[0].Label">
+        <div class="mz-hero-media" data-orbit>
+            <video muted loop playsinline preload="metadata" poster="@(media)hero-poster.webp" data-ambient aria-hidden="true">
+                <source src="@(media)hero.webm" type="video/webm" />
+            </video>
+            <button type="button" class="mz-motion" data-video-toggle aria-pressed="false"
+                    data-play="@(ar ? "تشغيل الفيلم" : "Play film")" data-pause="@(ar ? "إيقاف الفيلم" : "Pause film")">
+                <span>@(ar ? "تشغيل الفيلم" : "Play film")</span>
+            </button>
+        </div>
+        <div class="mz-intro">
+            <h1>@(ar ? "مدار، الوقت في دائرته" : "Madar, time in its orbit")</h1>
+            <p>@(ar ? "دائرة واحدة وأربع شخصيات. ساعات كلاسيكية وأوتوماتيكية وللمناسبات ورياضية، نعرضها من كل زاوية لتختار ما يشبهك."
+                    : "One circle, four characters. Classic, automatic, dress and sport watches, shown from every angle so you can choose the one that reads like you.")</p>
+        </div>
+    </section>
+
+    <section class="mz-block" id="ch-gallery" data-chapter="@chapters[1].Label">
+        <h2 class="mz-label">@chapters[1].Label</h2>
+        <div class="mz-gallery">
+            <ul data-track>
+                @foreach (var shot in gallery)
+                {
+                    <li><img src="@(media)@(shot.File).webp" alt="@shot.Alt" width="1600" height="1000" loading="lazy" /></li>
+                }
+            </ul>
+            <div class="mz-arrows">
+                <button type="button" data-step="-1" aria-label="@(ar ? "الصورة السابقة" : "Previous image")"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+                <button type="button" data-step="1" aria-label="@(ar ? "الصورة التالية" : "Next image")"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
+            </div>
+        </div>
+        <p class="mz-footnote">@(ar ? "صور مُنشأة من مجسم مدار التوضيحي." : "Renders of Madar's own illustrative 3D model.")</p>
+    </section>
+
+    <section class="mz-block" id="find-your-madar" data-chapter="@chapters[2].Label">
+        <h2 class="mz-label">@chapters[2].Label</h2>
+        <div class="mz-finder" data-finder>
+            <div class="mz-stage" data-watch-stage>
+                <img src="@(media)tile-classic.webp" alt="@(ar ? "ساعة مدار" : "Madar watch")" width="800" height="1000" loading="lazy" data-stage-fallback />
+                <p class="mz-stage-hint" data-stage-hint hidden>@(ar ? "اسحب لتدير الساعة، أو استخدم أسهم لوحة المفاتيح" : "Drag to turn the watch, or use the arrow keys")</p>
+                <button type="button" class="mz-motion" data-stage-pause hidden aria-pressed="false"
+                        data-play="@(ar ? "تشغيل الحركة" : "Play motion")" data-pause="@(ar ? "إيقاف الحركة" : "Pause motion")">
+                    <span>@(ar ? "إيقاف الحركة" : "Pause motion")</span>
+                </button>
+            </div>
+            <div class="mz-config">
+                <fieldset data-option="category">
+                    <legend>@(ar ? "المجموعة" : "Collection")</legend>
+                    <div class="mz-segments">
+                        @foreach (var item in collections)
+                        {
+                            <button type="button" data-value="@item.Slug" aria-pressed="false">@item.Name</button>
+                        }
+                    </div>
+                </fieldset>
+                <fieldset data-option="finish"><legend>@(ar ? "الهيكل" : "Case"): <span data-current></span></legend><div class="mz-swatches"></div></fieldset>
+                <fieldset data-option="dial"><legend>@(ar ? "الميناء" : "Dial"): <span data-current></span></legend><div class="mz-swatches"></div></fieldset>
+                <fieldset data-option="strap"><legend>@(ar ? "السوار" : "Strap"): <span data-current></span></legend><div class="mz-swatches"></div></fieldset>
+                <div class="mz-config-summary" aria-live="polite">
+                    <p class="mz-config-name" data-name></p>
+                    <p data-size></p>
+                </div>
+                <button type="button" class="mz-button mz-button-wide" data-buy><span data-price></span><span>@(ar ? "أضف إلى السلة" : "Add to cart")</span></button>
+                <a class="mz-underline" data-details href="/search">@(ar ? "المواصفات والتفاصيل" : "Specifications")</a>
+            </div>
+        </div>
+        <script type="application/json" id="mz-variants">@Html.Raw(JsonSerializer.Serialize(watches))</script>
+    </section>
+
+    <section class="mz-block" id="ch-design" data-chapter="@chapters[3].Label">
+        <h2 class="mz-label">@chapters[3].Label</h2>
+        @foreach (var design in designs)
+        {
+            <article class="mz-design">
+                <div class="mz-design-copy">
+                    <img src="@(media)detail-@(design.Key).webp" alt="" width="600" height="600" loading="lazy" />
+                    <h3>@design.Title</h3>
+                    <p>@design.Text</p>
+                </div>
+                <div class="mz-design-frame">
+                    <div class="mz-sequence" data-sequence="@(media)chapter-@(design.Key)-" data-frames="40">
+                        <img src="@(media)chapter-@(design.Key)-20.webp" alt="@design.Title" width="900" height="960" loading="lazy" />
+                        <canvas width="900" height="960" aria-hidden="true"></canvas>
+                    </div>
+                </div>
+            </article>
+        }
+    </section>
+
+    <section class="mz-block" id="ch-inside" data-chapter="@chapters[4].Label">
+        <h2 class="mz-label">@chapters[4].Label</h2>
+        <div class="mz-film">
+            <div class="mz-film-stick">
+                <video muted loop playsinline preload="none" poster="@(media)film-poster.webp" data-ambient
+                       aria-label="@(ar ? "رسم متحرك يوضح أجزاء الساعة" : "Animation showing the parts of the watch")">
+                    <source src="@(media)film.webm" type="video/webm" />
+                </video>
+                <button type="button" class="mz-motion mz-motion-centre" data-video-toggle aria-pressed="false"
+                        data-play="@(ar ? "تشغيل الفيلم" : "Play film")" data-pause="@(ar ? "إيقاف الفيلم" : "Pause film")">
+                    <span>@(ar ? "تشغيل الفيلم" : "Play film")</span>
+                </button>
+            </div>
+        </div>
+        <p class="mz-footnote">@(ar ? "رسم توضيحي مُعدّ مسبقًا، وليس حركة ميكانيكية لساعة مصنّعة." : "A pre-rendered illustration, not the calibre of a manufactured watch.")</p>
+    </section>
+
+    <section class="mz-block" id="madar-categories" data-chapter="@chapters[5].Label">
+        <h2 class="mz-label">@chapters[5].Label</h2>
+        <ul class="mz-collections">
+            @foreach (var item in collections)
+            {
+                <li>
+                    <a href="/@item.Slug">
+                        <img src="@(media)tile-@(item.Tile).webp" alt="" width="800" height="1000" loading="lazy" />
+                        <strong>@item.Name</strong>
+                        <span>@item.Line</span>
+                    </a>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <section class="mz-block mz-shop" id="featured-parts" data-chapter="@chapters[6].Label">
+        <h2 class="mz-label">@chapters[6].Label</h2>
+        @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+    </section>
+
+    <section class="mz-concierge" id="madar-assistant-section">
+        <h2>@(ar ? "محتار بين ساعتين؟" : "Undecided between two?")</h2>
+        <p>@(ar ? "صف ذوقك وميزانيتك، ويقترح المساعد من ساعات المتجر الفعلية. بالكتابة أو بالصوت."
+                : "Describe your taste and budget and the concierge suggests watches from this catalog, by text or voice.")</p>
+        <a class="mz-button" href="/concierge">@(ar ? "اسأل المساعد" : "Ask the concierge")</a>
+    </section>
+
+    <section class="mz-offers" id="madar-offers">
+        <h2 class="mz-label">@(ar ? "العروض" : "Offers")</h2>
+        <div>
+            <button class="madar-copy-code" data-code="MADAR10" type="button"><strong>@(ar ? "خصم 10٪" : "10% off")</strong><span>MADAR10</span><em>@(ar ? "انسخ الكود" : "Copy code")</em></button>
+            <button class="madar-copy-code" data-code="MADAR5" type="button"><strong>@(ar ? "خصم 5 دنانير" : "5 JOD off")</strong><span>MADAR5</span><em>@(ar ? "انسخ الكود" : "Copy code")</em></button>
+        </div>
+        <p>@(ar ? "لا يُجمع الكودان؛ يُطبّق الخصم الأكبر." : "The codes do not stack; the larger discount applies.")</p>
+        <p id="madar-copy-status" class="madar-sr-only" aria-live="polite"></p>
+    </section>
+
+    <section class="mz-services" aria-label="@(ar ? "الخدمات" : "Services")">
+        <div>
+            <h2>@(ar ? "التوصيل" : "Delivery")</h2>
+            <p>@(ar ? "3 دنانير داخل الأردن، ومجاني من 100 دينار. محاكاة تعليمية." : "3 JOD within Jordan, free from 100 JOD. Educational simulation.")</p>
+        </div>
+        <div>
+            <h2>@(ar ? "الدفع" : "Payment")</h2>
+            <p>@(ar ? "كليك تجريبي أو PayPal Sandbox. لا تُسحب أي أموال حقيقية." : "CliQ demo or PayPal Sandbox. No real money moves.")</p>
+        </div>
+        <div>
+            <h2>@(ar ? "السياسات" : "Policies")</h2>
+            <p><a class="mz-underline" href="/shipping-returns">@(ar ? "التوصيل والإرجاع" : "Delivery and returns")</a></p>
+        </div>
+    </section>
 </div>
+<script type="module" src="~/Themes/Madar/Content/watch-stage.js" asp-append-version="true"></script>

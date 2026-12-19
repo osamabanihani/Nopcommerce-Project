@@ -1,3 +1,5 @@
+> **Historical note / سجل تاريخي:** an earlier stage of the project; it may not match the current store. See `START-HERE.md`.
+
 # PayPal Sandbox — current verification
 
 Official Payments.PayPalCommerce 5.00.7 installed beside CliQ. Sandbox credentials saved by the user and OAuth/order retrieval verified successfully; credentials are not included in this report or source.

@@ -1,4 +1,53 @@
 @using Nop.Core
 @inject IWorkContext navWorkContext
-@{var navAr=(await navWorkContext.GetWorkingLanguageAsync()).Rtl;}
-<header class="header madar-header-v4"><a class="skip" href="#main">@T("Header.SkipNavigation.Text")</a><div class="mh-main"><a class="mh-brand" href="/" aria-label="@(navAr?"مدار — الرئيسية":"Madar — Home")"><img src="/Themes/Madar/Content/images/@(navAr?"madar-ar.svg":"madar-en.svg")" alt="@(navAr?"مدار للساعات":"Madar Timepieces")" width="152" height="68"/></a><form class="mh-search" action="/search" method="get" role="search"><label class="madar-sr-only" for="mh-query">@(navAr?"ابحث عن ساعة":"Search watches")</label><input id="mh-query" name="q" type="search" required minlength="3" placeholder="@(navAr?"ابحث عن ساعة أو مجموعة…":"Search a watch or collection…")"/><button type="submit" aria-label="@(navAr?"بحث":"Search")"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg></button></form><div class="mh-actions"><a href="/wishlist" aria-label="@(navAr?"المفضلة":"Wishlist")"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>@(navAr?"المفضلة":"Wishlist")</span></a><a href="/customer/info" aria-label="@(navAr?"حسابي":"My account")"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 22v-3a8 8 0 0 1 16 0v3"/></svg><span>@(navAr?"حسابي":"Account")</span></a><a class="mh-cart" href="/cart" aria-label="@(navAr?"سلة التسوق":"Shopping cart")"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 12h11l3-9H6M9 21h.01M18 21h.01"/></svg><span>@(navAr?"السلة":"Cart")</span></a></div></div><div class="mh-bottom"><nav aria-label="@(navAr?"التنقل الرئيسي":"Main navigation")"><a href="/#madar-categories">@(navAr?"كل الأقسام":"All categories")</a><a class="mh-compare" href="@Url.RouteUrl(NopRouteNames.General.COMPARE_PRODUCTS)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/></svg>@(navAr?"مقارنة الساعات":"Compare watches")</a><a href="/#featured-parts">@(navAr?"ساعات مختارة":"Selected watches")</a><a href="/#madar-offers">@(navAr?"عروض مدار":"Madar offers")</a><a href="/#madar-assistant-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M12 3v3M5 9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9H5V9ZM2 11v5m20-5v5M9 11h.01M15 11h.01M9 15h6M8 18v3m8-3v3"/></svg>@(navAr?"المساعد الذكي":"AI assistant")</a><a href="/shipping-returns">@(navAr?"التوصيل والإرجاع":"Delivery & returns")</a></nav><div class="header-selectors-wrapper">@await Component.InvokeAsync(typeof(LanguageSelectorViewComponent))</div></div></header>
+@{
+    var ar = (await navWorkContext.GetWorkingLanguageAsync()).Rtl;
+    var path = Context.Request.Path.Value ?? "/";
+    var links = new (string Href, string Label)[]
+    {
+        ("/classic-watches", ar ? "الكلاسيكية" : "Classic"),
+        ("/automatic-watches", ar ? "الأوتوماتيكية" : "Automatic"),
+        ("/dress-watches", ar ? "المناسبات" : "Dress"),
+        ("/sport-watches", ar ? "الرياضية" : "Sport"),
+        ("/#find-your-madar", ar ? "اختر ساعتك" : "Find your Madar"),
+        ("/concierge", ar ? "المساعد الذكي" : "Concierge"),
+        ("/#madar-offers", ar ? "العروض" : "Offers"),
+        ("/shipping-returns", ar ? "الخدمات" : "Services")
+    };
+}
+<header class="mz-header" data-header>
+    <a class="skip" href="#main">@T("Header.SkipNavigation.Text")</a>
+    <div class="mz-top">
+        <button class="mz-icon mz-menu-toggle" type="button" data-menu-toggle aria-controls="mz-menu" aria-expanded="false" aria-label="@(ar ? "القائمة" : "Menu")">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+        </button>
+        <a class="mz-brand" href="/" aria-label="@(ar ? "مدار — الرئيسية" : "Madar — Home")">
+            <span class="mz-wordmark">@(ar ? "مدار" : "Madar")</span>
+            <span class="mz-tagline">@(ar ? "للساعات" : "Maison du Temps")</span>
+        </a>
+        <div class="mz-actions">
+            <button class="mz-icon mz-search-mobile" type="button" data-search-toggle aria-controls="mz-search" aria-expanded="false" aria-label="@(ar ? "بحث" : "Search")">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6" /></svg>
+            </button>
+            @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))
+        </div>
+    </div>
+    <div class="mz-menu" id="mz-menu">
+        <nav class="mz-nav" aria-label="@(ar ? "التنقل الرئيسي" : "Main navigation")">
+            @foreach (var link in links)
+            {
+                <a href="@link.Href" aria-current="@(string.Equals(path, link.Href, StringComparison.OrdinalIgnoreCase) ? "page" : null)">@link.Label</a>
+            }
+            <button class="mz-nav-search" type="button" data-search-toggle aria-controls="mz-search" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6" /></svg>
+                <span>@(ar ? "بحث" : "Search")</span>
+            </button>
+        </nav>
+        <div class="header-selectors-wrapper">@await Component.InvokeAsync(typeof(LanguageSelectorViewComponent))</div>
+    </div>
+    <form class="mz-search" id="mz-search" action="/search" method="get" role="search" hidden>
+        <label class="madar-sr-only" for="mz-query">@(ar ? "ابحث عن ساعة" : "Search watches")</label>
+        <input id="mz-query" name="q" type="search" required minlength="3" placeholder="@(ar ? "ابحث عن ساعة: ميناء أزرق، سوار جلد…" : "Search watches: navy dial, leather strap…")" />
+        <button type="submit">@(ar ? "بحث" : "Search")</button>
+    </form>
+</header>

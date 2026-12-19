@@ -1,4 +1,6 @@
-﻿# سجل التحقق — مدار
+> **Historical note / سجل تاريخي:** an earlier stage of the project; it may not match the current store. See `START-HERE.md`.
+
+# سجل التحقق — مدار
 
 - نجح بناء المساعد وتطبيق الويب: صفر أخطاء وصفر تحذيرات في آخر بناء.
 - قاعدة البيانات: أربعة تصنيفات، 15 عنصرًا لكل تصنيف.

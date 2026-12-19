@@ -1,3 +1,5 @@
+> **Historical note / سجل تاريخي:** an earlier stage of the project; it may not match the current store. See `START-HERE.md`.
+
 # توحيد واجهة وتجربة مدار
 
 - الفوتر أصبح بحاوية داكنة دائرية وروابط مختصرة بنفس معالجة النافبار.

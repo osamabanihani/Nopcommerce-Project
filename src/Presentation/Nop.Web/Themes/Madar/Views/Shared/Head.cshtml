@@ -11,7 +11,7 @@
 
     //add main CSS file
     NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/styles{(supportRtl ? ".rtl" : "")}.css");
-    
+
     //add swiper css file
     if (catalogSettings.DisplayAllPicturesOnCatalogPages)
     {
@@ -20,22 +20,9 @@
 
     //add jQuery UI css file
     NopHtml.AppendCssFileParts("~/lib_npm/jquery-ui-dist/jquery-ui.min.css");
-}<link rel="stylesheet" href="~/Themes/Madar/Content/css/madar.css" asp-append-version="true" />
+}
 <script src="~/Themes/Madar/Content/madar.js" asp-append-version="true"></script>
-
-<script src="~/Themes/Madar/Content/ui.js" asp-append-version="true" defer></script>
-
-<link rel="stylesheet" href="~/Themes/Madar/Content/css/premium.css" asp-append-version="true" />
-<script src="~/Themes/Madar/Content/premium.js" asp-append-version="true" defer></script>
-
+<link rel="stylesheet" href="~/Themes/Madar/Content/css/maison.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/Themes/Madar/Content/css/concierge.css" asp-append-version="true" />
+<script src="~/Themes/Madar/Content/maison.js" asp-append-version="true" defer></script>
 <script src="~/Themes/Madar/Content/chat.js" asp-append-version="true" defer></script>
-
-<link rel="stylesheet" href="~/Themes/Madar/Content/css/storefront.css" asp-append-version="true" />
-<script src="~/Themes/Madar/Content/storefront.js" asp-append-version="true" defer></script>
-
-<link rel="stylesheet" href="~/Themes/Madar/Content/css/design-system.css" asp-append-version="true" />
-
-<link rel="stylesheet" href="~/Themes/Madar/Content/css/watches.css" asp-append-version="true"/>
-<script src="~/Themes/Madar/Content/watches.js" asp-append-version="true" defer></script>
-
-<script type="module" src="~/Themes/Madar/Content/watch3d.js" asp-append-version="true"></script>

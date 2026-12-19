@@ -1,37 +1,27 @@
-﻿# ابدأ من هنا — مدار
+# ابدأ من هنا — مدار للساعات / Start here
 
-هذه حزمة عرض جامعي محلي. تتضمن المصدر وقاعدة البيانات والعرض، ولا تتضمن مفاتيح PayPal الخاصة.
+متجر ساعات تعليمي على nopCommerce 5.00.2 و‎.NET 10. لا بيع ولا تحويل أموال حقيقي.
 
-## الملفات
-- MadarAuto-source.zip: فكّه لتحصل على مجلد MadarAuto.
-- MadarAutoStore.bak: نسخة SQL Server 2025 منقحة، تشمل الكتالوج والطلب #7 المدفوع تجريبيًا.
-- MadarAuto-Final-Presentation.pptx: 6 شرائح بصور النسخة الأخيرة وPayPal، مع ملاحظات تقديم عربية.
-- Madar-presentation-script.md: نص العرض وترتيب العرض المباشر.
-- Madar-brief-compliance.md: مطابقة متطلبات البريف وحدود المشروع.
-- verification: نتائج الصور والمساعد والدفع وفحص الحزمة.
-
-## التشغيل
-المتطلبات: Windows، .NET SDK 10، SQL Server 2025، ومتصفح حديث. استعد قاعدة البيانات على جهاز العرض باسم MadarAutoStore عبر SSMS واختر مسارات البيانات المناسبة. لا تستبدل قاعدة موجودة فيها بيانات تهمك.
-انسخ App_Data/appsettings.Madar.example.json إلى appsettings.json داخل src/Presentation/Nop.Web، ثم اضبط الاتصال عند الحاجة. الافتراضي localhost مع مصادقة Windows وقاعدة MadarAutoStore.
-من جذر MadarAuto نفّذ أوامر PowerShell التالية. أول أمر يحدد المسار من موقعك الحالي، فلا يلزم أن يطابق مسار الجهاز الأصلي:
+## التشغيل / Run
+1. استرجع `MadarAutoStore.bak` إلى SQL Server باسم `MadarAutoStore`.
+2. فك `MadarAuto-source.zip`.
+3. شغّل من مجلد المشروع:
 
 ```powershell
-$madarSourceRoot=(Resolve-Path ./src).Path.Replace('\','/')+'/'
-dotnet build src/Presentation/Nop.Web/Nop.Web.csproj -v:minimal
-dotnet build src/Plugins/Nop.Plugin.Payments.CliqDemo/Nop.Plugin.Payments.CliqDemo.csproj -p:BuildProjectReferences=false "-p:SolutionDir=$madarSourceRoot" -v:minimal
-dotnet build src/Plugins/Nop.Plugin.Shipping.FixedByWeightByTotal/Nop.Plugin.Shipping.FixedByWeightByTotal.csproj -p:BuildProjectReferences=false "-p:SolutionDir=$madarSourceRoot" -v:minimal
-dotnet build src/Plugins/Nop.Plugin.Payments.PayPalCommerce/Nop.Plugin.Payments.PayPalCommerce.csproj -p:BuildProjectReferences=false "-p:SolutionDir=$madarSourceRoot" -v:minimal
-dotnet run --no-build --no-launch-profile --project src/Presentation/Nop.Web/Nop.Web.csproj --urls https://localhost:61484
+powershell -ExecutionPolicy Bypass -File tools\Start-Madar.ps1
 ```
 
-إذا احتاج الجهاز توثيق شهادة التطوير، نفّذ dotnet dev-certs https --trust بنفسك. افتح https://localhost:61484/ والإدارة /Admin. لا تشغّل تثبيت متجر جديد بعد استعادة القاعدة ولا تشغّل Initialize-Madar على قاعدة التسليم.
-ملف tools/Start-Madar.ps1 اختياري عندما تسمح بيئتك بتشغيل السكربتات؛ الأوامر أعلاه لا تحتاج تشغيله.
+4. المتجر: https://localhost:61484/ — بيانات مدير العرض في `ADMIN-DEMO.txt` داخل حزمة التسليم.
 
-## الذكاء الاصطناعي
-ثبّت Ollama ثم شغّل ollama pull embeddinggemma:300m واترك الخدمة تعمل. قراءة الرد العربي تحتاج Python وpiper-tts، وإعدادها موثق داخل README-MADAR.md. المايك اختياري حسب دعم المتصفح وإذن المستخدم. الكتابة تعمل دون مايك.
+إذا لم يوجد `App_Data/appsettings.json` ينشئه السكربت من المثال المرفق (Integrated Security على `localhost`).
 
-## PayPal
-إعادة الاختبار على جهاز جديد تحتاج إدخال Client ID وSecret وMerchant ID الخاصة بـSandbox في إعدادات PayPal بالإدارة. حساب المشتري Sandbox Personal، والرصيد وهمي. لا تستخدم بطاقة حقيقية. كليك يعمل كمحاكاة ويبقى غير مدفوع. الطلب #7 يثبت نجاح PayPal السابق: 9 JOD = 12.69 USD، وحالته Paid.
+## متطلبات اختيارية
+- **المساعد الذكي:** Ollama مع `embeddinggemma:300m` على المنفذ 11434. بدونه تظهر رسالة واضحة وتبقى إجابات السياسات تعمل.
+- **قراءة الردود بالعربية:** `powershell -File tools\Setup-MadarSpeech.ps1` (يثبّت piper-tts). بدونه يبقى الرد مكتوبًا.
+- **PayPal:** أدخل بيانات Sandbox الخاصة بك من لوحة الإدارة. أزيلت من قاعدة التسليم. لا تستخدم بطاقة حقيقية.
 
-## حدود العرض
-الصور والمواصفات والأسعار والمخزون تعليمية، والتوافق غير معتمد. الفيديو يحتاج إنترنت وله بديل محلي. لا توجد مدفوعات حقيقية. التحقق من webhook عام والإنتاج خارج نطاق النسخة الجامعية. لا تنشر حساب الإدارة التجريبي أو الحزمة على خادم عام.
+## لا تفعل
+لا تشغّل `tools/Initialize-Madar.ps1` على قاعدة التسليم؛ هو لتهيئة متجر فارغ فقط (فُحصت صياغته ولم يُشغَّل بعد تعديله).
+
+## مراجع
+`Madar-Watches-Handover.md` · `Madar-brief-compliance.md` · `Madar-verification-report.md` · `Madar-assets-and-licences.md`

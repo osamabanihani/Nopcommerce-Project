@@ -1,3 +1,5 @@
+> **Historical note / سجل تاريخي:** an earlier stage of the project; it may not match the current store. See `START-HERE.md`.
+
 # Shopping journey UI update
 
 - Refined product cards, price hierarchy, image hover, and consistent purchase buttons.

@@ -55,13 +55,13 @@ function Topic([string]$SystemName,[string]$Title,[string]$Body,[string]$TitleAr
 }
 try {
 $script:arabicId=[int](Query "SELECT TOP 1 Id FROM Language WHERE UniqueSeoCode='ar'").Rows[0][0]
-$null=Query "UPDATE Store SET Name=N'Madar Auto | مدار',CompanyName=N'Madar Auto | مدار',DefaultTitle=N'Madar Auto | مدار',HomepageTitle=N'قطع غيار السيارات في الأردن',HomepageDescription=N'فلاتر وفرامل وقطع تعليق وكهرباء للسيارات'; UPDATE Currency SET Published=CASE WHEN CurrencyCode='JOD' THEN 1 ELSE 0 END; UPDATE Currency SET Rate=1,CustomFormatting='0.000 JOD' WHERE CurrencyCode='JOD';"
+$null=Query "UPDATE Store SET Name=N'Madar Timepieces | مدار للساعات',CompanyName=N'Madar Timepieces | مدار للساعات',DefaultTitle=N'Madar Timepieces | مدار للساعات',HomepageTitle=N'ساعات مدار',HomepageDescription=N'ساعات كلاسيكية وأوتوماتيكية وللمناسبات ورياضية'; UPDATE Currency SET Published=CASE WHEN CurrencyCode='JOD' THEN 1 ELSE 0 END; UPDATE Currency SET Rate=1,CustomFormatting='0.### JOD' WHERE CurrencyCode='JOD';"
 Setting 'storeinformationsettings.defaultstoretheme' 'Madar'
 $categories=@(
-@{slug='filters';en='Filters';ar='الفلاتر';description='Oil, air and cabin filtration.';arabic='فلاتر الزيت والهواء والمقصورة.'},
-@{slug='brakes';en='Brakes';ar='الفرامل';description='Braking system service parts.';arabic='قطع صيانة أنظمة الفرامل.'},
-@{slug='suspension-steering';en='Suspension & steering';ar='التعليق والتوجيه';description='Suspension and steering service parts.';arabic='قطع صيانة نظام التعليق والتوجيه.'},
-@{slug='electrical-lighting';en='Electrical & lighting';ar='الكهرباء والإضاءة';description='Electrical and lighting service parts.';arabic='قطع كهرباء وإضاءة السيارات.'})
+@{slug='classic-watches';en='Classic watches';ar='الساعات الكلاسيكية';description='Classic watches.';arabic='ساعات كلاسيكية.'},
+@{slug='automatic-watches';en='Automatic watches';ar='الساعات الأوتوماتيكية';description='Automatic watches.';arabic='ساعات أوتوماتيكية.'},
+@{slug='dress-watches';en='Dress watches';ar='ساعات المناسبات';description='Dress watches.';arabic='ساعات المناسبات.'},
+@{slug='sport-watches';en='Sport watches';ar='الساعات الرياضية';description='Sport watches.';arabic='ساعات رياضية.'})
 $order=0
 foreach($c in $categories){
 $result=Query "SELECT c.Id FROM Category c JOIN UrlRecord u ON u.EntityId=c.Id AND u.EntityName='Category' WHERE u.Slug=@slug" @{slug=$c.slug}
@@ -71,7 +71,7 @@ Localize 'Category' $id 'Description' $c.arabic
 Slug 'Category' $id $c.slug
 $order++
 }
-Topic 'AboutUs' 'About Madar' '<p>Madar is an educational automotive parts store for Jordan. Confirm part compatibility before ordering.</p>' 'عن مدار' '<p>مدار متجر تعليمي لقطع غيار السيارات موجّه للسوق الأردني. تحقق من توافق القطعة قبل الطلب.</p>'
+Topic 'AboutUs' 'About Madar' '<p>Madar is an educational watch store for Jordan. Specifications, prices and images are illustrative.</p>' 'عن مدار' '<p>مدار متجر ساعات تعليمي موجّه للسوق الأردني. المواصفات والأسعار والصور توضيحية.</p>'
 Topic 'ShippingInfo' 'Shipping & returns' '<p>Shipping and return terms will be confirmed before checkout is enabled.</p>' 'الشحن والإرجاع' '<p>سيتم تحديد شروط الشحن والإرجاع قبل تفعيل إتمام الطلب.</p>'
 Resource 'Account.MyAccount' 'حسابي' $script:arabicId
 Resource 'Account.CustomerOrders' 'طلباتي' $script:arabicId
@@ -141,12 +141,12 @@ Setting 'fixedbyweightbytotalsettings.shippingbyweightbytotalenabled' 'False'
 
 $seed=Get-Content (Join-Path $ProjectRoot 'store-data/localization/ar-JO.json') -Raw -Encoding utf8 | ConvertFrom-Json
 foreach($prop in $seed.PSObject.Properties){Resource $prop.Name ([string]$prop.Value) $script:arabicId}
-$menuTitles=@{'Home page'='الرئيسية';'New products'='وصل حديثًا';'Search'='البحث';'My account'='حسابي';'Blog'='المدونة';'Contact us'='تواصل معنا';'Information'='المعلومات';'Customer service'='خدمة العملاء';'Sitemap'='خريطة الموقع';'Privacy notice'='الخصوصية';'Conditions of Use'='شروط الاستخدام';'Recently viewed products'='شاهدتها مؤخرًا';'Compare products list'='مقارنة القطع';'Orders'='طلباتي';'Addresses'='عناويني';'Shopping cart'='سلة التسوق';'Wishlist'='المفضلة';'Apply for vendor account'='التسجيل كمورّد'}
+$menuTitles=@{'Home page'='الرئيسية';'New products'='وصل حديثًا';'Search'='البحث';'My account'='حسابي';'Blog'='المدونة';'Contact us'='تواصل معنا';'Information'='المعلومات';'Customer service'='خدمة العملاء';'Sitemap'='خريطة الموقع';'Privacy notice'='الخصوصية';'Conditions of Use'='شروط الاستخدام';'Recently viewed products'='شاهدتها مؤخرًا';'Compare products list'='مقارنة الساعات';'Orders'='طلباتي';'Addresses'='عناويني';'Shopping cart'='سلة التسوق';'Wishlist'='المفضلة';'Apply for vendor account'='التسجيل كمورّد'}
 foreach($r in (Query 'SELECT Id,Title FROM MenuItem').Rows){if($menuTitles.ContainsKey([string]$r.Title)){Localize 'MenuItem' ([int]$r.Id) 'Title' $menuTitles[[string]$r.Title]}}
 foreach($r in (Query 'SELECT Id,Name FROM Menu').Rows){if($menuTitles.ContainsKey([string]$r.Name)){Localize 'Menu' ([int]$r.Id) 'Name' $menuTitles[[string]$r.Name]}}
 Topic 'ShippingInfo' 'Shipping & returns' '<p>Educational store: no real shipments or payments. Demo delivery within Jordan costs 3 JOD, free from 100 JOD. Illustrative delivery time: 2–4 working days. No commercial warranty or return service is offered by this demonstration.</p>' 'الشحن والإرجاع' '<p>المتجر تعليمي ولا ينفذ شحنات أو دفعات حقيقية. التوصيل التجريبي داخل الأردن 3 دنانير، ومجاني من 100 دينار. المدة التوضيحية 2–4 أيام عمل. لا يقدم هذا العرض ضمانًا أو خدمة استرجاع تجارية.</p>'
 Topic 'PrivacyInfo' 'Privacy notice' '<p>This local educational store saves account details, demo addresses and orders in its local database. Use fictitious details for testing. The AI assistant runs locally via Ollama; do not enter personal or financial information. No banking details are collected by the CliQ simulation.</p>' 'الخصوصية' '<p>يحفظ هذا المتجر التعليمي بيانات الحساب والعناوين والطلبات التجريبية بقاعدة محلية. استخدم بيانات وهمية للاختبار. يعمل المساعد محليًا عبر Ollama؛ لا تدخل معلومات شخصية أو مالية. محاكاة كليك لا تجمع بيانات بنكية.</p>'
-Topic 'ConditionsOfUse' 'Conditions of use' '<p>Educational demonstration only. Catalog references, prices, stock and generated illustrations are for demonstration. Vehicle compatibility is not certified. Do not use this store to select or purchase parts for actual installation. CliQ is simulated and no money should be transferred.</p>' 'شروط الاستخدام' '<p>هذا متجر تعليمي فقط. الرموز والأسعار والمخزون والصور المولدة للعرض. توافق السيارات غير معتمد؛ لا تعتمد عليه لاختيار قطع للتركيب الفعلي. كليك محاكاة ولا ينبغي تحويل أموال.</p>'
+Topic 'ConditionsOfUse' 'Conditions of use' '<p>Educational demonstration only. Watch specifications, prices, stock and rendered images are illustrative. No certification, warranty or water-resistance rating is claimed. CliQ is simulated and no money should be transferred.</p>' 'شروط الاستخدام' '<p>هذا متجر تعليمي فقط. مواصفات الساعات وأسعارها ومخزونها وصورها توضيحية، ولا ندّعي شهادات أو ضمانًا أو مقاومة ماء. كليك محاكاة ولا ينبغي تحويل أموال.</p>'
 Setting 'storeinformationsettings.facebooklink' ''
 Setting 'storeinformationsettings.twitterlink' ''
 Setting 'storeinformationsettings.youtubelink' ''
@@ -158,12 +158,12 @@ $madarProductId=[int](Query 'SELECT Id FROM Product WHERE Sku=@sku' @{sku=$p.sku
 $pic=Query 'SELECT PictureId FROM Product_Picture_Mapping WHERE ProductId=@id' @{id=$madarProductId}
 if($pic.Rows.Count){
 $pictureId=[int]$pic.Rows[0][0]
-$bytes=[IO.File]::ReadAllBytes((Join-Path $ProjectRoot ('store-data/images/'+$p.sku+'.png')))
+$bytes=[IO.File]::ReadAllBytes((Join-Path $ProjectRoot ('store-data/images/watch-'+$p.sku.Substring($p.sku.Length-3)+'.jpg')))
 $null=Query 'UPDATE PictureBinary SET BinaryData=@bytes WHERE PictureId=@id; UPDATE Picture SET IsNew=1 WHERE Id=@id' @{bytes=$bytes;id=$pictureId}
 }
 if(!$pic.Rows.Count){
-$pictureId=InsertRow 'Picture' @{MimeType='image/png';SeoFilename=$p.sku.ToLowerInvariant();AltAttribute=($p.name+' — educational illustration');TitleAttribute=$p.name;IsNew=1}
-$bytes=[IO.File]::ReadAllBytes((Join-Path $ProjectRoot ('store-data/images/'+$p.sku+'.png')))
+$pictureId=InsertRow 'Picture' @{MimeType='image/jpeg';SeoFilename=$p.sku.ToLowerInvariant();AltAttribute=($p.name+' — educational illustration');TitleAttribute=$p.name;IsNew=1}
+$bytes=[IO.File]::ReadAllBytes((Join-Path $ProjectRoot ('store-data/images/watch-'+$p.sku.Substring($p.sku.Length-3)+'.jpg')))
 $null=InsertRow 'PictureBinary' @{PictureId=$pictureId;BinaryData=$bytes}
 $null=InsertRow 'Product_Picture_Mapping' @{ProductId=$madarProductId;PictureId=$pictureId;DisplayOrder=0}
 }
@@ -173,4 +173,5 @@ $null=Query 'UPDATE c SET PictureId=(SELECT TOP 1 pm.PictureId FROM Product_Cate
 $transaction.Commit()
 Write-Output 'Madar identity, currency and four bilingual categories configured.'
 } catch { $transaction.Rollback(); throw } finally {$connection.Close()}
-
+# Names, descriptions, specifications, collection images and URLs come from the catalog updater.
+& (Join-Path $PSScriptRoot 'Apply-MadarCatalog.ps1') -Server $Server -Database $Database

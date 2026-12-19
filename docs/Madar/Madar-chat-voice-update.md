@@ -1,3 +1,5 @@
+> **Historical note / سجل تاريخي:** an earlier stage of the project; it may not match the current store. See `START-HERE.md`.
+
 # Madar conversation and voice
 
 Shared conversation layout now serves the floating assistant and full page. It includes message bubbles, product reply cards, quick prompts, optional budget/category fields, and Enter/Shift+Enter keyboard handling.

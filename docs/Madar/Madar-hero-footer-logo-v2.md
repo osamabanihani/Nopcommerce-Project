@@ -1,3 +1,5 @@
+> **Historical note / سجل تاريخي:** an earlier stage of the project; it may not match the current store. See `START-HERE.md`.
+
 # Hero, footer and logo — second design direction
 
 This update supersedes the hero/footer/logo described in Madar-identity-refresh.md.

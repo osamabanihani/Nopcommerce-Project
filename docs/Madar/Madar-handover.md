@@ -1,4 +1,6 @@
-﻿# تشغيل وتسليم مدار
+> **Historical note / سجل تاريخي:** an earlier stage of the project; it may not match the current store. See `START-HERE.md`.
+
+# تشغيل وتسليم مدار
 
 المشروع محلي في مجلد work/MadarAuto داخل مجلد المحادثة. يلزم نسخ مجلد المشروع مع نسخة احتياطية لقاعدة MadarAutoStore عند النقل؛ ملفات الكود لا تنقل قاعدة البيانات.
 

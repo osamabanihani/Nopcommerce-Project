@@ -49,7 +49,7 @@ public class MadarSpeechController(IWebHostEnvironment environment, IConfigurati
             Response.Headers.CacheControl = "no-store";
             return File(audio.ToArray(), "audio/wav");
         }
-        catch (Exception exception) when (exception is Win32Exception or IOException or OperationCanceledException)
+        catch (Exception exception) when (exception is Win32Exception or IOException or InvalidDataException or OperationCanceledException)
         {
             logger.LogWarning("MADAR local speech unavailable: {Type}", exception.GetType().Name);
             return StatusCode(503, new { message = "Speech is unavailable. The written answer remains available." });

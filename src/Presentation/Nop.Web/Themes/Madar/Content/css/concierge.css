@@ -1,0 +1,82 @@
+/* Madar AI concierge: floating widget and full page. Tokens come from maison.css. */
+
+/* The launcher stays at the physical lower-right corner in both directions. */
+.madar-help-widget { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 900; }
+.madar-help-widget.is-yielding .madar-help-launcher { opacity: 0; visibility: hidden; pointer-events: none; }
+.madar-help-launcher { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; border: 1px solid var(--mz-accent); border-radius: 0; background: var(--mz-accent); color: var(--mz-on-accent); font: 13px/1 var(--mz-sans); cursor: pointer; }
+.madar-help-launcher svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.madar-help-launcher .mv-ai-badge, .madar-help-launcher .madar-help-dot { display: none; }
+.mz-scrolled-down .madar-help-launcher span:not(.madar-help-dot) { display: none; }
+.mz-scrolled-down .madar-help-launcher { width: 52px; padding: 0; justify-content: center; }
+
+.madar-help-panel { position: absolute; right: 0; bottom: 64px; width: min(410px, calc(100vw - 32px)); max-height: calc(100dvh - 110px); display: flex; flex-direction: column; background: var(--mz-page); color: var(--mz-ink); border: 1px solid var(--mz-line); box-shadow: 0 24px 60px rgba(30, 16, 10, .18); }
+.madar-help-panel[hidden] { display: none; }
+.madar-help-panel > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--mz-line); }
+.madar-help-panel h2 { margin: 0; font: 15px/1.6 var(--mz-sans); text-transform: uppercase; letter-spacing: var(--mz-track); }
+.madar-help-panel header p { margin: 4px 0 0; color: var(--mz-muted); font-size: 14px; }
+#madar-help-close { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; }
+#madar-help-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.madar-help-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 18px; }
+.madar-help-welcome { margin: 16px 0; color: var(--mz-muted); }
+
+.madar-chat-log { display: flex; flex-direction: column; gap: 14px; max-height: 320px; min-height: 90px; overflow: auto; overscroll-behavior: contain; padding: 16px 0 12px; scrollbar-width: thin; }
+.madar-chat-bubble { align-self: flex-start; max-width: 94%; padding: 14px 16px; background: var(--mz-surface); line-height: 1.75; text-align: start; overflow-wrap: anywhere; }
+.madar-chat-bubble p { margin: 0; }
+.madar-chat-bubble--user { align-self: flex-end; background: var(--mz-accent); color: var(--mz-on-accent); }
+.madar-chat-bubble--user p { color: inherit; }
+.madar-chat-suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 16px; }
+.madar-chat-suggestions[hidden] { display: none; }
+.madar-chat-suggestions button { min-height: 38px; padding: 6px 12px; border: 1px solid var(--mz-line); border-radius: 0; background: transparent; color: var(--mz-ink); font: 14px/1.5 var(--mz-serif); cursor: pointer; }
+.madar-chat-suggestions button:hover { border-color: var(--mz-ink); }
+form.madar-chat-form { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; border: 0; background: transparent; }
+.madar-chat-options summary { cursor: pointer; padding: 8px 0; color: var(--mz-muted); font-size: 14px; }
+.madar-chat-option-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 8px 0; }
+.madar-chat-option-fields > div:only-child { grid-column: 1 / -1; }
+.madar-chat-option-fields label { display: block; margin-bottom: 4px; color: var(--mz-muted); font-size: 13px; }
+.madar-chat-option-fields input, .madar-chat-option-fields select { width: 100%; }
+.madar-chat-composer { border: 1px solid var(--mz-line); background: var(--mz-field); padding: 10px 12px; }
+.madar-chat-composer:focus-within { border-color: var(--mz-ink); }
+.madar-help-body .madar-chat-composer textarea, .madar-assistant .madar-chat-composer textarea { width: 100%; min-height: 62px; max-height: 160px; padding: 4px 0; border: 0; background: transparent; box-shadow: none; resize: vertical; font-size: 16px; }
+.madar-chat-composer label { font-size: 13px; color: var(--mz-muted); }
+.madar-chat-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
+.madar-chat-tools button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 0; font: 12px/1 var(--mz-sans); text-transform: uppercase; letter-spacing: var(--mz-track); cursor: pointer; }
+.madar-chat-mic { background: transparent; color: var(--mz-ink); border: 1px solid var(--mz-line); }
+.madar-chat-mic.is-listening { background: #8d2525; border-color: #8d2525; color: #fff; }
+.madar-chat-send { background: var(--mz-accent); color: var(--mz-on-accent); border: 1px solid var(--mz-accent); }
+.madar-chat-tools button:disabled { opacity: .5; cursor: not-allowed; }
+.madar-chat-tools svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.madar-chat-status { margin: 0; color: var(--mz-muted); font-size: 13px; }
+.madar-chat-status:empty, .madar-chat-consent[hidden], .madar-chat-products:empty { display: none; }
+.madar-chat-consent { padding: 14px; border: 1px solid var(--mz-line); background: var(--mz-surface); text-align: start; }
+.madar-chat-consent p { margin: 0 0 12px; font-size: 14px; }
+.madar-chat-consent > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.madar-chat-consent button { min-height: 44px; padding: 0 14px; border: 1px solid var(--mz-line); background: var(--mz-page); color: var(--mz-ink); font-family: var(--mz-serif); cursor: pointer; }
+.madar-chat-consent button:first-child { background: var(--mz-accent); border-color: var(--mz-accent); color: var(--mz-on-accent); }
+.madar-chat-products { display: grid; gap: 8px; margin-top: 12px; }
+.madar-chat-product { display: flex; align-items: center; gap: 12px; padding: 8px; background: var(--mz-page); border: 1px solid var(--mz-line); color: var(--mz-ink); text-decoration: none; }
+.madar-chat-product:hover { border-color: var(--mz-ink); }
+.madar-chat-product img { width: 64px; height: 64px; flex: none; object-fit: cover; }
+.madar-chat-product strong { display: block; font: 13px/1.6 var(--mz-sans); }
+.madar-chat-product small { display: block; margin-top: 2px; color: var(--mz-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.madar-chat-listen { margin-top: 10px; padding: 4px 0; background: none; border: 0; border-bottom: 1px solid var(--mz-line); color: var(--mz-muted); font-size: 13px; cursor: pointer; }
+.madar-chat-listen[aria-pressed="true"] { color: var(--mz-ink); }
+.madar-help-full { display: inline-block; margin-top: 14px; font-size: 14px; }
+.madar-help-note { margin: 10px 0 0; color: var(--mz-muted); font-size: 13px; }
+
+/* Full assistant page */
+.madar-assistant { max-width: 760px; margin: 48px auto 80px; padding: 0 20px; text-align: center; }
+.madar-assistant > p { max-width: 560px; margin-inline: auto; }
+.madar-assistant form, .madar-assistant .madar-chat-log { text-align: start; }
+.madar-assistant .madar-chat-log { max-height: 520px; min-height: 160px; margin: 24px 0 16px; padding: 20px; border: 1px solid var(--mz-line); }
+.madar-assistant .madar-chat-suggestions { justify-content: center; margin: 20px 0; }
+.madar-assistant .madar-chat-products { grid-template-columns: 1fr 1fr; }
+
+@media (max-width: 600px) {
+  .madar-help-launcher { width: 52px; padding: 0; justify-content: center; }
+  .madar-help-launcher span:not(.madar-help-dot) { display: none; }
+  .madar-help-panel { position: fixed; right: 8px; left: 8px; bottom: 80px; width: auto; max-height: calc(100dvh - 100px); }
+  .madar-chat-log { max-height: 32dvh; }
+  .madar-assistant { margin-top: 28px; }
+  .madar-assistant .madar-chat-log { max-height: 45dvh; padding: 14px; }
+  .madar-assistant .madar-chat-products, .madar-chat-option-fields { grid-template-columns: 1fr; }
+}
