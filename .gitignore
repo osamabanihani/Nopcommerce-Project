@@ -225,3 +225,6 @@ ADMIN-DEMO.txt
 !**/App_Data/appsettings.Madar.example.json
 # Upstream automation is not configured for this educational repository
 .github/workflows/
+
+# Required upstream globalization distribution
+!src/Presentation/Nop.Web/wwwroot/lib_npm/cldr-data/main/main.zip
