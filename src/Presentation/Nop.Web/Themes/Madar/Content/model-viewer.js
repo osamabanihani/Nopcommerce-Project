@@ -63,7 +63,7 @@ function boot() {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMapping = config.toneMapping === 'aces' ? THREE.ACESFilmicToneMapping : THREE.NeutralToneMapping;
     renderer.toneMappingExposure = 1;
     const canvas = renderer.domElement;
     canvas.setAttribute('role', 'img');
@@ -71,7 +71,7 @@ function boot() {
     stage.prepend(canvas);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(24, 1, 0.05, 20);
+    const camera = new THREE.PerspectiveCamera((config.camera && config.camera.fov) || 24, 1, 0.05, 20);
     const pivot = new THREE.Group();       // rotated by the user (yaw about world Y, pitch about world X)
     const watch = new THREE.Group();       // authored model space, turned dial-to-camera, 12 o'clock up
     watch.rotation.x = Math.PI / 2;
@@ -199,7 +199,7 @@ function boot() {
           M.leatherOutside.normalMap = n; M.leatherOutside.roughnessMap = r; M.leatherOutside.needsUpdate = true;
         } else if (kind === 'rubber') {
           const [n, r] = await Promise.all([texture('rubberNormal'), texture('rubberRough')]);
-          M.rubber.normalMap = n; M.rubber.roughnessMap = r; M.rubber.needsUpdate = true;
+          M.rubber.normalMap = n; M.rubber.normalScale.set(0.35, 0.35); M.rubber.roughnessMap = r; M.rubber.needsUpdate = true;
         }
         await renderer.compileAsync(scene, camera);
         return mesh;
@@ -295,8 +295,22 @@ function boot() {
         const ktx2 = new KTX2Loader().setTranscoderPath(config.vendor + 'addons/libs/basis/').detectSupport(renderer);
         const hdr = await ktx2.loadAsync(base + config.environment.file);
         hdr.mapping = THREE.EquirectangularReflectionMapping;
-        scene.environment = hdr;
-        scene.environmentIntensity = config.environment.intensity;
+        const groups = config.environment.groups;
+        if (groups) {
+          // each part gets its own reflection angle and strength, as the reference does
+          for (const [key, g] of Object.entries(groups)) {
+            if (key.startsWith('_')) continue;
+            for (const role of g.roles) {
+              const m = M[role]; if (!m) continue;
+              m.envMap = hdr; m.envMapIntensity = g.intensity;
+              m.envMapRotation.set(g.rotation[0], g.rotation[1], g.rotation[2]);
+              m.needsUpdate = true;
+            }
+          }
+        } else {
+          scene.environment = hdr;
+          scene.environmentIntensity = config.environment.intensity;
+        }
         root.dataset.environment = 'ktx2';
         ktx2.dispose();
       } catch (error) {
@@ -323,11 +337,14 @@ function boot() {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       const size = frameBox.getSize(new THREE.Vector3());
-      const radius = 0.5 * Math.max(size.x, size.y, size.z) * 1.22;   // margin close to the reference framing
+      const radius = 0.5 * Math.max(size.x, size.y, size.z) * 1.45;   // margin close to the reference framing
       const vfov = THREE.MathUtils.degToRad(camera.fov);
       const hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
       const distance = radius / Math.sin(Math.min(vfov, hfov) / 2);
-      camera.position.set(0, 0, distance);
+      // the camera orbits to the reference angle (theta about the vertical, phi from the top); the user's drag turns the watch
+      const cam = config.camera || {};
+      const theta = THREE.MathUtils.degToRad(cam.theta || 0), phi = THREE.MathUtils.degToRad(cam.phi == null ? 90 : cam.phi);
+      camera.position.setFromSphericalCoords(distance, phi, theta);
       camera.near = distance / 20; camera.far = distance * 4;
       camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();

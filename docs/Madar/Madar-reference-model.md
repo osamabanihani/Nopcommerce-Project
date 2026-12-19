@@ -82,7 +82,9 @@ Colours come from the reference page's public configuration module: gold #f8c677
 
 | Behaviour | Source | Here |
 |---|---|---|
-| Watch upright, turned about 35° to show the crown; options panel beside it | Observed | Same pose (yaw −0.6 rad, pitch 0.12) |
+| Watch upright, seen from the 9 o'clock side with the crown at the far edge; options panel beside it | Observed; exact values in the module (camera fov 30°, phi 90°, theta −25°) | Same camera: it orbits to theta −25° at eye level with a 30° lens; the user's drag turns the watch |
+| Light grey stage (#F7F7F7), ACES Filmic tone mapping | Module | Same |
+| Each part reflects the environment at its own angle and strength (case 1.5, dial 1.75, bracelet 1.5, leather and rubber 2, glass 2) | Module | Same values through three.js `envMapRotation`; the hands use the case angle, because the module's own hand angle turns them dark in three.js |
 | Horizontal drag turns the watch freely; vertical mouse drag tilts it | Observed | Same; tilt limited to ±63° |
 | On release the watch springs back to its pose in about 1.5 s | Observed | Same, with a damped spring |
 | No automatic rotation; the mouse wheel scrolls the page | Observed | Same |
@@ -94,7 +96,7 @@ Colours come from the reference page's public configuration module: gold #f8c677
 | Specifications overlay with callouts and glowing lume | Observed | Not built |
 | Price and purchase | Observed | Left out on purpose |
 | Brushed (anisotropic) metal, caseback engraving, hand shadows, transmissive glass | Inferred from the module | Approximated: polished metal, no engraving, no hand shadows, a light transparent glass |
-| Lighting and dial white | — | Approximate: the dial renders slightly greyer and the metal more contrasted than the reference (see `compare-desktop.jpg`) |
+| Overall look | — | Close to the reference after the change above (pale gold, white dial); the reference's brushed sides and SMAA smoothing are not reproduced, so edges and flat sides look slightly harder (see `r2-cmp.jpg`) |
 
 Added here, not in the reference: keyboard control (arrow keys turn 15°, Home or Escape resets), a Reset view button, and a pause button that stops the seconds hand.
 
@@ -146,4 +148,4 @@ Not executed in this round: checkout, payment-method selection (CliQ Demo, PayPa
 
 Test data left behind: two guest carts from these runs, each with Madar Classic 01, one with MADAR10 applied. They belong to throwaway browser sessions and can be removed from the admin area.
 
-Screenshots (local only, contain Cartier imagery): `C:\Users\user\Desktop\NopCommerce Project\reference-comparison-local\model-preview-20261220\`: `compare-desktop.jpg`, `variants-sheet.jpg`, `date3-sheet.jpg`, `h-compare.jpg`, `m-sheet.jpg`, `en-dark.png`, `i-fallback.png`.
+Screenshots (local only, contain Cartier imagery): `C:\Users\user\Desktop\NopCommerce Project\reference-comparison-local\model-preview-20261220\`: `r2-cmp.jpg` (reference beside the current render), `compare-desktop.jpg` (before the lighting change), `variants-sheet.jpg`, `date3-sheet.jpg`, `h-compare.jpg`, `m-sheet.jpg`, `en-dark.png`, `i-fallback.png`.
