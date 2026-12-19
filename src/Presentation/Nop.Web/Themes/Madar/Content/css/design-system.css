@@ -128,3 +128,42 @@ html[dir=rtl] .mv-hero-copy h1 {letter-spacing:0;line-height:1.35;max-width:14ch
 .mh-bottom>nav {scrollbar-width:none}
 .mh-bottom>nav::-webkit-scrollbar {display:none}
 @media(max-width:650px){.html-product-details-page .breadcrumb{margin-bottom:8px;padding-block:14px}.mv-product-page{padding-top:8px}.mv-hero-copy h1,html[dir=rtl] .mv-hero-copy h1{max-width:100%}}
+
+/* Commerce completion: product hierarchy, compact cart and guided checkout. */
+.mv-product-page .product-essential {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.mv-product-page .product-essential>.gallery,.mv-product-page .product-essential>.overview {float:none;width:100%;margin:0;min-width:0}
+.mv-product-page .gallery {border:1px solid var(--madar-line);border-radius:20px;background:var(--madar-soft)}
+.mv-product-page .overview {padding:8px 0;text-align:start}
+.mv-product-page .overview .product-name {margin-bottom:16px;border-bottom:0}
+.mv-product-page .overview .prices {padding-block:20px;margin-block:18px;border-block:1px solid var(--madar-line)}
+.mv-product-page .overview .add-to-cart {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-block:22px}
+.mv-product-page .overview .qty-input {width:76px;min-height:50px;border:1px solid var(--madar-line);border-radius:10px;text-align:center;font-size:16px}
+.mv-product-page .overview-buttons {display:flex;gap:10px;flex-wrap:wrap;padding-block:16px;border-top:1px solid var(--madar-line)}
+.mv-product-page .overview-buttons>div {margin:0}
+.mv-product-page .overview-buttons button {min-height:44px;border-radius:9px;font-size:13px}
+.mv-product-page .full-description {margin-top:30px;padding:28px;background:var(--madar-soft);border:1px solid var(--madar-line)}
+.mv-product-reviews {border:1px solid var(--madar-line);border-radius:18px;background:var(--madar-surface)}
+.mv-review-disclosure summary {cursor:pointer;min-height:48px;font-weight:600}
+.mv-review-disclosure .inputs {text-align:start;margin-bottom:18px}
+.mv-review-disclosure .inputs label {display:block;width:auto;margin:0 0 8px;text-align:start}
+.mv-review-disclosure .inputs input[type=text],.mv-review-disclosure .inputs textarea {width:100%;max-width:none}
+.shopping-cart-page .cart {background:var(--madar-surface)}
+.shopping-cart-page .cart th {background:var(--madar-soft);font-size:12px;color:var(--madar-muted)}
+.shopping-cart-page .cart .product a {font-size:15px}
+.shopping-cart-page .cart td {vertical-align:middle}
+.shopping-cart-page .cart .qty-input {width:64px;min-height:44px;border:1px solid var(--madar-line);background:var(--madar-bg);color:var(--madar-text)}
+.shopping-cart-page .cart-total .order-total {font-variant-numeric:tabular-nums}
+.shopping-cart-page .cart-footer .totals {box-shadow:0 8px 28px #17212a08}
+.checkout-page .opc .tab-section {border-radius:14px;margin-bottom:12px}
+.checkout-page .opc .step-title {padding:16px 20px}
+.checkout-page .opc .active .step-title {border-inline-start:3px solid var(--md-accent)}
+.checkout-page .opc .buttons .button-1 {min-height:48px;min-width:160px;font-size:14px}
+.checkout-page .opc .inputs {margin-bottom:18px}
+.checkout-page .opc .inputs label {display:block;text-align:start;width:auto;margin:0 0 8px}
+.checkout-page .opc .inputs input:not([type=checkbox]):not([type=radio]),.checkout-page .opc .inputs select {width:100%;max-width:560px}
+.checkout-page .opc .method-description {margin-top:7px;line-height:1.8}
+.checkout-page .opc .payment-info .info {font-size:14px;line-height:1.9}
+.checkout-page input[type=radio],.checkout-page input[type=checkbox] {accent-color:#ab8500;width:19px;height:19px;vertical-align:middle}
+@media(min-width:1100px){.mv-product-page .gallery{position:sticky;top:24px}}
+@media(max-width:800px){.mv-product-page .product-essential{grid-template-columns:1fr;gap:24px}.mv-product-page .gallery{position:static}.mv-product-page .overview{padding:0}.mv-product-page .full-description{padding:22px}.shopping-cart-page .cart-footer .totals{box-shadow:none}}
+@media(max-width:650px){.mv-product-page .overview .add-to-cart{display:grid;grid-template-columns:76px minmax(0,1fr)}.mv-product-page .overview .add-to-cart-button{width:100%;margin:0}.mv-product-page .overview-buttons button{font-size:12px}.checkout-page .opc .buttons .button-1{width:100%}.checkout-page .opc .step-title{padding:14px 16px}.checkout-page .opc .step-title .title{font-size:14px}}
