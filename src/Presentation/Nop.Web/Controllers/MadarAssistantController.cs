@@ -30,7 +30,7 @@ public class MadarAssistantController(
     private static readonly SemaphoreSlim RequestSlots = new(2, 2);
     private static string _indexKey;
     private static float[][] _indexVectors;
-    private static readonly string[] CategorySlugs = ["filters", "brakes", "suspension-steering", "electrical-lighting"];
+    private static readonly string[] CategorySlugs = ["classic-watches", "automatic-watches", "dress-watches", "sport-watches"];
 
     [HttpGet("parts-assistant")]
     public IActionResult Index() => View();
@@ -54,7 +54,7 @@ public class MadarAssistantController(
                 new { Question="shipping delivery cost Jordan free delivery توصيل شحن الأردن سعر مدة", Ar="التوصيل تجريبي داخل الأردن: 3 دنانير، ومجاني من 100 دينار. المدة التوضيحية 2–4 أيام عمل. لا تُرسل شحنات حقيقية.", En="Demo delivery in Jordan costs 3 JOD, free from 100 JOD. Illustrative delivery time: 2–4 working days. No real shipments." },
                 new { Question="payment CliQ cliq transfer bank كليك دفع تحويل بنك", Ar="كليك هنا محاكاة تعليمية فقط. لا تحوّل أموالًا. يبقى الطلب غير مدفوع للمراجعة اليدوية.", En="CliQ is an educational simulation. Do not transfer money. Orders remain unpaid for manual review." },
                 new { Question="coupon discount voucher MADAR10 MADAR5 خصم كوبون قسيمة", Ar="MADAR10 خصم 10٪، وMADAR5 خصم 5 دنانير. لا يتراكمان؛ يُطبّق الخصم الأنسب.", En="MADAR10 gives 10% off; MADAR5 gives 5 JOD off. They do not stack; the best discount applies." },
-                new { Question="compatibility vehicle fitment VIN car model Toyota Hyundai Kia توافق سيارة شاصي موديل", Ar="القطع والرموز داخلية تعليمية. لا أؤكد توافق قطعة مع سيارة أو رقم شاصي. يلزم كتالوج مورّد موثوق قبل الاستخدام الفعلي.", En="Parts and references are educational. I cannot certify fitment to a vehicle or VIN. A verified supplier catalog is required for real use." },
+                new { Question="compatibility watch size material strap movement steel leather automatic quartz مقاس ساعة خامة سوار حركة", Ar="الساعات والأسعار والمواصفات توضيحية. راجع المقاس والخامة والحركة قبل شراء ساعة حقيقية.", En="Watch specifications and prices are illustrative. Confirm size, materials and movement before a real purchase." },
                 new { Question="return refund exchange policy استرجاع إرجاع استبدال ضمان", Ar="المتجر عرض جامعي، بدون بيع أو استرجاع أموال حقيقي. يلزم اعتماد سياسة تجارية قبل البيع الفعلي.", En="This is an educational store with no real sales or refunds. A commercial return policy must be adopted before live trading." }
             };
             // Explicit store-policy language takes precedence over vector similarity.
@@ -106,7 +106,7 @@ public class MadarAssistantController(
             }
             var candidates = allProducts.Where(p => eligibleIds.Contains(p.Id) && (!budget.HasValue || p.Price <= budget.Value)).ToList();
             if (candidates.Count == 0)
-                return Json(new { message = ar ? "لا توجد قطع ضمن الميزانية والقسم المحددين." : "No parts match this budget and category.", products = Array.Empty<object>() });
+                return Json(new { message = ar ? "لا توجد ساعات ضمن الميزانية والقسم المحددين." : "No watches match this budget and category.", products = Array.Empty<object>() });
 
             // EmbeddingGemma's query/document prefixes distinguish retrieval roles. No keyword fallback is called AI.
             var docs = new List<string>();
@@ -146,12 +146,12 @@ public class MadarAssistantController(
                     reason = PlainText(description)
                 });
             }
-            return Json(new { message = ar ? "هذه أقرب قطع لطلبك بحسب التشابه الدلالي. بيانات الكتالوج تعليمية؛ لا يُضمن توافقها مع سيارة محددة." : "Closest semantic matches from the live educational catalog. Vehicle compatibility is not certified.", products });
+            return Json(new { message = ar ? "هذه أقرب ساعات لتفضيلاتك من الكتالوج التعليمي. المقاسات والخامات والأسعار توضيحية." : "Closest watch matches from the educational catalog. Specifications, prices and images are illustrative.", products });
         }
         catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or JsonException or InvalidDataException)
         {
             logger.LogWarning("MADAR local embedding service unavailable: {Type}", exception.GetType().Name);
-            return StatusCode(503, new { message = ar ? "مساعد القطع غير متاح حاليًا. شغّل Ollama ونموذج embeddinggemma:300m على جهاز المتجر وحاول ثانية، أو تصفّح المجموعات." : "The parts assistant is unavailable. Start Ollama with embeddinggemma:300m on the store computer and try again, or browse the collections." });
+            return StatusCode(503, new { message = ar ? "مساعد الساعات غير متاح حاليًا. شغّل Ollama ونموذج embeddinggemma:300m على جهاز المتجر وحاول ثانية، أو تصفّح المجموعات." : "The watch concierge is unavailable. Start Ollama with embeddinggemma:300m on the store computer and try again, or browse the collections." });
         }
         finally { RequestSlots.Release(); }
     }

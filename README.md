@@ -1,38 +1,25 @@
-# Madar Auto | مدار
+# Madar Timepieces — final watch conversion
 
-Educational automotive parts store for Jordan, built with **nopCommerce 5.00.2**, **.NET 10** and **SQL Server**.
+60 educational watches, four collections of 15: classic, automatic, dress and sport. Arabic/English, JOD, light/dark controls, wishlist, comparison, email sharing, coupons and native nopCommerce checkout retained.
 
-## Features
-- Custom black and yellow storefront, Arabic/English with RTL/LTR, light/dark modes and responsive layouts.
-- Four categories and 60 educational products with independent illustrations, prices and descriptions.
-- Cart, wishlist, product sharing, reviews and checkout.
-- MADAR10 percentage coupon and MADAR5 fixed discount. Demo shipping: 3 JOD, free from 100 JOD.
-- CliQ simulation and integrated PayPal Sandbox. Order #7 passed end-to-end testing: 9 JOD settled as 12.69 USD, marked Paid.
-- Local semantic search and recommendations using Ollama embeddinggemma:300m, store policy answers, optional voice input and local Arabic speech output.
+## Original 3D experience
+The local Three.js model is an original procedural, illustrative Madar watch. Drag rotates it; page scrolling changes its angle. Pause and reduced-motion controls are supported, with a static fallback for unavailable WebGL. This is not a Cartier model or an exact reproduction of its website animation. Cartier reference could not be inspected directly. No Cartier branding or models are distributed.
 
-## Run locally
-Install .NET SDK 10 and SQL Server. Build `src/Presentation/Nop.Web/Nop.Web.csproj`, then the CliQ, shipping and PayPal projects listed in [the startup guide](docs/Madar/START-HERE.md). Set `SolutionDir` to your absolute `src/` path when building plugins.
+60 catalog images were rendered independently from this model with variant case, dial and strap colors. They illustrate educational products rather than commercial certified timepieces. Editorial photography: https://images.unsplash.com/photo-1524805444758-089113d48a6d and https://images.unsplash.com/photo-1523275335684-37898b6baf30 . Three.js MIT license is included beside the local module.
 
-For a fresh database, run the nopCommerce installer at startup and choose your own administrator credentials. Install the three plugins through Administration, then use the catalog and image initialization tools under `tools/` for the educational data. The private delivery backup is supplied separately and is not stored in this public repository.
+## Verification
+- .NET build: zero warnings and errors.
+- 60 product pages: HTTP 200.
+- 48 page/viewport/language combinations sampled; no horizontal overflow.
+- Wishlist images checked after decoding: no broken images.
+- Original 3D canvas ready; drag changed pixels; pause state toggled.
+- Watch AI query returned HTTP 200 and 3 recommendations under 200 JOD.
+- CliQ demo order 11 completed; remains a non-paid simulated transfer.
+- PayPal Sandbox integration preserved. Currency suite passed 100,000 rounding/round-trip cases. Previous completed Sandbox capture was order 7; a new PayPal buyer capture was not repeated in this watch conversion.
+- Six editable PowerPoint slides with Arabic notes passed structural/layout and re-import checks.
 
-For a restored private delivery database, copy `src/Presentation/Nop.Web/App_Data/appsettings.Madar.example.json` to `appsettings.json` in the same directory and adjust the connection string. Never commit this local file.
+## Restore and run
+Restore MadarAutoStore.bak to a local SQL Server database and configure App_Data/appsettings.json using the included example. Build using Setup-Madar.ps1; run tools/Start-Madar.ps1. Restore is the preferred installation path for this finished catalog. Do not rerun the historical auto-parts seed script Initialize-Madar.ps1.
+PayPal client/secret and email passwords are removed from the delivery database. Configure your own Sandbox credentials to repeat PayPal tests; never use a real card. Ollama embeddinggemma:300m is required for semantic recommendations. Voice input requires browser support and user permission.
 
-```powershell
-dotnet run --no-build --no-launch-profile --project src/Presentation/Nop.Web/Nop.Web.csproj --urls https://localhost:61484
-```
-
-Install Ollama, run `ollama pull embeddinggemma:300m`, and keep its service running. Arabic speech setup is documented in [README-MADAR.md](README-MADAR.md).
-
-## PayPal and demo limits
-PayPal uses Sandbox credentials entered locally in the administration panel. Credentials and database backups are excluded from Git. Use a Sandbox Personal buyer account and fictitious balance, never a real card. The fixed educational conversion is 1 USD = 0.709 JOD and applies only in Sandbox. Local return/capture was tested; public webhooks and live payments require a separate deployment configuration.
-
-Product data and generated illustrations are educational. Vehicle fitment is not certified. The hero video requires an internet connection and has a local fallback. Microphone support depends on the browser and user consent.
-
-## Documentation
-- [Brief compliance](docs/Madar/Madar-brief-compliance.md)
-- [PowerPoint presentation](docs/presentation/MadarAuto-Final-Presentation.pptx)
-- [Arabic presentation script](docs/Madar/Madar-presentation-script.md)
-- [PayPal verification](docs/Madar/Madar-PayPal-status.md)
-
-## Upstream and licensing
-Based on [nopCommerce](https://github.com/nopSolutions/nopCommerce). Preserve the upstream license and required Powered by nopCommerce attribution. Original project documentation is preserved in [README-nopCommerce.md](README-nopCommerce.md). Third-party model and media notices remain with their assets.
+Historical product URLs are retained for backwards compatibility; current visible names and SKUs are watches.

@@ -1,12 +1,12 @@
-﻿@using Nop.Core
+@using Nop.Core
 @inject IWorkContext workContext
 @{ Layout="_ColumnsOne"; var ar=(await workContext.GetWorkingLanguageAsync()).Rtl; }
-<section class="madar-assistant"><h1>@(ar ? "مساعد مدار الذكي" : "Madar AI assistant")</h1><p>@(ar ? "ابحث عن قطعة، حدد ميزانيتك، أو اسأل عن الشحن والدفع والخصومات." : "Find parts, set your budget, or ask about shipping, payment and discounts.")</p>
+<section class="madar-assistant"><h1>@(ar ? "مساعد مدار الذكي" : "Madar AI assistant")</h1><p>@(ar ? "ابحث عن ساعة، حدد ميزانيتك، أو اسأل عن الشحن والدفع والخصومات." : "Find watches, set your budget, or ask about shipping, payment and discounts.")</p>
 <form id="madar-assistant-form" action="/madar/assistant" method="post">@Html.AntiForgeryToken()
 <input type="hidden" name="language" value="@(ar?"ar":"en")" />
 <label for="madar-query">@(ar?"طلبك أو سؤالك":"Your request or question")</label><textarea id="madar-query" name="query" minlength="3" maxlength="500" required></textarea>
 <label for="madar-budget">@(ar?"الميزانية بالدينار (اختياري)":"Budget in JOD (optional)")</label><input id="madar-budget" name="budget" type="number" min="0.001" max="10000" step="0.001" />
-<label for="madar-category">@(ar?"القسم":"Category")</label><select id="madar-category" name="category"><option value="">@(ar?"كل الأقسام":"All categories")</option><option value="filters">@(ar?"الفلاتر":"Filters")</option><option value="brakes">@(ar?"الفرامل":"Brakes")</option><option value="suspension-steering">@(ar?"التعليق والتوجيه":"Suspension & steering")</option><option value="electrical-lighting">@(ar?"الكهرباء والإضاءة":"Electrical & lighting")</option></select>
+<label for="madar-category">@(ar?"القسم":"Category")</label><select id="madar-category" name="category"><option value="">@(ar?"كل الأقسام":"All categories")</option><option value="classic-watches">@(ar?"الكلاسيكية":"Classic watches")</option><option value="automatic-watches">@(ar?"الأوتوماتيكية":"Automatic watches")</option><option value="dress-watches">@(ar?"ساعات المناسبات":"Dress watches")</option><option value="sport-watches">@(ar?"الساعات الرياضية":"Sport watches")</option></select>
 <button class="button-1" type="submit">@(ar?"اسأل مساعد مدار":"Ask Madar")</button></form>
-<div id="madar-ai-result" aria-live="polite"></div><p>@(ar?"المساعد يقترح من كتالوج المتجر. لا يؤكد توافق القطع ولا يشخّص الأعطال.":"Suggestions come from the store catalog. No fault diagnosis or certified vehicle fitment.")</p></section>
+<div id="madar-ai-result" aria-live="polite"></div><p>@(ar?"المساعد يقترح من كتالوج المتجر. المواصفات والصور تعليمية؛ راجع المقاس والخامة قبل الشراء.":"Suggestions come from the store catalog. Illustrative specifications and imagery; confirm size and materials before purchase.")</p></section>
 

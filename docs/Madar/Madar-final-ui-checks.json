@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "route": "/",
+      "status": 200,
+      "bytes": 66084
+    },
+    {
+      "route": "/mad-filters-001",
+      "status": 200,
+      "bytes": 43009
+    },
+    {
+      "route": "/cart",
+      "status": 200,
+      "bytes": 14002
+    },
+    {
+      "route": "/wishlist",
+      "status": 200,
+      "bytes": 13956
+    },
+    {
+      "route": "/compareproducts",
+      "status": 200,
+      "bytes": 15075
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "bytes": 18954
+    },
+    {
+      "route": "/parts-assistant",
+      "status": 200,
+      "bytes": 16295
+    },
+    {
+      "route": "/search?q=filter",
+      "status": 200,
+      "bytes": 47396
+    },
+    {
+      "route": "/Themes/Madar/Content/css/design-system.css",
+      "status": 200,
+      "bytes": 13395
+    },
+    {
+      "route": "/Themes/Madar/Content/images/cliq-demo.svg",
+      "status": 200,
+      "bytes": 432
+    }
+  ],
+  "currency": "Passed 100000 rounding/round-trip checks",
+  "limitation": "No browser visual or interactive end-to-end verification in this round"
+}

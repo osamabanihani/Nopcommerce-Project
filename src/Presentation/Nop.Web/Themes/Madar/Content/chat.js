@@ -13,9 +13,9 @@
   if(full)form.before(out);
   const originalSend=form.querySelector('button[type=submit]'),send=originalSend||form.querySelector('button');
   send.textContent=t('إرسال','Send');send.setAttribute('type','submit');send.className='madar-chat-send';send.append(icon('send'));
-  const greeting=make('div','madar-chat-bubble madar-chat-bubble--assistant',t('أهلًا، شو القطعة اللي بتدور عليها؟ أو اسألني عن التوصيل.','Hi. What part are you looking for? You can also ask about delivery.'));out.append(greeting);
+  const greeting=make('div','madar-chat-bubble madar-chat-bubble--assistant',t('أهلًا، شو الساعة اللي بتدور عليها؟ أو اسألني عن التوصيل.','Hi. What watch are you looking for? You can also ask about delivery.'));out.append(greeting);
   const quick=make('div','madar-chat-suggestions');
-  [t('فلتر زيت بحدود ٢٠ دينار','Oil filter under 20 JOD'),t('كم تكلفة التوصيل؟','How much is delivery?'),t('كيف أستخدم الكوبون؟','How do I use a coupon?')].forEach(text=>{const b=make('button','',text);b.type='button';b.addEventListener('click',()=>{query.value=text;query.focus()});quick.append(b)});out.after(quick);
+  [t('ساعة كلاسيكية بحدود ٢٠٠ دينار','Classic watch under 200 JOD'),t('كم تكلفة التوصيل؟','How much is delivery?'),t('كيف أستخدم الكوبون؟','How do I use a coupon?')].forEach(text=>{const b=make('button','',text);b.type='button';b.addEventListener('click',()=>{query.value=text;query.focus()});quick.append(b)});out.after(quick);
   const options=make('details','madar-chat-options'),summary=make('summary','',t('ميزانية أو قسم محدد؟','Budget or category?'));options.append(summary);
   const optionFields=make('div','madar-chat-option-fields');
   for(const name of ['budget','category']){

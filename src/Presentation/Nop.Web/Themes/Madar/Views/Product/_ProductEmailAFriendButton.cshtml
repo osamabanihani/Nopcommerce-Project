@@ -1,8 +1,8 @@
-﻿@model ProductDetailsModel
+@model ProductDetailsModel
 @inject Nop.Core.IWorkContext sharingWorkContext
 @if (Model.EmailAFriendEnabled)
 {
     <div class="email-a-friend">
-        <button type="button" class="button-2 email-a-friend-button mv-email-share" onclick="setLocation('@Url.RouteUrl(NopRouteNames.Standard.PRODUCT_EMAIL_FRIEND, new { productId = Model.Id })')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5Zm0 0 9 8 9-8"/></svg>@((await sharingWorkContext.GetWorkingLanguageAsync()).Rtl?"شارك القطعة بالإيميل":"Share this part by email")</button>
+        <button type="button" class="button-2 email-a-friend-button mv-email-share" onclick="setLocation('@Url.RouteUrl(NopRouteNames.Standard.PRODUCT_EMAIL_FRIEND, new { productId = Model.Id })')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5Zm0 0 9 8 9-8"/></svg>@((await sharingWorkContext.GetWorkingLanguageAsync()).Rtl?"شارك الساعة بالإيميل":"Share this watch by email")</button>
     </div>
 }
