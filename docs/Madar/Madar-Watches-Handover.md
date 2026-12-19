@@ -19,13 +19,13 @@ Deliberate differences:
 | Home page | `Themes/Madar/Views/Home/Index.cshtml` |
 | Header, footer | `Themes/Madar/Views/Shared/` |
 | Styles | `Themes/Madar/Content/css/maison.css`, `concierge.css` |
-| Behaviour | `Content/maison.js` (page), `watch-stage.js` (3D relief of the photo), `chat.js` (concierge) |
+| Behaviour | `Content/maison.js` (page), `chat.js` (concierge), `model-viewer.js` (local reference model only) |
 | Concierge API | `Controllers/MadarAssistantController.cs`, `MadarSpeechController.cs` |
 | Catalogue | `store-data/catalog.json`, `store-data/images/`, `tools/Apply-MadarCatalog.ps1` |
 | Image pipeline | `tools/studio/retouch.py` (logo removal on 2000 px squares cut from the 3600 px downloads), `build_photo_media.py` (site images, depth maps; theme image links carry `?v=` so browsers fetch rebuilt files), `build_catalog.py` (catalogue text from the photos) |
 
 ## 3D and images
-- Real-time 3D: the "Find your Madar" configurator only. The selected watch's photograph is raised into a 3D relief from a hand-made depth map (Three.js) and tilts by drag or arrow keys; pause; reduced motion stops the sway; without WebGL the flat photo is shown.
+- The "Find your Madar" configurator (photo relief in 3D) was removed from the whole site at the owner's request on 20 December 2026: its home-page section, its header link and its scripts. Its files are kept in `backups-20261219-1931/finder-removed-20261220/`. The published site has no real-time 3D now; the only 3D is the local-only reference model ([docs/Madar/Madar-reference-model.md](Madar-reference-model.md)).
 - The design chapters scrub 40-frame close-ups cut from the same photographs.
 - 12 photographs serve 60 watches: five watches share each photograph and differ in case size. Product pages say the photo shows a similar watch by another maker, not the item sold.
 

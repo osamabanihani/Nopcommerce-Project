@@ -216,7 +216,6 @@ body .mz-arrows button { display: grid; place-items: center; width: 44px; height
 :root[lang^="ar"] .mz-arrows svg { transform: scaleX(-1); }
 
 /* configurator */
-.mz-finder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 430px); align-items: center; gap: var(--mz-gutter); padding: var(--mz-gutter); background: var(--mz-surface); }
 .mz-stage { position: relative; height: clamp(460px, calc(100svh - var(--header-h) - 100px), 780px); min-width: 0; }
 .mz-stage canvas, .mz-stage > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .mz-stage canvas { touch-action: pan-y; cursor: grab; }
@@ -297,7 +296,6 @@ body .madar-copy-code:hover { border-color: var(--mz-ink); }
 .mz-services p { max-width: 36ch; margin: 0 auto; color: var(--mz-muted); }
 
 @media (max-width: 1000px) {
-  .mz-finder { grid-template-columns: 1fr; padding: 0; }
   .mz-stage { height: min(64svh, 520px); margin: 0 12px; }
   .mz-config { margin: 0 12px 12px; }
   .mz-design { grid-template-columns: 1fr; min-height: 0; }

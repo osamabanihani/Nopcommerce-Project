@@ -1,6 +1,6 @@
 # Local reference model (Cartier Roadster 3D)
 
-The local reference preview can show Cartier's own Roadster 3D model in a section of its own, "Reference model", just before "Find your Madar". It is there to compare Madar's page with the reference design on this computer only.
+The local reference preview can show Cartier's own Roadster 3D model in a section of its own, "Reference model", after the gallery. It is there to compare Madar's page with the reference design on this computer only.
 
 ## Rights and separation
 
@@ -12,7 +12,7 @@ The local reference preview can show Cartier's own Roadster 3D model in a sectio
   - removed from the publish output by `Nop.Web.csproj`;
   - excluded from the source package by `tools/package-final.py`, which also fails if any `.glb`, `.ktx2` or `reference-local` file gets in;
   - served only to loopback requests whose host is `localhost`, `127.0.0.1` or `[::1]`; any other host gets 404 (the handler is in `Nop.Web.Framework/Infrastructure/Extensions/ApplicationBuilderExtensions.cs`).
-- Madar's own configurator in "Find your Madar" is unchanged and is the publishable experience.
+- Madar's own "Find your Madar" configurator was removed from the site on 20 December 2026 at the owner's request. The published (Madar) page therefore has no 3D section; the button in this section now goes to Madar's collections.
 
 ## Switching
 
@@ -109,7 +109,7 @@ Added here, not in the reference: keyboard control (arrow keys turn 15°, Home o
 - The device pixel ratio is capped at 1.5 on phones and 2 on desktops. Rendering stops when the tab is hidden.
 - Without WebGL, or if loading fails, the still image stays and a status line explains it. If the GPU context is lost the still image returns with a reload hint.
 - A newer choice always wins: a slower load for an earlier choice is dropped, and every click is kept, so choosing a strap and then a colour quickly gives both.
-- Reference mode loads two copies of three.js: r170 for Madar's configurator and r187 for this viewer, because the KTX2 environment needs r187. three.js logs a warning about it. Madar mode is unaffected.
+- Only one copy of three.js (r187) is loaded now that Madar's configurator is gone.
 
 ## Dependencies and licences
 
@@ -127,7 +127,7 @@ Added here, not in the reference: keyboard control (arrow keys turn 15°, Home o
 All on `https://localhost:61484` with an RTX 3070 (ANGLE D3D11).
 
 Passed:
-- All four GLBs decode with Draco; the needed textures and the KTX2 environment load (`data-environment="ktx2"`); no console errors (apart from the duplicate three.js warning).
+- All four GLBs decode with Draco; the needed textures and the KTX2 environment load (`data-environment="ktx2"`); no console errors.
 - Assembly and materials: 12 combinations rendered; dial text readable and the right way round; hands and date correct; leather, rubber and metal clearly different.
 - Desktop drag turns and tilts; released, it returns to the pose (−0.597 from −0.6).
 - Keyboard: two arrow presses turn 30°; Home and the Reset button return to the pose.
@@ -140,7 +140,7 @@ Passed:
 - Hidden tab: 0 renders in 3 s; rendering resumes when the tab is visible again.
 - Mobile 390×844: a vertical swipe over the watch scrolls the page 225 px; a horizontal swipe turns it and does not scroll; canvas at 1.5× pixel ratio; no horizontal overflow.
 - English (LTR) and dark mode read correctly; Arabic (RTL) and light mode read correctly.
-- Madar profile: no model section, no viewer script, no request to `reference-local`; Madar's configurator still works in both profiles and still links to Madar's products.
+- Madar profile: no model section, no viewer script, no request to `reference-local`. After the configurator's removal (20 December): no "Find your Madar" section or link in either profile, no console errors, no failed requests, no horizontal overflow on desktop or phone, and "Browse Madar watches" lands on the collections.
 - Store: product, search, cart, wishlist, comparison and login pages return 200; adding a watch and applying MADAR10 gives 65 − 6.5 + 3 shipping = 61.5 JOD.
 - Assistant: on a 390×844 phone the assistant button never covers the material, strap, Reset, pause or "Browse Madar watches" controls (each checked scrolled to the bottom and the middle of the screen); it opens and closes with Escape.
 - Foreign host (`Host: shop.example.com` via 127.0.0.1): `model.json`, GLB, KTX2, textures and the lab page return 404; the publishable `model-viewer.js` and `vendor/three-r187` return 200.

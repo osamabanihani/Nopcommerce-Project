@@ -18,7 +18,7 @@
 - The delivery database clone deletes `madarsettings.mediaprofile`, so it starts with Madar's media.
 - In the reference profile, each reference section has a footnote ("Reference images © Cartier, local preview only" and similar), and image and film labels start with "Reference". A page-wide notice bar was shown at first and removed on 20 December 2026 at the owner's request; the profile only ever appears on this computer.
 - Files are copied byte for byte. Nothing is cropped, retouched or stripped of marks; the Cartier name stays visible on dials.
-- Reference media is kept out of the configurator, product cards, the shop grid and product data. Prices and "Add to cart" always sit next to Madar's photographs and 3D relief, never next to a Cartier watch.
+- Reference media is kept out of the configurator, product cards, the shop grid and product data. Prices and "Add to cart" always sit next to Madar's photographs, never next to a Cartier watch.
 - Screenshots of the reference profile are kept only in `Desktop\NopCommerce Project\reference-comparison-local\`, not in `docs/`, the presentation or any package.
 
 ## 3D reference model
@@ -58,7 +58,7 @@ Uncertain or not observed: exact easing curves, the pinning distances in pixels,
 |---|---|---|
 | Opening (`#ch-intro`) | `videos/hero_landscape.mp4` (1920×1080) / `hero_portrait.mp4` (900×1350), posters `hero_*.jpg` | three photographs, slow cross-fade |
 | Gallery (`#ch-gallery`) | `images/worn/1–5@1920.webp`, `@768` on phones | four retouched Unsplash photographs |
-| Find your Madar (`#find-your-madar`) | **unchanged**: Madar's real-time 3D relief and Madar photos | same |
+| Find your Madar (`#find-your-madar`) | removed from the site on 20 December 2026 at the owner's request | removed |
 | Design (`#ch-design`) | thumbnails `design/design-1–3@480.webp`; sequences `sequence-one/two/three/frames.vseq` decoded to 120 desktop frames (768×960) and 60 mobile frames (480×600) each; stills `sequence-*/beauty@768.webp` | 40-frame close-up sequences of Madar's photographs |
 | Craft film (`#ch-film`, reference only) | `videos/savoir-faire_landscape@1280.mp4` / `savoir-faire_portrait@960.mp4` with posters | section not shown |
 | Collections, shop, concierge, offers, delivery, footer | **unchanged** Madar content | same |

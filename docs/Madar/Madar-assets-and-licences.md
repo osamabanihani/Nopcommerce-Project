@@ -4,7 +4,7 @@
 |---|---|
 | Product images, hero, gallery, collection tiles, design close-ups, 3D stage photos | 12 photographs from Unsplash, [Unsplash License](https://unsplash.com/license) (free to use and modify, attribution not required). Listed below and in `store-data/photos.json` |
 | Depth maps for the 3D stage | Drawn for this project (`tools/studio/build_photo_media.py`) |
-| Three.js r170 | MIT, `Content/vendor/three.LICENSE` |
+| Three.js r187 with its loaders, Draco and Basis decoders | MIT and Apache-2.0, `Content/vendor/three-r187/` (LICENSE and README files) |
 | Tenor Sans, EB Garamond, Noto Naskh Arabic, Tajawal | SIL Open Font License, `Content/fonts/OFL-*.txt` |
 | Manrope, Noto Sans Arabic | SIL OFL; kept from the earlier design, not used by the current theme |
 | Arabic voice (ar_JO Kareem, medium) | See `App_Data/MadarSpeech/MODEL_CARD`; Piper runtime is GPL-3.0-or-later, installed separately |
