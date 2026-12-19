@@ -21,6 +21,10 @@
 - Reference media is kept out of the configurator, product cards, the shop grid and product data. Prices and "Add to cart" always sit next to Madar's photographs and 3D relief, never next to a Cartier watch.
 - Screenshots of the reference profile are kept only in `Desktop\NopCommerce Project\reference-comparison-local\`, not in `docs/`, the presentation or any package.
 
+## 3D reference model
+
+The reference profile also adds a "Reference model" section with Cartier's Roadster 3D model, assembled from the downloaded GLB files. See [Madar-reference-model.md](Madar-reference-model.md).
+
 ## Switching
 
 | Want | Do |

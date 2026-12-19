@@ -15,7 +15,7 @@ Deliberate differences:
 
 ### Homepage media profiles
 
-All homepage media paths come from one manifest. `Themes/Madar/Content/data/media.madar.json` holds Madar's own, publishable media and is the default. A local-only reference profile, with the downloaded Cartier Roadster films, gallery and decoded design sequences, can be shown on this computer for a layout comparison. It is never committed, packaged or deployed. How it works, how to switch, the asset map, the VSEQ conversion and the tests are in [docs/Madar/Madar-reference-preview.md](docs/Madar/Madar-reference-preview.md).
+All homepage media paths come from one manifest. `Themes/Madar/Content/data/media.madar.json` holds Madar's own, publishable media and is the default. A local-only reference profile, with the downloaded Cartier Roadster films, gallery and decoded design sequences, can be shown on this computer for a layout comparison. It is never committed, packaged or deployed. How it works, how to switch, the asset map, the VSEQ conversion and the tests are in [docs/Madar/Madar-reference-preview.md](docs/Madar/Madar-reference-preview.md). The same profile can also show Cartier's Roadster 3D model in a labelled "Reference model" section; its assembly, materials, behaviour and tests are in [docs/Madar/Madar-reference-model.md](docs/Madar/Madar-reference-model.md).
 
 ## Where things live
 | Area | File |

@@ -43,6 +43,7 @@
     var gallerySet = mediaSet.GetProperty("gallery");
     var designSet = mediaSet.GetProperty("design");
     var hasFilm = Has(mediaSet, "film", out var film);
+    var hasModel = Has(mediaSet, "model", out var modelSet);   // only the local reference manifest has one
     const string portraitMedia = "(max-width: 767px), (max-aspect-ratio: 4/5)";
 
     // Join the model's variant attributes with live catalog data: name, price and URL always come from nopCommerce.
@@ -84,6 +85,10 @@
         ("find-your-madar", ar ? "اختر ساعتك" : "Find your Madar"),
         ("ch-design", ar ? "التصميم" : "Design")
     };
+    if (hasModel)
+    {
+        chapters.Insert(2, ("ch-model", Txt(modelSet.GetProperty("label"), ar)));
+    }
     if (hasFilm)
     {
         chapters.Add(("ch-film", Txt(film.GetProperty("label"), ar)));
@@ -191,6 +196,44 @@
         </div>
         <p class="mz-footnote">@Txt(gallerySet.GetProperty("footnote"), ar)</p>
     </section>
+
+    @if (hasModel)
+    {
+        @* Local reference preview only: Cartier's own 3D model in a section of its own, with no price and no cart action.
+           The Madar purchase configurator below is unchanged. *@
+        <section class="mz-block mz-model" id="ch-model" data-chapter="@Chapter("ch-model")" data-model-viewer
+                 data-model-config="@modelSet.GetProperty("config").GetString()" aria-labelledby="mz-model-title">
+            <h2 class="mz-label">@Chapter("ch-model")</h2>
+            <div class="mz-model-grid">
+                <div class="mz-model-stage" data-model-stage>
+                    <img src="@modelSet.GetProperty("fallback").GetString()" alt="@Txt(modelSet.GetProperty("title"), ar)" loading="lazy" data-model-fallback />
+                    <p class="mz-model-status" data-model-status role="status"></p>
+                    <button type="button" class="mz-motion" data-model-pause aria-pressed="false"
+                            data-play="@(ar ? "تشغيل عقرب الثواني" : "Start the second hand")" data-pause="@(ar ? "إيقاف عقرب الثواني" : "Stop the second hand")">
+                        <span>@(ar ? "إيقاف عقرب الثواني" : "Stop the second hand")</span>
+                    </button>
+                </div>
+                <div class="mz-model-panel">
+                    <p class="mz-model-badge">@(ar ? "مرجع Cartier، ليس منتجًا من مدار" : "Cartier reference, not a Madar product")</p>
+                    <h3 id="mz-model-title">@Txt(modelSet.GetProperty("title"), ar)</h3>
+                    <p class="mz-model-note">@Txt(modelSet.GetProperty("note"), ar)</p>
+                    <fieldset><legend>@(ar ? "المقاس" : "Size")</legend>
+                        <div class="mz-model-sizes">
+                            <button type="button" aria-pressed="true" disabled>@(ar ? "كبير" : "Large")</button>
+                            <button type="button" aria-pressed="false" disabled aria-describedby="mz-model-size-note">@(ar ? "متوسط" : "Medium")</button>
+                        </div>
+                        <p class="mz-model-hint" id="mz-model-size-note">@(ar ? "ملفات المقاس المتوسط ليست ضمن المجسّم المنزّل، فيظهر المقاس الكبير فقط." : "The medium case is not among the downloaded files, so only the large case is shown.")</p>
+                    </fieldset>
+                    <fieldset><legend>@(ar ? "المعدن" : "Material"): <span data-model-current="variant"></span></legend><div class="mz-swatches" data-model-variants></div></fieldset>
+                    <fieldset><legend>@(ar ? "السوار" : "Strap"): <span data-model-current="strap"></span></legend><div class="mz-model-straps" data-model-straps></div></fieldset>
+                    <p class="mz-model-hint">@(ar ? "اسحب أفقيًا لتدوير الساعة، أو ركّز عليها واستخدم الأسهم. تعود إلى وضعها عند الإفلات." : "Drag sideways to turn the watch, or focus it and use the arrow keys. It returns to its pose when released.")</p>
+                    <button type="button" class="mz-underline" data-model-reset>@(ar ? "إعادة الوضع" : "Reset view")</button>
+                    <a class="mz-button mz-button-wide" href="#find-your-madar">@(ar ? "تصفّح ساعات مدار" : "Browse Madar watches")</a>
+                </div>
+            </div>
+            <p class="mz-footnote">@Txt(modelSet.GetProperty("footnote"), ar)</p>
+        </section>
+    }
 
     <section class="mz-block" id="find-your-madar" data-chapter="@Chapter("find-your-madar")">
         <h2 class="mz-label">@Chapter("find-your-madar")</h2>
@@ -335,6 +378,10 @@
     </section>
 </div>
 <script type="module" src="~/Themes/Madar/Content/watch-stage.js" asp-append-version="true"></script>
+@if (hasModel)
+{
+    <script type="module" src="~/Themes/Madar/Content/model-viewer.js" asp-append-version="true"></script>
+}
 @functions {
     // Manifest helpers: localised values are { "en": ..., "ar": ... }; optional values may be missing or null.
     static string Txt(JsonElement value, bool ar) =>

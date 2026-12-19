@@ -232,3 +232,6 @@ ADMIN-DEMO.txt
 # Local-only reference media (Cartier Roadster). No publication rights: never commit, package or deploy.
 src/Presentation/Nop.Web/Themes/Madar/Content/reference-local/
 *.vseq
+# Reference 3D files (Cartier Roadster) never leave this machine
+*.glb
+*.ktx2

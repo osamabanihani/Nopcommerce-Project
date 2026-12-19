@@ -293,6 +293,40 @@ public static class ApplicationBuilderExtensions
             }
         });
 
+        //Madar: local-only reference preview media (no publication rights). The folder is never committed, packaged
+        //or published; when it exists, its files (3D models and KTX2 textures included) are answered only for
+        //requests from this computer, and everyone else gets 404
+        var madarReferencePath = fileProvider.MapPath("Themes/Madar/Content/reference-local");
+        if (fileProvider.DirectoryExists(madarReferencePath))
+        {
+            var referenceTypes = new FileExtensionContentTypeProvider
+            {
+                Mappings = { [".glb"] = MimeTypes.ModelGlb, [".ktx2"] = "image/ktx2" }
+            };
+            application.UseStaticFiles(new StaticFileOptions
+            {
+                FileProvider = new PhysicalFileProvider(madarReferencePath),
+                RequestPath = new PathString("/Themes/Madar/Content/reference-local"),
+                ContentTypeProvider = referenceTypes,
+                ServeUnknownFileTypes = false,
+                OnPrepareResponse = context =>
+                {
+                    var remote = context.Context.Connection.RemoteIpAddress;
+                    var host = context.Context.Request.Host.Host;
+                    var local = remote != null && System.Net.IPAddress.IsLoopback(remote)
+                        && (host == "localhost" || host == "127.0.0.1" || host == "[::1]" || host == "::1");
+                    if (!local)
+                    {
+                        context.Context.Response.StatusCode = StatusCodes.Status404NotFound;
+                        context.Context.Response.ContentLength = 0;
+                        context.Context.Response.Body = Stream.Null;
+                        return;
+                    }
+                    staticFileResponse(context);
+                }
+            });
+        }
+
         //common static files
         application.UseStaticFiles(new StaticFileOptions { OnPrepareResponse = staticFileResponse });
 

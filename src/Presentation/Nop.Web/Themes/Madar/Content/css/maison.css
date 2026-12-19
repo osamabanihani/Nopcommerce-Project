@@ -638,3 +638,36 @@ body .mz-newsletter button { min-height: 46px; }
 .mz-hero-media video, .mz-film video { position: relative; }
 .mz-hero-media video:not([src]), .mz-film video:not([src]) { visibility: hidden; }
 .mz-film-stick { overflow: hidden; }
+
+/* ---------- local reference preview: Cartier reference model (separate from the Madar configurator) ---------- */
+.mz-model-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 430px); align-items: center; gap: var(--mz-gutter); padding: var(--mz-gutter); background: var(--mz-surface); }
+.mz-model-stage { position: relative; height: clamp(460px, calc(100svh - var(--header-h, 72px) - 100px), 780px); min-width: 0; }
+.mz-model-stage canvas, .mz-model-stage > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.mz-model-stage canvas { touch-action: pan-y; cursor: grab; opacity: 1; }
+.mz-model-stage canvas:active { cursor: grabbing; }
+.mz-model-stage canvas:focus-visible { outline: 2px solid var(--mz-accent); outline-offset: -2px; }
+.mz-model.is-loading .mz-model-stage > img { opacity: .5; }
+.mz-model-status { position: absolute; inset-inline: 0; bottom: 64px; margin: 0; color: var(--mz-muted); font-size: 14px; text-align: center; pointer-events: none; }
+.mz-model-status:empty { display: none; }
+.mz-model-stage .mz-motion { inset-inline-end: 0; bottom: 0; }
+.mz-model-stage .mz-motion[aria-pressed="false"]::before { width: 10px; clip-path: polygon(0 0, 33% 0, 33% 100%, 0 100%, 0 0, 67% 0, 100% 0, 100% 100%, 67% 100%, 67% 0); }
+.mz-model-stage .mz-motion:disabled { opacity: .4; cursor: default; }
+.mz-model.is-static .mz-motion, .mz-model:not(.is-live) .mz-motion { display: none; }
+.mz-model-panel { box-sizing: border-box; padding: clamp(20px, 2.6vw, 42px); background: var(--mz-page); }
+.mz-model-panel fieldset { margin: 0 0 22px; padding: 0; border: 0; min-width: 0; }
+.mz-model-panel legend { padding: 0; margin-bottom: 10px; color: var(--mz-muted); font: 15px var(--mz-serif); }
+.mz-model-badge { display: inline-block; margin: 0 0 14px; padding: 4px 10px; border: 1px solid var(--mz-line); color: var(--mz-muted); font-size: 13px; }
+.mz-model-panel h3 { margin: 0 0 10px; font: 16px/1.6 var(--mz-sans); text-transform: uppercase; letter-spacing: var(--mz-track); }
+.mz-model-note { margin: 0 0 22px; color: var(--mz-muted); font: 15px/1.7 var(--mz-serif); }
+.mz-model-hint { margin: 8px 0 0; color: var(--mz-muted); font-size: 13px; line-height: 1.6; }
+.mz-model-sizes, .mz-model-straps { display: flex; flex-wrap: wrap; gap: 8px; }
+body .mz-model-sizes button, body .mz-model-straps button { min-height: 44px; padding: 0 14px; border: 1px solid var(--mz-surface-deep); background: var(--mz-surface); color: var(--mz-ink); font: var(--mz-label) var(--mz-sans); text-transform: uppercase; letter-spacing: var(--mz-track); cursor: pointer; }
+body .mz-model-sizes button[aria-pressed="true"], body .mz-model-straps button[aria-pressed="true"] { background: var(--mz-page); border-color: var(--mz-ink); }
+body .mz-model-sizes button:disabled { cursor: default; }
+body .mz-model-sizes button[aria-pressed="false"]:disabled { opacity: .5; }
+.mz-model-panel .mz-underline { display: inline-block; margin: 18px 0 20px; padding: 0; border: 0; background: none; color: var(--mz-ink); cursor: pointer; }
+@media (max-width: 900px) {
+  .mz-model-grid { grid-template-columns: 1fr; padding: 0; }
+  .mz-model-stage { height: min(118vw, 560px); }
+  .mz-model-panel { padding: 22px var(--mz-gutter) 28px; }
+}

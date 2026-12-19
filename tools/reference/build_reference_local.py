@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "src/Presentation/Nop.Web/Themes/Madar/Content/reference-local"
 URL = "/Themes/Madar/Content/reference-local/"
 DEFAULT_SOURCE = Path.home() / "Desktop/NopCommerce Project/Reference-Media/Cartier-Roadster-Assets"
+DEFAULT_MODEL_SOURCE = Path.home() / "Desktop/NopCommerce Project/Reference-Media/Cartier-Roadster-3D"
 
 FILES = {
     # target name: source path inside the download
@@ -106,16 +107,37 @@ def manifest():
             "alt": {"en": "Reference film (Cartier Roadster savoir-faire)", "ar": "فيلم مرجعي (حرفة Cartier Roadster)"},
             "footnote": {"en": "Reference film © Cartier, local preview only.", "ar": "فيلم مرجعي © Cartier، للمعاينة المحلية فقط."},
         },
+        # Real-time 3D reference model, shown in its own section (never inside the Madar purchase configurator).
+        # Part map, texture orientation, colours and variants live in model/model.json (hand-written, local only).
+        "model": {
+            "config": f"{URL}model/model.json",
+            "label": {"en": "Reference model", "ar": "المجسّم المرجعي"},
+            "title": {"en": "Cartier Roadster, reference model", "ar": "Cartier Roadster، مجسّم مرجعي"},
+            "note": {"en": "Cartier's own 3D model, assembled here for a local design comparison. It is not a Madar watch and is not for sale. Madar's watches are in the next section.",
+                     "ar": "مجسّم Cartier ثلاثي الأبعاد، رُكّب هنا لمقارنة التصميم على هذا الجهاز فقط. ليس ساعة من مدار ولا يُباع. ساعات مدار في القسم التالي."},
+            "fallback": f"{URL}still-one.webp",
+            "footnote": {"en": "Reference model © Cartier, local preview only.", "ar": "مجسّم مرجعي © Cartier، للمعاينة المحلية فقط."},
+        },
     }
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument("--model-source", type=Path, default=DEFAULT_MODEL_SOURCE)
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     for target, source in FILES.items():
         shutil.copyfile(args.source / source, OUT / target)
+    # 3D reference model: the four Draco-compressed GLB components, the PNG textures and the KTX2 environment,
+    # copied unchanged into reference-local/model/ (same relative layout as the download's configurator/ folder)
+    model = args.model_source / "configurator"
+    if model.exists():
+        for f in model.rglob("*"):
+            if f.is_file():
+                target = OUT / "model" / f.relative_to(model)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, target)
     for n in ("one", "two", "three"):
         for kind, count in (("d", 120), ("m", 60)):
             missing = [i for i in range(count) if not (OUT / "sequences" / n / f"{kind}-{i:03d}.webp").exists()]

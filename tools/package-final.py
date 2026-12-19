@@ -18,7 +18,7 @@ def include(p):
  # unretouched photo originals (makers' logos visible): re-download them from the links in store-data/photos.json
  if s.startswith('store-data/photos-src/') and not (s == 'store-data/photos-src/crops.json' or s.startswith('store-data/photos-src/clean/') or s.startswith('store-data/photos-src/clean-1000/')): return False
  # local-only reference media (Cartier Roadster): no publication rights, never packaged
- if '/Content/reference-local/' in '/'+s or p.suffix.lower() in {'.vseq','.mp4'}: return False
+ if '/Content/reference-local/' in '/'+s or p.suffix.lower() in {'.vseq','.mp4','.glb','.ktx2'}: return False
  if p.suffix.lower() in {'.bak','.mdf','.ldf','.log','.pdb','.user','.suo','.pyc'}: return False
  if p.name.startswith('.env'): return False
  if 'appsettings' in p.name.lower() and p.suffix=='.json' and p.name!='appsettings.Madar.example.json': return False
@@ -29,7 +29,9 @@ with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED) as z:
 with zipfile.ZipFile(tmp) as z:
  assert z.testzip() is None
  assert 'MadarAuto/src/Libraries/Nop.Services/Installation/IInstallationService.cs' in z.namelist()
- assert not any('reference-local' in n or n.lower().endswith(('.vseq','.mp4')) for n in z.namelist()), 'reference media in package'
+ assert not any('reference-local' in n or n.lower().endswith(('.vseq','.mp4','.glb','.ktx2')) for n in z.namelist()), 'reference media in package'
+ # the publishable viewer code and its MIT/Apache decoders stay in
+ assert 'MadarAuto/src/Presentation/Nop.Web/Themes/Madar/Content/vendor/three-r187/addons/libs/draco/draco_decoder.wasm' in z.namelist()
  assert 'Payments.PayPalCommerce' in z.read('MadarAuto/src/Presentation/Nop.Web/App_Data/plugins.json').decode('utf-8-sig')
 os.replace(tmp,archive)
 print('Clean source package verified:',len(files),'files')

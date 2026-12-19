@@ -29,6 +29,10 @@ Local store, Chromium (Playwright), SQL Server, Ollama `embeddinggemma:300m`.
 | Delivery database | restored and served on a second instance; demo admin sign-in works; no PayPal keys, mail password or personal addresses found by byte scan |
 | Clean install | source archive extracted to an empty folder: web project and three plugins built with 0 errors (one warning in nopCommerce's own VAT service code), served the delivery database, demo admin sign-in and theme files work |
 
+## Reference 3D model (20 December 2026)
+
+The local-only Cartier Roadster model section was tested on its own: assembly of all straps and materials, hands and date, drag, touch, keyboard, reset, pause, reduced motion, rapid choices, resize, off-screen suspension, no-WebGL and lost-context fallbacks, English and Arabic, light and dark, separation from the Madar profile, and a store smoke test (product, search, cart with MADAR10, wishlist, comparison, login). All passed; details and limits in [Madar-reference-model.md](Madar-reference-model.md).
+
 ## Historical, not repeated
 PayPal Sandbox capture (order #7); CliQ order #11.
 
