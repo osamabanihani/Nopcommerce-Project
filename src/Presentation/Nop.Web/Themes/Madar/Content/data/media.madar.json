@@ -1,0 +1,147 @@
+{
+  "profile": "madar",
+  "version": "hd1",
+  "notice": null,
+  "hero": {
+    "kind": "reel",
+    "images": [
+      {
+        "src": "/Themes/Madar/Content/media/hero-1.webp",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "src": "/Themes/Madar/Content/media/hero-2.webp",
+        "width": 2400,
+        "height": 1350
+      },
+      {
+        "src": "/Themes/Madar/Content/media/hero-3.webp",
+        "width": 2400,
+        "height": 1350
+      }
+    ]
+  },
+  "gallery": {
+    "footnote": {
+      "en": "Unsplash photographs of watches by other makers, with their names removed, shown for illustration only.",
+      "ar": "صور فوتوغرافية من Unsplash لساعات من صانعين آخرين، أُزيلت أسماؤهم منها، وتُعرض للتوضيح فقط."
+    },
+    "items": [
+      {
+        "src": "/Themes/Madar/Content/media/gallery-1.webp",
+        "width": 2000,
+        "height": 1250,
+        "alt": {
+          "en": "A rose-gold-tone watch with a brown sub-dial face on a grey stand",
+          "ar": "ساعة بلون ذهبي وردي بميناء بني وعدادات صغيرة على حامل رمادي"
+        }
+      },
+      {
+        "src": "/Themes/Madar/Content/media/gallery-2.webp",
+        "width": 2000,
+        "height": 1250,
+        "alt": {
+          "en": "A gold-tone watch with a green dial and a link bracelet",
+          "ar": "ساعة ذهبية بميناء أخضر وسوار حلقات"
+        }
+      },
+      {
+        "src": "/Themes/Madar/Content/media/gallery-3.webp",
+        "width": 2000,
+        "height": 1250,
+        "alt": {
+          "en": "A steel watch with a black leather strap on a leather cushion",
+          "ar": "ساعة فولاذية بسوار جلد أسود على وسادة جلدية"
+        }
+      },
+      {
+        "src": "/Themes/Madar/Content/media/gallery-4.webp",
+        "width": 2000,
+        "height": 1250,
+        "alt": {
+          "en": "A black watch with gold numerals and a tan leather strap",
+          "ar": "ساعة سوداء بأرقام ذهبية وسوار جلد عسلي"
+        }
+      }
+    ]
+  },
+  "design": {
+    "footnote": {
+      "en": "Close-ups of the same illustrative photographs.",
+      "ar": "لقطات مقرّبة من الصور التوضيحية نفسها."
+    },
+    "stories": [
+      {
+        "key": "dial",
+        "title": {
+          "en": "A dial that catches the light",
+          "ar": "ميناء يلتقط الضوء"
+        },
+        "text": {
+          "en": "A green sunburst dial that shifts with the angle of view, ringed by Roman numerals and a circle of stones.",
+          "ar": "ميناء أخضر بخطوط شعاعية يتبدّل لونه مع زاوية النظر، تحيط به أرقام رومانية وحلقة من الأحجار."
+        },
+        "detail": "/Themes/Madar/Content/media/detail-dial.webp",
+        "sequence": {
+          "width": 900,
+          "height": 960,
+          "still": "/Themes/Madar/Content/media/chapter-dial-20.webp",
+          "desktop": {
+            "base": "/Themes/Madar/Content/media/chapter-dial-",
+            "frames": 40,
+            "pad": 2,
+            "ext": ".webp"
+          }
+        }
+      },
+      {
+        "key": "case",
+        "title": {
+          "en": "A case you can feel",
+          "ar": "هيكل له ملمس"
+        },
+        "text": {
+          "en": "A steel case with polished edges, a crown between two pushers, and two small counters on a white dial.",
+          "ar": "هيكل فولاذي بحواف مصقولة، وتاج وزرّان على الجانب، وعدادان صغيران على ميناء أبيض."
+        },
+        "detail": "/Themes/Madar/Content/media/detail-case.webp",
+        "sequence": {
+          "width": 900,
+          "height": 960,
+          "still": "/Themes/Madar/Content/media/chapter-case-20.webp",
+          "desktop": {
+            "base": "/Themes/Madar/Content/media/chapter-case-",
+            "frames": 40,
+            "pad": 2,
+            "ext": ".webp"
+          }
+        }
+      },
+      {
+        "key": "bracelet",
+        "title": {
+          "en": "A loop that closes around you",
+          "ar": "حلقة تلتف حولك"
+        },
+        "text": {
+          "en": "Metal links set one after another, each moving on its own so the bracelet follows the wrist.",
+          "ar": "حلقات معدنية متتابعة تتحرك كل واحدة منها وحدها، لتلتف حول المعصم."
+        },
+        "detail": "/Themes/Madar/Content/media/detail-bracelet.webp",
+        "sequence": {
+          "width": 900,
+          "height": 960,
+          "still": "/Themes/Madar/Content/media/chapter-bracelet-20.webp",
+          "desktop": {
+            "base": "/Themes/Madar/Content/media/chapter-bracelet-",
+            "frames": 40,
+            "pad": 2,
+            "ext": ".webp"
+          }
+        }
+      }
+    ]
+  },
+  "film": null
+}

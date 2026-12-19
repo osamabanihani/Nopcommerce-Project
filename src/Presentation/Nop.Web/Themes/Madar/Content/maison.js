@@ -115,6 +115,21 @@
     let visible = false;
     let choice = null; // the visitor's explicit decision wins over autoplay
     const wanted = () => visible && !document.hidden && (choice ?? (!reduced.matches && !navigator.connection?.saveData));
+    // Films that offer a landscape and a portrait file get no src in the markup: pick one here, and only
+    // when it is first needed, so a visitor never downloads both and reduced motion downloads neither.
+    const portrait = video.dataset.portraitMedia ? matchMedia(video.dataset.portraitMedia) : null;
+    const orientation = () => (portrait?.matches ? 'portrait' : 'landscape');
+    let loaded = null;
+    const load = () => {
+      if (!video.dataset.landscape || loaded === orientation()) return;
+      loaded = orientation();
+      video.poster = video.dataset[`${loaded}Poster`];
+      video.src = video.dataset[loaded];
+    };
+    if (video.dataset.landscape) {
+      video.addEventListener('error', () => { video.hidden = true; button.hidden = true; }); // the still behind it stays
+      portrait?.addEventListener('change', () => { if (loaded) { load(); apply(); } });
+    }
     const sync = () => {
       const playing = !video.paused;
       button.setAttribute('aria-pressed', String(!playing));
@@ -122,8 +137,10 @@
       button.firstElementChild.textContent = playing ? button.dataset.pause : button.dataset.play;
     };
     const apply = () => {
-      if (wanted()) video.play().catch(sync);
-      else video.pause();
+      if (wanted()) {
+        load();
+        video.play().catch(sync);
+      } else video.pause();
     };
     button.addEventListener('click', () => {
       choice = video.paused;
@@ -180,52 +197,85 @@
     }));
   });
 
-  /* ---------- photo sequences scrubbed by scroll ---------- */
+  /* ---------- image sequences scrubbed by scroll ----------
+   * Frames load only near the section, through a small queue (coarse frames first, then the gaps),
+   * stop loading when the section moves away, and are released once it is far away.
+   * The canvas is redrawn only when the frame changes. Reduced motion and data saver keep the still image. */
   document.querySelectorAll('[data-sequence]').forEach(box => {
     if (reduced.matches || navigator.connection?.saveData) return;
+    const small = box.dataset.mobileBase && matchMedia('(max-width: 900px)').matches;
+    const base = small ? box.dataset.mobileBase : box.dataset.sequence;
+    const total = Number(small ? box.dataset.mobileFrames : box.dataset.frames);
+    const pad = Number(box.dataset.pad || 2);
+    const url = i => `${base}${String(i).padStart(pad, '0')}${box.dataset.ext || '.webp'}${box.dataset.version || ''}`;
     const canvas = box.querySelector('canvas');
     const context = canvas.getContext('2d');
-    const total = Number(box.dataset.frames);
     const section = box.closest('article');
-    const frames = [];
-    let wanted = -1, drawn = -1, loading = false;
+    const order = [];
+    const seen = new Set();
+    for (const step of [16, 8, 4, 2, 1]) {
+      for (let i = 0; i < total; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
+    }
+    const MAX_REQUESTS = 6;
+    let frames = [], next = 0, active = 0, wanted = 0, drawn = -1, near = false, generation = 0;
 
+    const fit = image => {
+      // Canvas pixels: the frame's own size at most, and no more than the box needs at up to 2x density.
+      const cover = Math.max(box.clientWidth / image.naturalWidth, box.clientHeight / image.naturalHeight);
+      const scale = Math.min(1, cover * Math.min(devicePixelRatio || 1, 2));
+      const w = Math.round(image.naturalWidth * scale), h = Math.round(image.naturalHeight * scale);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; drawn = -1; }
+    };
     const draw = () => {
-      // Draw the nearest frame that has already arrived.
       for (let offset = 0; offset < total; offset++) {
         for (const i of [wanted - offset, wanted + offset]) {
           const image = frames[i];
-          if (image?.complete && image.naturalWidth) {
-            if (i !== drawn) {
-              context.drawImage(image, 0, 0, canvas.width, canvas.height);
-              drawn = i;
-              box.classList.add('is-ready');
-              box.dataset.frame = String(i);
-            }
-            return;
-          }
+          if (!image) continue;
+          if (i === drawn) return;
+          fit(image);
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          drawn = i;
+          box.dataset.frame = String(i);
+          box.classList.add('is-ready');
+          return;
         }
       }
     };
-    const update = () => {
+    const pump = () => {
+      while (near && active < MAX_REQUESTS && next < order.length) {
+        const i = order[next++];
+        const image = new Image();
+        const mine = generation;
+        active++;
+        image.decoding = 'async';
+        image.onload = () => {
+          if (mine !== generation) return; // released meanwhile
+          active--;
+          frames[i] = image;
+          if (drawn < 0 || Math.abs(i - wanted) < Math.abs(drawn - wanted)) draw();
+          pump();
+        };
+        image.onerror = () => { if (mine === generation) { active--; pump(); } }; // a missing frame is skipped
+        image.src = url(i);
+      }
+    };
+    const release = () => {
+      generation++;
+      frames = []; next = 0; drawn = -1; active = 0;
+      box.classList.remove('is-ready');
+      delete box.dataset.frame;
+    };
+    scrollTasks.push(() => {
       const rect = section.getBoundingClientRect();
+      const wasNear = near;
+      near = rect.bottom > -innerHeight && rect.top < innerHeight * 2;
+      if (rect.bottom < -innerHeight * 4 || rect.top > innerHeight * 5) { if (next) release(); return; }
+      if (!near) return;
       const p = clamp((innerHeight * 0.8 - rect.top) / (rect.height + innerHeight * 0.3));
       wanted = Math.round(p * (total - 1));
+      if (!wasNear) pump();
       draw();
-    };
-    new IntersectionObserver((entries, observer) => {
-      if (!entries[0].isIntersecting || loading) return;
-      loading = true;
-      observer.disconnect();
-      for (let i = 0; i < total; i++) {
-        const image = new Image();
-        image.onload = () => { if (Math.abs(i - wanted) <= Math.abs(drawn - wanted)) draw(); };
-        image.src = `${box.dataset.sequence}${String(i).padStart(2, '0')}.webp${box.dataset.version || ''}`;
-        frames[i] = image;
-      }
-      scrollTasks.push(update);
-      update();
-    }, { rootMargin: '100% 0px' }).observe(section);
+    });
   });
 
   if (scrollTasks.length) {

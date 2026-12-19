@@ -228,3 +228,7 @@ ADMIN-DEMO.txt
 
 # Required upstream globalization distribution
 !src/Presentation/Nop.Web/wwwroot/lib_npm/cldr-data/main/main.zip
+
+# Local-only reference media (Cartier Roadster). No publication rights: never commit, package or deploy.
+src/Presentation/Nop.Web/Themes/Madar/Content/reference-local/
+*.vseq

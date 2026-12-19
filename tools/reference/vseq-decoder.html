@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VSEQ frame export (local tool)</title>
+</head>
+<body>
+<p id="status">Waiting.</p>
+<script type="module">
+// Decodes one VSEQ container with the browser's standard WebCodecs VideoDecoder and uploads WebP frames
+// to the local server in tools/reference/decode_vseq.py.
+//
+// Container layout (read from the file itself, no protection involved):
+//   uint32 little-endian header length, a JSON header
+//   { codec, codedWidth, codedHeight, description (base64 avcC), frames: [{ offset, size, timestamp, duration, isSync }] }
+//   followed by the length-prefixed H.264 samples in decode order.
+const params = new URLSearchParams(location.search);
+const name = params.get('seq');
+const variants = JSON.parse(params.get('variants')); // [{ kind, step, width, height, quality }]
+const status = document.getElementById('status');
+
+const bytes = new Uint8Array(await (await fetch(`/vseq/${name}`)).arrayBuffer());
+const headerLength = new DataView(bytes.buffer).getUint32(0, true);
+const header = JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + headerLength)));
+const body = 4 + headerLength;
+const description = Uint8Array.from(atob(header.description), c => c.charCodeAt(0));
+
+// Samples are stored in decode order; presentation order follows the timestamps.
+const order = header.frames.map(f => f.timestamp).sort((a, b) => a - b);
+// WebCodecs stores timestamps as whole microseconds (truncated), so key the order the same way
+const rank = new Map(order.map((t, i) => [Math.trunc(t), i]));
+
+const uploads = [];
+let chain = Promise.resolve();
+let failures = 0;
+let decoded = 0;
+const decoder = new VideoDecoder({
+  output(frame) {
+    const index = rank.get(Math.trunc(frame.timestamp));
+    if (index === undefined) { failures++; frame.close(); return; }
+    for (const v of variants) {
+      if (index % v.step) continue;
+      const canvas = new OffscreenCanvas(v.width, v.height);
+      canvas.getContext('2d').drawImage(frame, 0, 0, v.width, v.height);
+      const encoded = canvas.convertToBlob({ type: 'image/webp', quality: v.quality });
+      // one upload at a time: the local server is small
+      chain = chain.then(() => encoded).then(blob => fetch(`/save?seq=${name}&kind=${v.kind}&i=${index / v.step}`, { method: 'POST', body: blob }))
+        .then(r => { if (!r.ok) failures++; }, () => { failures++; });
+      uploads.push(chain);
+    }
+    frame.close();
+    decoded++;
+    status.dataset.decoded = decoded;
+  },
+  error(e) { status.textContent = 'error ' + e.message; }
+});
+const config = { codec: header.codec, codedWidth: header.codedWidth, codedHeight: header.codedHeight, description };
+const support = await VideoDecoder.isConfigSupported(config);
+if (!support.supported) { status.textContent = 'unsupported codec'; throw new Error('unsupported'); }
+decoder.configure(config);
+for (const f of header.frames) {
+  decoder.decode(new EncodedVideoChunk({
+    type: f.isSync ? 'key' : 'delta',
+    timestamp: f.timestamp,
+    duration: f.duration,
+    data: bytes.subarray(body + f.offset, body + f.offset + f.size)
+  }));
+  status.dataset.sent = (Number(status.dataset.sent || 0) + 1);
+  while (decoder.decodeQueueSize > 8) await new Promise(r => setTimeout(r, 5));
+}
+await decoder.flush();
+await Promise.all(uploads);
+status.textContent = `done ${decoded} of ${header.frames.length} frames, ${header.codedWidth}x${header.codedHeight}, ${uploads.length} files, ${failures} failures`;
+</script>
+</body>
+</html>

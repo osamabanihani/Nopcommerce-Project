@@ -1,25 +1,54 @@
-@using System.Text.Json
+﻿@using System.Text.Json
 @using Nop.Core
 @using Nop.Core.Domain.Orders
 @using Nop.Core.Infrastructure
 @using Nop.Services.Catalog
+@using Nop.Services.Configuration
 @using Nop.Web.Factories
 @inject IWorkContext workContext
 @inject IStoreContext storeContext
 @inject IProductService productService
 @inject IProductModelFactory productModelFactory
 @inject INopFileProvider fileProvider
+@inject ISettingService settingService
 @{
     Layout = "_ColumnsOne";
     var ar = (await workContext.GetWorkingLanguageAsync()).Rtl;
     NopHtml.AppendPageCssClassParts("html-home-page");
-    const string media = "/Themes/Madar/Content/media/";
-    const string mv = "?v=hd1"; // bump when the images in media/ or photos/ are rebuilt: they are cached for a year
+    var store = await storeContext.GetCurrentStoreAsync();
+
+    // Media profile. All homepage media paths live in one manifest:
+    //   Content/data/media.madar.json            Madar's own, publishable media (the default)
+    //   Content/reference-local/media.json       local-only reference media; never committed, packaged or deployed
+    // The reference profile is used only when the store setting madarsettings.mediaprofile is "reference",
+    // the request comes from this computer, and the local folder exists. On this computer only, ?media=madar or
+    // ?media=reference overrides the setting for a side-by-side comparison.
+    var remote = Context.Connection.RemoteIpAddress;
+    var host = Context.Request.Host.Host;
+    var local = remote != null && System.Net.IPAddress.IsLoopback(remote)
+        && (host == "localhost" || host == "127.0.0.1" || host == "[::1]" || host == "::1");
+    var profile = await settingService.GetSettingByKeyAsync("madarsettings.mediaprofile", "madar", store.Id, loadSharedValueIfNotFound: true);
+    var requested = Context.Request.Query["media"].ToString();
+    if (local && (requested == "madar" || requested == "reference"))
+    {
+        profile = requested;
+    }
+    var referenceManifest = fileProvider.MapPath("~/Themes/Madar/Content/reference-local/media.json");
+    var useReference = profile == "reference" && local && fileProvider.FileExists(referenceManifest);
+    using var mediaDocument = JsonDocument.Parse(await fileProvider.ReadAllTextAsync(
+        useReference ? referenceManifest : fileProvider.MapPath("~/Themes/Madar/Content/data/media.madar.json"), System.Text.Encoding.UTF8));
+    var mediaSet = mediaDocument.RootElement;
+    var mv = "?v=" + mediaSet.GetProperty("version").GetString(); // bump "version" when media files are rebuilt: they are cached for a year
+    var hero = mediaSet.GetProperty("hero");
+    var gallerySet = mediaSet.GetProperty("gallery");
+    var designSet = mediaSet.GetProperty("design");
+    var hasFilm = Has(mediaSet, "film", out var film);
+    var hasNotice = Has(mediaSet, "notice", out var notice);
+    const string portraitMedia = "(max-width: 767px), (max-aspect-ratio: 4/5)";
 
     // Join the model's variant attributes with live catalog data: name, price and URL always come from nopCommerce.
     var variants = JsonSerializer.Deserialize<List<Dictionary<string, JsonElement>>>(
         await fileProvider.ReadAllTextAsync(fileProvider.MapPath("~/Themes/Madar/Content/data/variants.json"), System.Text.Encoding.UTF8));
-    var store = await storeContext.GetCurrentStoreAsync();
     var catalog = (await productService.SearchProductsAsync(pageSize: 200, storeId: store.Id, visibleIndividuallyOnly: true))
         .Where(p => p.Sku != null && p.Sku.StartsWith("MAD-WATCH-", StringComparison.Ordinal)).ToList();
     var overviews = (await productModelFactory.PrepareProductOverviewModelsAsync(catalog)).ToDictionary(o => o.Id);
@@ -49,34 +78,20 @@
         });
     }
 
-    var chapters = new (string Id, string Label)[]
+    var chapters = new List<(string Id, string Label)>
     {
         ("ch-intro", ar ? "مدار" : "Madar"),
         ("ch-gallery", ar ? "المعرض" : "Gallery"),
         ("find-your-madar", ar ? "اختر ساعتك" : "Find your Madar"),
-        ("ch-design", ar ? "التصميم" : "Design"),
-        ("madar-categories", ar ? "المجموعات" : "Collections"),
-        ("featured-parts", ar ? "تسوّق المجموعة" : "Shop the collection")
+        ("ch-design", ar ? "التصميم" : "Design")
     };
-    var gallery = new (string File, string Alt)[]
+    if (hasFilm)
     {
-        ("gallery-1", ar ? "ساعة بلون ذهبي وردي بميناء بني وعدادات صغيرة على حامل رمادي" : "A rose-gold-tone watch with a brown sub-dial face on a grey stand"),
-        ("gallery-2", ar ? "ساعة ذهبية بميناء أخضر وسوار حلقات" : "A gold-tone watch with a green dial and a link bracelet"),
-        ("gallery-3", ar ? "ساعة فولاذية بسوار جلد أسود على وسادة جلدية" : "A steel watch with a black leather strap on a leather cushion"),
-        ("gallery-4", ar ? "ساعة سوداء بأرقام ذهبية وسوار جلد عسلي" : "A black watch with gold numerals and a tan leather strap")
-    };
-    var designs = new (string Key, string Title, string Text)[]
-    {
-        ("dial", ar ? "ميناء يلتقط الضوء" : "A dial that catches the light",
-            ar ? "ميناء أخضر بخطوط شعاعية يتبدّل لونه مع زاوية النظر، تحيط به أرقام رومانية وحلقة من الأحجار."
-               : "A green sunburst dial that shifts with the angle of view, ringed by Roman numerals and a circle of stones."),
-        ("case", ar ? "هيكل له ملمس" : "A case you can feel",
-            ar ? "هيكل فولاذي بحواف مصقولة، وتاج وزرّان على الجانب، وعدادان صغيران على ميناء أبيض."
-               : "A steel case with polished edges, a crown between two pushers, and two small counters on a white dial."),
-        ("bracelet", ar ? "حلقة تلتف حولك" : "A loop that closes around you",
-            ar ? "حلقات معدنية متتابعة تتحرك كل واحدة منها وحدها، لتلتف حول المعصم."
-               : "Metal links set one after another, each moving on its own so the bracelet follows the wrist.")
-    };
+        chapters.Add(("ch-film", Txt(film.GetProperty("label"), ar)));
+    }
+    chapters.Add(("madar-categories", ar ? "المجموعات" : "Collections"));
+    chapters.Add(("featured-parts", ar ? "تسوّق المجموعة" : "Shop the collection"));
+    string Chapter(string id) => chapters.First(c => c.Id == id).Label;
     var collections = new (string Slug, string Tile, string Name, string Line)[]
     {
         ("classic-watches", "classic", ar ? "الكلاسيكية" : "Classic", ar ? "ميناء أبيض وخطوط هادئة" : "White dials, quiet lines"),
@@ -85,7 +100,7 @@
         ("sport-watches", "sport", ar ? "الرياضية" : "Sport", ar ? "أرقام واضحة وسوار عملي" : "Clear numerals, practical straps")
     };
 }
-<div class="mz-home" data-home>
+<div class="mz-home" data-home data-media-profile="@(useReference ? "reference" : "madar")">
     <nav class="mz-chapters" data-chapters aria-label="@(ar ? "أقسام الصفحة" : "Page sections")">
         <button type="button" class="mz-chapter-toggle" aria-expanded="false" aria-controls="mz-chapter-list">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
@@ -100,17 +115,55 @@
         <a class="mz-button mz-button-small" href="#featured-parts">@(ar ? "تسوّق" : "Shop")</a>
     </nav>
 
-    <section class="mz-hero" id="ch-intro" data-chapter="@chapters[0].Label">
+    @if (hasNotice)
+    {
+        <p class="mz-reference-notice" role="note">
+            @Txt(notice, ar)
+            <a class="mz-underline" href="?media=madar">@(ar ? "اعرض الصفحة بوسائط مدار" : "View with Madar media")</a>
+        </p>
+    }
+    <section class="mz-hero" id="ch-intro" data-chapter="@Chapter("ch-intro")">
         <div class="mz-hero-media" data-orbit>
-            <div class="mz-hero-reel" data-reel aria-hidden="true">
-                <img src="@(media)hero-1.webp@(mv)" alt="" width="2400" height="1350" fetchpriority="high" />
-                <img src="@(media)hero-2.webp@(mv)" alt="" width="2400" height="1350" loading="lazy" />
-                <img src="@(media)hero-3.webp@(mv)" alt="" width="2400" height="1350" loading="lazy" />
-            </div>
-            <button type="button" class="mz-motion" data-reel-toggle aria-pressed="false"
-                    data-play="@(ar ? "تشغيل الحركة" : "Play motion")" data-pause="@(ar ? "إيقاف الحركة" : "Pause motion")">
-                <span>@(ar ? "تشغيل الحركة" : "Play motion")</span>
-            </button>
+            @if (hero.GetProperty("kind").GetString() == "video")
+            {
+                var landscape = hero.GetProperty("landscape");
+                var portrait = hero.GetProperty("portrait");
+                <picture class="mz-video-still">
+                    <source media="@portraitMedia" srcset="@portrait.GetProperty("poster").GetString()@(mv)" width="@portrait.GetProperty("width")" height="@portrait.GetProperty("height")" />
+                    <img src="@landscape.GetProperty("poster").GetString()@(mv)" alt="" width="@landscape.GetProperty("width")" height="@landscape.GetProperty("height")" fetchpriority="high" />
+                </picture>
+                @* No src in the markup: maison.js picks the landscape or portrait file, so only one film is downloaded. *@
+                <video data-ambient data-portrait-media="@portraitMedia"
+                       data-landscape="@landscape.GetProperty("src").GetString()@(mv)" data-landscape-poster="@landscape.GetProperty("poster").GetString()@(mv)"
+                       data-portrait="@portrait.GetProperty("src").GetString()@(mv)" data-portrait-poster="@portrait.GetProperty("poster").GetString()@(mv)"
+                       muted loop playsinline disablepictureinpicture preload="none" aria-label="@Txt(hero.GetProperty("alt"), ar)"></video>
+                <button type="button" class="mz-motion" data-video-toggle aria-pressed="true"
+                        data-play="@(ar ? "تشغيل الفيلم" : "Play film")" data-pause="@(ar ? "إيقاف الفيلم" : "Pause film")">
+                    <span>@(ar ? "تشغيل الفيلم" : "Play film")</span>
+                </button>
+            }
+            else
+            {
+                var first = true;
+                <div class="mz-hero-reel" data-reel aria-hidden="true">
+                    @foreach (var image in hero.GetProperty("images").EnumerateArray())
+                    {
+                        if (first)
+                        {
+                            <img src="@image.GetProperty("src").GetString()@(mv)" alt="" width="@image.GetProperty("width")" height="@image.GetProperty("height")" fetchpriority="high" />
+                        }
+                        else
+                        {
+                            <img src="@image.GetProperty("src").GetString()@(mv)" alt="" width="@image.GetProperty("width")" height="@image.GetProperty("height")" loading="lazy" />
+                        }
+                        first = false;
+                    }
+                </div>
+                <button type="button" class="mz-motion" data-reel-toggle aria-pressed="false"
+                        data-play="@(ar ? "تشغيل الحركة" : "Play motion")" data-pause="@(ar ? "إيقاف الحركة" : "Pause motion")">
+                    <span>@(ar ? "تشغيل الحركة" : "Play motion")</span>
+                </button>
+            }
         </div>
         <div class="mz-intro">
             <h1>@(ar ? "مدار، الوقت في دائرته" : "Madar, time in its orbit")</h1>
@@ -119,13 +172,24 @@
         </div>
     </section>
 
-    <section class="mz-block" id="ch-gallery" data-chapter="@chapters[1].Label">
-        <h2 class="mz-label">@chapters[1].Label</h2>
+    <section class="mz-block" id="ch-gallery" data-chapter="@Chapter("ch-gallery")">
+        <h2 class="mz-label">@Chapter("ch-gallery")</h2>
         <div class="mz-gallery">
             <ul data-track>
-                @foreach (var shot in gallery)
+                @foreach (var shot in gallerySet.GetProperty("items").EnumerateArray())
                 {
-                    <li><img src="@(media)@(shot.File).webp@(mv)" alt="@shot.Alt" width="2000" height="1250" loading="lazy" /></li>
+                    var src = shot.GetProperty("src").GetString() + mv;
+                    <li>
+                        @if (Has(shot, "srcMobile", out var mobileSrc))
+                        {
+                            <img src="@src" srcset="@(mobileSrc.GetString() + mv) 768w, @src @(shot.GetProperty("width"))w" sizes="100vw"
+                                 alt="@Txt(shot.GetProperty("alt"), ar)" width="@shot.GetProperty("width")" height="@shot.GetProperty("height")" loading="lazy" />
+                        }
+                        else
+                        {
+                            <img src="@src" alt="@Txt(shot.GetProperty("alt"), ar)" width="@shot.GetProperty("width")" height="@shot.GetProperty("height")" loading="lazy" />
+                        }
+                    </li>
                 }
             </ul>
             <div class="mz-arrows">
@@ -133,14 +197,14 @@
                 <button type="button" data-step="1" aria-label="@(ar ? "الصورة التالية" : "Next image")"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
             </div>
         </div>
-        <p class="mz-footnote">@(ar ? "صور فوتوغرافية من Unsplash لساعات من صانعين آخرين، أُزيلت أسماؤهم منها، وتُعرض للتوضيح فقط." : "Unsplash photographs of watches by other makers, with their names removed, shown for illustration only.")</p>
+        <p class="mz-footnote">@Txt(gallerySet.GetProperty("footnote"), ar)</p>
     </section>
 
-    <section class="mz-block" id="find-your-madar" data-chapter="@chapters[2].Label">
-        <h2 class="mz-label">@chapters[2].Label</h2>
+    <section class="mz-block" id="find-your-madar" data-chapter="@Chapter("find-your-madar")">
+        <h2 class="mz-label">@Chapter("find-your-madar")</h2>
         <div class="mz-finder" data-finder>
             <div class="mz-stage" data-watch-stage>
-                <img src="/Themes/Madar/Content/photos/37.webp@(mv)" alt="@(ar ? "صورة توضيحية للساعة المختارة" : "Illustrative photo of the selected watch")" width="1800" height="1800" loading="lazy" data-stage-fallback />
+                <img src="/Themes/Madar/Content/photos/37.webp?v=hd1" alt="@(ar ? "صورة توضيحية للساعة المختارة" : "Illustrative photo of the selected watch")" width="1800" height="1800" loading="lazy" data-stage-fallback />
                 <p class="mz-stage-hint" data-stage-hint hidden>@(ar ? "اسحب لتميل الصورة وترى عمقها، أو استخدم أسهم لوحة المفاتيح" : "Drag to tilt the photo and see its depth, or use the arrow keys")</p>
                 <button type="button" class="mz-motion" data-stage-pause hidden aria-pressed="false"
                         data-play="@(ar ? "تشغيل الحركة" : "Play motion")" data-pause="@(ar ? "إيقاف الحركة" : "Pause motion")">
@@ -172,35 +236,67 @@
         <script type="application/json" id="mz-variants">@Html.Raw(JsonSerializer.Serialize(watches))</script>
     </section>
 
-    <section class="mz-block" id="ch-design" data-chapter="@chapters[3].Label">
-        <h2 class="mz-label">@chapters[3].Label</h2>
-        <p class="mz-footnote">@(ar ? "لقطات مقرّبة من الصور التوضيحية نفسها." : "Close-ups of the same illustrative photographs.")</p>
-        @foreach (var design in designs)
+    <section class="mz-block" id="ch-design" data-chapter="@Chapter("ch-design")">
+        <h2 class="mz-label">@Chapter("ch-design")</h2>
+        <p class="mz-footnote">@Txt(designSet.GetProperty("footnote"), ar)</p>
+        @foreach (var design in designSet.GetProperty("stories").EnumerateArray())
         {
+            var title = Txt(design.GetProperty("title"), ar);
+            var sequence = design.GetProperty("sequence");
+            var desktop = sequence.GetProperty("desktop");
+            var hasMobile = Has(sequence, "mobile", out var mobile);
             <article class="mz-design">
                 <div class="mz-design-copy">
-                    <img src="@(media)detail-@(design.Key).webp@(mv)" alt="" width="900" height="900" loading="lazy" />
-                    <h3>@design.Title</h3>
-                    <p>@design.Text</p>
+                    <img src="@design.GetProperty("detail").GetString()@(mv)" alt="" width="480" height="480" loading="lazy" />
+                    <h3>@title</h3>
+                    <p>@Txt(design.GetProperty("text"), ar)</p>
                 </div>
                 <div class="mz-design-frame">
-                    <div class="mz-sequence" data-sequence="@(media)chapter-@(design.Key)-" data-version="@mv" data-frames="40">
-                        <img src="@(media)chapter-@(design.Key)-20.webp@(mv)" alt="@design.Title" width="900" height="960" loading="lazy" />
-                        <canvas width="900" height="960" aria-hidden="true"></canvas>
+                    <div class="mz-sequence" data-sequence="@desktop.GetProperty("base").GetString()" data-frames="@desktop.GetProperty("frames")"
+                         data-pad="@desktop.GetProperty("pad")" data-ext="@desktop.GetProperty("ext").GetString()" data-version="@mv"
+                         data-mobile-base="@(hasMobile ? mobile.GetProperty("base").GetString() : null)" data-mobile-frames="@(hasMobile ? mobile.GetProperty("frames").ToString() : null)">
+                        <img src="@sequence.GetProperty("still").GetString()@(mv)" alt="@title" width="@sequence.GetProperty("width")" height="@sequence.GetProperty("height")" loading="lazy" />
+                        <canvas aria-hidden="true"></canvas>
                     </div>
                 </div>
             </article>
         }
     </section>
 
-    <section class="mz-block" id="madar-categories" data-chapter="@chapters[4].Label">
-        <h2 class="mz-label">@chapters[4].Label</h2>
+    @if (hasFilm)
+    {
+        var landscape = film.GetProperty("landscape");
+        var portrait = film.GetProperty("portrait");
+        <section class="mz-block" id="ch-film" data-chapter="@Chapter("ch-film")">
+            <h2 class="mz-label">@Chapter("ch-film")</h2>
+            <div class="mz-film">
+                <div class="mz-film-stick">
+                    <picture class="mz-video-still">
+                        <source media="@portraitMedia" srcset="@portrait.GetProperty("poster").GetString()@(mv)" width="@portrait.GetProperty("width")" height="@portrait.GetProperty("height")" />
+                        <img src="@landscape.GetProperty("poster").GetString()@(mv)" alt="" width="@landscape.GetProperty("width")" height="@landscape.GetProperty("height")" loading="lazy" />
+                    </picture>
+                    <video data-ambient data-portrait-media="@portraitMedia"
+                           data-landscape="@landscape.GetProperty("src").GetString()@(mv)" data-landscape-poster="@landscape.GetProperty("poster").GetString()@(mv)"
+                           data-portrait="@portrait.GetProperty("src").GetString()@(mv)" data-portrait-poster="@portrait.GetProperty("poster").GetString()@(mv)"
+                           muted loop playsinline disablepictureinpicture preload="none" aria-label="@Txt(film.GetProperty("alt"), ar)"></video>
+                    <button type="button" class="mz-motion mz-motion-centre" data-video-toggle aria-pressed="true"
+                            data-play="@(ar ? "تشغيل الفيلم" : "Play film")" data-pause="@(ar ? "إيقاف الفيلم" : "Pause film")">
+                        <span>@(ar ? "تشغيل الفيلم" : "Play film")</span>
+                    </button>
+                </div>
+            </div>
+            <p class="mz-footnote">@Txt(film.GetProperty("footnote"), ar)</p>
+        </section>
+    }
+
+    <section class="mz-block" id="madar-categories" data-chapter="@Chapter("madar-categories")">
+        <h2 class="mz-label">@Chapter("madar-categories")</h2>
         <ul class="mz-collections">
             @foreach (var item in collections)
             {
                 <li>
                     <a href="/@item.Slug">
-                        <img src="@(media)tile-@(item.Tile).webp@(mv)" alt="" width="960" height="1200" loading="lazy" />
+                        <img src="/Themes/Madar/Content/media/tile-@(item.Tile).webp?v=hd1" alt="" width="960" height="1200" loading="lazy" />
                         <strong>@item.Name</strong>
                         <span>@item.Line</span>
                     </a>
@@ -209,8 +305,8 @@
         </ul>
     </section>
 
-    <section class="mz-block mz-shop" id="featured-parts" data-chapter="@chapters[5].Label">
-        <h2 class="mz-label">@chapters[5].Label</h2>
+    <section class="mz-block mz-shop" id="featured-parts" data-chapter="@Chapter("featured-parts")">
+        <h2 class="mz-label">@Chapter("featured-parts")</h2>
         @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
     </section>
 
@@ -247,3 +343,11 @@
     </section>
 </div>
 <script type="module" src="~/Themes/Madar/Content/watch-stage.js" asp-append-version="true"></script>
+@functions {
+    // Manifest helpers: localised values are { "en": ..., "ar": ... }; optional values may be missing or null.
+    static string Txt(JsonElement value, bool ar) =>
+        value.ValueKind == JsonValueKind.Object ? value.GetProperty(ar ? "ar" : "en").GetString() : value.GetString();
+
+    static bool Has(JsonElement value, string name, out JsonElement found) =>
+        value.TryGetProperty(name, out found) && found.ValueKind != JsonValueKind.Null;
+}
