@@ -9,3 +9,5 @@ attribution not required).
 - Each square in `../photos` has a depth map (`<id>-depth.png`) drawn for the 3D stage.
 - Everything is rebuilt by `tools/studio/retouch.py`, `tools/studio/build_photo_media.py` and
   `tools/studio/build_catalog.py`.
+- The unretouched originals are not included because they show the makers' logos. To rerun the pipeline,
+  download them again (1800 px wide) from the links in `store-data/photos.json`.

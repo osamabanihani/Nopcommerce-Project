@@ -1,7 +1,9 @@
 """Build every storefront image from the licensed Unsplash photographs in store-data/photos-src.
 
 Inputs (store-data/photos-src):
-  u<id>.jpg      original downloads (Unsplash licence, see store-data/photos.json)
+  u<id>.jpg      original downloads (Unsplash licence). They are not shipped because they show the makers' logos:
+                 to rerun this script, download them again from the "image" links in store-data/photos.json
+                 (full width 1800 px), and rerun retouch.py on squares cut with crops.json to rebuild clean/
   crops.json     square crop per photo: centre x, centre y (fractions) and side (fraction of the short edge)
   clean/<id>.jpg 1000 px squares with the makers' names removed (tools/studio/retouch.py)
 

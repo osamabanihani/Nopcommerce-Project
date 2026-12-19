@@ -15,6 +15,8 @@ def include(p):
  # generated caches: pictures live in the database and bundles are rebuilt on first request
  if s.startswith('src/Presentation/Nop.Web/wwwroot/images/thumbs/') and p.suffix.lower() in {'.jpeg','.jpg','.png','.webp','.gif'}: return False
  if s.startswith('src/Presentation/Nop.Web/wwwroot/bundles/') and p.suffix.lower()=='.cache': return False
+ # unretouched photo originals (makers' logos visible): re-download them from the links in store-data/photos.json
+ if s.startswith('store-data/photos-src/') and not (s == 'store-data/photos-src/crops.json' or s.startswith('store-data/photos-src/clean/')): return False
  if p.suffix.lower() in {'.bak','.mdf','.ldf','.log','.pdb','.user','.suo','.pyc'}: return False
  if p.name.startswith('.env'): return False
  if 'appsettings' in p.name.lower() and p.suffix=='.json' and p.name!='appsettings.Madar.example.json': return False

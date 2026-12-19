@@ -34,8 +34,9 @@ function init() {
     mesh: 'repeating-linear-gradient(45deg,#9a9da1 0 2px,#5f6266 2px 3px)',
     'leather-brown': '#5a3521', 'leather-black': '#1d1b1b', 'leather-tan': '#a06b3a', 'leather-white': '#ece8e0'
   };
-  const label = (kind, value) => LABELS[kind]?.[value]?.[ar ? 0 : 1] ?? value;
-  const KEYS = ['finish', 'dial', 'strap'];
+  const label = (kind, value) => kind === 'size' ? (ar ? `${value} مم` : `${value} mm`) : LABELS[kind]?.[value]?.[ar ? 0 : 1] ?? value;
+  const KEYS = ['finish', 'dial', 'strap', 'size'];
+  const WEIGHT = { finish: 3, dial: 2, strap: 1, size: 0.5 };
   const PHOTOS = '/Themes/Madar/Content/photos/';
 
   if (!watches.length) {
@@ -48,20 +49,21 @@ function init() {
 
   /** The watch in the same collection that shares the most attributes with the request. */
   function closest(key, value) {
-    const pool = watches.filter(w => (key === 'category' ? w.category === value : w.category === current.category && w[key] === value));
-    const score = w => KEYS.reduce((total, k) => total + (w[k] === current[k] ? (k === 'finish' ? 3 : k === 'dial' ? 2 : 1) : 0), 0);
+    const pool = watches.filter(w => (key === 'category' ? w.category === value : w.category === current.category && String(w[key]) === value));
+    const score = w => KEYS.reduce((total, k) => total + (w[k] === current[k] ? WEIGHT[k] : 0), 0);
     return pool.slice().sort((a, b) => score(b) - score(a))[0];
   }
 
   function swatches() {
     KEYS.forEach(key => {
       const box = root.querySelector(`[data-option="${key}"] .mz-swatches`);
-      const values = [...new Set(watches.filter(w => w.category === current.category).map(w => w[key]))];
+      const values = [...new Set(watches.filter(w => w.category === current.category).map(w => w[key]))].sort((a, b) => key === 'size' ? a - b : 0);
       box.replaceChildren(...values.map(value => {
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.value = value;
-        button.style.setProperty('--swatch', SWATCH[value]);
+        if (key === 'size') button.textContent = value;
+        else button.style.setProperty('--swatch', SWATCH[value]);
         button.title = label(key, value);
         button.setAttribute('aria-label', label(key, value));
         return button;
@@ -74,7 +76,7 @@ function init() {
     KEYS.forEach(key => {
       const set = root.querySelector(`[data-option="${key}"]`);
       set.querySelector('[data-current]').textContent = label(key, current[key]);
-      set.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === current[key])));
+      set.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === String(current[key]))));
     });
     root.querySelector('[data-name]').textContent = current.name;
     root.querySelector('[data-size]').textContent = ar ? `قطر الهيكل ${current.size} مم` : `${current.size} mm case`;

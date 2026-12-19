@@ -14,9 +14,11 @@ Local store, Chromium (Playwright), SQL Server, Ollama `embeddinggemma:300m`.
 | PayPal | Sandbox buttons load with USD SDK; note states the fixed rate |
 | Currency checks | 100,000 rounding and round-trip cases |
 | Forms | validation messages on contact, share by email, login |
-| Concierge | Arabic, English, budget, collection, delivery/coupon/returns/warranty policy, invalid input, missing antiforgery token, model unavailable (503 with guidance) |
+| Concierge (earlier run) | Arabic, English, budget, collection, delivery/coupon/returns/warranty policy, invalid input, missing antiforgery token, model unavailable (503 with guidance) |
 | Voice | unsupported browser fallback; consent before recording and editable transcript with a simulated recognizer; Arabic speech engine absent gives a clean 503 |
-| 3D (photo relief) | loads on desktop and phone, drag tilts the photo, collection change swaps the photo; no script errors; no horizontal overflow. Touch drag, pause, reduced motion, resize, WebGL fallback and off-screen stop reuse the earlier tested code paths and were not re-measured one by one |
+| 3D (photo relief) | loads on desktop and phone; drag and touch drag tilt the photo; the idle sway moves and stops when paused; reduced motion starts paused with identical frames a second apart; without WebGL the selected watch's flat photo is shown and no canvas is created; drawing stops off screen; no script errors; no horizontal overflow |
+| Configurator | collection, case, dial, strap and case-size choices reach all 60 watches |
+| Concierge after the photo change | "green dial" (English and Arabic) returns Dress 12 and 14, which use the green-dial photograph; "rubber strap" returns closest sport matches without claiming a rubber strap |
 | Hero reel | cross-fades while visible, stops off screen, shows the first photo still under reduced motion |
 | Layout | no horizontal overflow on 48 page/language/viewport combinations; no broken images on sampled pages |
 | Phone category pages | filters fold behind a button, watches visible on the first screen, filtering still works (English and Arabic) |
