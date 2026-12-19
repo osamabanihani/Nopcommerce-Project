@@ -16,9 +16,7 @@
 
   Otherwise it uses Madar's media. `Nop.Web.csproj` removes `Themes\Madar\Content\reference-local\**` from publish output (checked: 0 of 3,171 published content items), so a published copy has neither the files nor the manifest and always shows Madar's media.
 - The delivery database clone deletes `madarsettings.mediaprofile`, so it starts with Madar's media.
-- In the reference profile:
-  - A burgundy notice under the section bar says the films, gallery and design sequences are Cartier Roadster media used locally for layout comparison. It also says they are not Madar products and are not published, and links to the Madar version.
-  - Each reference section has a footnote, and image and film labels start with "Reference".
+- In the reference profile, each reference section has a footnote ("Reference images © Cartier, local preview only" and similar), and image and film labels start with "Reference". A page-wide notice bar was shown at first and removed on 20 December 2026 at the owner's request; the profile only ever appears on this computer.
 - Files are copied byte for byte. Nothing is cropped, retouched or stripped of marks; the Cartier name stays visible on dials.
 - Reference media is kept out of the configurator, product cards, the shop grid and product data. Prices and "Add to cart" always sit next to Madar's photographs and 3D relief, never next to a Cartier watch.
 - Screenshots of the reference profile are kept only in `Desktop\NopCommerce Project\reference-comparison-local\`, not in `docs/`, the presentation or any package.
@@ -142,7 +140,7 @@ Differences seen:
 | Sequences | desktop 360 frame requests (3×120), mobile 180 (3×60), frames advancing with scroll, e.g. 0 → 12 → 31 … → 119; Madar profile 120 (3×40) |
 | Real-time 3D | canvas present; drag works; switching collection changes name, price and product link (Classic 01, 65 JOD → Dress 09, 385 JOD) |
 | Profiles and fallback | default (setting `reference`) on localhost → reference; `?media=madar` → Madar; request to 127.0.0.1 with a foreign `Host` header → Madar |
-| Arabic and English | `lang`/`dir` correct; notices in both languages; no untranslated resource keys found |
+| Arabic and English | `lang`/`dir` correct; section footnotes in both languages; no untranslated resource keys found |
 | Light and dark | both readable (screenshots) |
 | Anchors | every in-page link resolves |
 | Product pages | all 60 product pages show their assigned photo in English and Arabic |

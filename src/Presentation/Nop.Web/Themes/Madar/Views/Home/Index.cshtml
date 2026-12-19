@@ -43,7 +43,6 @@
     var gallerySet = mediaSet.GetProperty("gallery");
     var designSet = mediaSet.GetProperty("design");
     var hasFilm = Has(mediaSet, "film", out var film);
-    var hasNotice = Has(mediaSet, "notice", out var notice);
     const string portraitMedia = "(max-width: 767px), (max-aspect-ratio: 4/5)";
 
     // Join the model's variant attributes with live catalog data: name, price and URL always come from nopCommerce.
@@ -115,13 +114,6 @@
         <a class="mz-button mz-button-small" href="#featured-parts">@(ar ? "تسوّق" : "Shop")</a>
     </nav>
 
-    @if (hasNotice)
-    {
-        <p class="mz-reference-notice" role="note">
-            @Txt(notice, ar)
-            <a class="mz-underline" href="?media=madar">@(ar ? "اعرض الصفحة بوسائط مدار" : "View with Madar media")</a>
-        </p>
-    }
     <section class="mz-hero" id="ch-intro" data-chapter="@Chapter("ch-intro")">
         <div class="mz-hero-media" data-orbit>
             @if (hero.GetProperty("kind").GetString() == "video")
