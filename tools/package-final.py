@@ -6,12 +6,15 @@ archive=out/'MadarAuto-source.zip'
 tmp=out/'MadarAuto-source.clean.zip'
 def include(p):
  r=p.relative_to(root); s=r.as_posix(); parts=set(r.parts)
- if parts.intersection({'.git','.playwright-cli','.vs','bin','obj','TestResults','node_modules','__pycache__','logs','.idea'}): return False
+ if parts.intersection({'.git','.playwright-cli','.vs','bin','obj','TestResults','node_modules','__pycache__','logs','.idea','.playwright-mcp','.claude','.impeccable'}): return False
  if s.startswith('src/Build/src/'): return False
  if s.startswith('src/Presentation/Nop.Web/App_Data/'):
   sub=s.split('App_Data/',1)[1]
   if sub.startswith(('Gmail/','DataProtectionKeys/','TempUploads/','Localization/')): return False
   if sub=='appsettings.json': return False
+ # generated caches: pictures live in the database and bundles are rebuilt on first request
+ if s.startswith('src/Presentation/Nop.Web/wwwroot/images/thumbs/') and p.suffix.lower() in {'.jpeg','.jpg','.png','.webp','.gif'}: return False
+ if s.startswith('src/Presentation/Nop.Web/wwwroot/bundles/') and p.suffix.lower()=='.cache': return False
  if p.suffix.lower() in {'.bak','.mdf','.ldf','.log','.pdb','.user','.suo','.pyc'}: return False
  if p.name.startswith('.env'): return False
  if 'appsettings' in p.name.lower() and p.suffix=='.json' and p.name!='appsettings.Madar.example.json': return False
