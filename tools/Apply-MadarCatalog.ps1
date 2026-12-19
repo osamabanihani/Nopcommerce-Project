@@ -165,6 +165,9 @@ try {
     $null = Query "UPDATE Setting SET Value = CASE Name WHEN N'mediasettings.productdetailspicturesize' THEN N'1000' ELSE N'800' END
         WHERE Name IN (N'mediasettings.productdetailspicturesize', N'mediasettings.productthumbpicturesize', N'mediasettings.categorythumbpicturesize')"
 
+    # ---------- store record: replace wording left from the earlier car-parts store ----------
+    $null = Query "UPDATE Store SET Name=N'Madar Timepieces | مدار للساعات', CompanyName=N'Madar Timepieces | مدار للساعات', DefaultTitle=N'Madar Timepieces | مدار للساعات', HomepageTitle=N'ساعات مدار', HomepageDescription=N'ساعات كلاسيكية وأوتوماتيكية وللمناسبات ورياضية'"
+
     $transaction.Commit()
     Write-Output "Applied $($catalog.Count) watches, $($optionIds.Count) specification options and 4 collections."
 }

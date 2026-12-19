@@ -6,7 +6,7 @@ archive=out/'MadarAuto-source.zip'
 tmp=out/'MadarAuto-source.clean.zip'
 def include(p):
  r=p.relative_to(root); s=r.as_posix(); parts=set(r.parts)
- if parts.intersection({'.git','.playwright-cli','.vs','bin','obj','TestResults','node_modules','__pycache__','logs','.idea','.playwright-mcp','.claude','.impeccable'}): return False
+ if parts.intersection({'.git','.playwright-cli','.vs','bin','obj','TestResults','node_modules','__pycache__','logs','.idea','.playwright-mcp','.claude','.impeccable','delivery-assets'}): return False
  if s.startswith('src/Build/src/'): return False
  if s.startswith('src/Presentation/Nop.Web/App_Data/'):
   sub=s.split('App_Data/',1)[1]

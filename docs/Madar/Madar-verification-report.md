@@ -5,7 +5,7 @@ Local store, Chromium (Playwright), SQL Server, Ollama `embeddinggemma:300m`.
 ## Run today, passed
 | Area | Result |
 |---|---|
-| Build | Web project and PayPal plugin: 0 warnings, 0 errors. CliQ and shipping plugins built 0/0 earlier the same day |
+| Build | Web project and plugins: 0 errors; a full rebuild shows one warning in nopCommerce's own VAT service code |
 | Product pages | 60/60 in English and Arabic: status, name, SKU, specifications, catalogue price, image, no car wording; 60 distinct images (`watch-product-verification.json`) |
 | Collections, search | 15 watches in each collection; filters shown; search by name finds the watch |
 | Wishlist, compare | add, remove, empty states |
