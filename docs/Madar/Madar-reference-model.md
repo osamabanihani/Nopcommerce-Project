@@ -74,7 +74,7 @@ Texture roles were confirmed by rendering each texture on the model and reading 
 | `c-normal-lowq.png`, `c-rough-highq.png` | Rubber normal and roughness, repeating | data | — |
 | `hdri-bake-1-grey-2.ktx2` | Environment reflections (equirectangular) | linear HDR | Decoded by KTX2Loader and the Basis transcoder (ASTC HDR source, BC6H on this GPU) |
 
-Not used, so not downloaded by the page: `ao.png`, `details1/2/3-normal`, `hand-shadows`, `logo.png`, `bnoise*`, `metalNormal`, `metalRoughness`, `l-normal2`, `l-rough2`. They belong to effects the viewer does not reproduce (caseback engraving, hand shadows, brushed anisotropy, strap logo).
+`metalRoughness-highq.png` is now used for the brushed lines (data texture, repeating). Not used, so not downloaded by the page: `ao.png`, `details1/2/3-normal`, `hand-shadows`, `logo.png`, `bnoise*`, `metalNormal`, `l-normal2`, `l-rough2`. They belong to effects the viewer does not reproduce (caseback engraving, hand shadows, brushed anisotropy, strap logo).
 
 Colours come from the reference page's public configuration module: gold #f8c677, steel #b8b8b8, the white dial on gold or two-tone, the white dial on steel (blue hands), the blue dial, grey and blue leather, and blue rubber.
 
@@ -95,8 +95,9 @@ Colours come from the reference page's public configuration module: gold #f8c677
 | Large and Medium sizes | Observed | Only Large: the medium case is not in the download. Medium is shown disabled with that reason, and the watch is not rescaled to fake it |
 | Specifications overlay with callouts and glowing lume | Observed | Not built |
 | Price and purchase | Observed | Left out on purpose |
-| Brushed (anisotropic) metal, caseback engraving, hand shadows, transmissive glass | Inferred from the module | Approximated: polished metal, no engraving, no hand shadows, a light transparent glass |
-| Overall look | — | Close to the reference after the change above (pale gold, white dial); the reference's brushed sides and SMAA smoothing are not reproduced, so edges and flat sides look slightly harder (see `r2-cmp.jpg`) |
+| Brushed sides: `metalRoughness` as a line roughness map, tiled along the 12-6 axis of the case | Module | Same texture on the case and the bracelet's outer links and clasps, through a second UV set computed per vertex (lines along each face's length). Bezel, crown and centre links stay polished. The module's brushing-direction map (`metalNormal`, anisotropy) is not used: with three.js's derived tangents it gave blotches on these curved faces |
+| Caseback engraving, hand shadows, transmissive glass | Inferred from the module | Not reproduced: no engraving, no hand shadows, a light transparent glass |
+| Overall look | — | Close to the reference after the change above (pale gold, white dial); the reference's SMAA edge smoothing is not reproduced, so edges look slightly harder (see `r2-cmp.jpg`) |
 
 Added here, not in the reference: keyboard control (arrow keys turn 15°, Home or Escape resets), a Reset view button, and a pause button that stops the seconds hand.
 

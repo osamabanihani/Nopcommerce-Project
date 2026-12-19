@@ -129,6 +129,38 @@ function boot() {
       return result;
     }
 
+    /* ---------- brushed metal: a second UV set that runs the brushing lines along the length of each face ----------
+       Like the reference, the lines follow the 12-6 axis (z) on the case flanks. The projection is chosen per vertex from
+       its normal: sides (x) use z/y, top and bottom faces (y) use z/x, faces turned along the band (z) use y/x. */
+    function brushUv(geometry) {
+      if (!config.brushed) return;
+      const pos = geometry.attributes.position, nor = geometry.attributes.normal;
+      if (!nor) geometry.computeVertexNormals();
+      const n = geometry.attributes.normal, [su, sv] = config.brushed.scale;
+      const uv = new Float32Array(pos.count * 2);
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
+        let u, v;
+        if (ax >= ay && ax >= az) { u = z; v = y; } else if (ay >= az) { u = z; v = x; } else { u = y; v = x; }
+        uv[i * 2] = u * su; uv[i * 2 + 1] = v * sv;
+      }
+      geometry.setAttribute('uv2', new THREE.BufferAttribute(uv, 2));
+    }
+    async function brushMaps() {
+      if (!config.brushed) return;
+      const b = config.brushed;
+      const [rough, normal] = await Promise.all([texture('brushRough'), b.normalScale ? texture('brushNormal') : null]);
+      rough.channel = 2; if (normal) normal.channel = 2;
+      for (const role of b.roles) {
+        const m = M[role]; if (!m) continue;
+        m.roughnessMap = rough; m.roughness = b.roughness;
+        if (b.normalScale) { m.normalMap = normal; m.normalScale.set(b.normalScale, b.normalScale); }
+        if (b.anisotropy && 'anisotropy' in m) m.anisotropy = b.anisotropy;
+        m.needsUpdate = true;
+      }
+    }
+
     /* ---------- materials ---------- */
     const color = hex => new THREE.Color(hex);
     const metal = (roughness, extra = {}) => new THREE.MeshPhysicalMaterial({ metalness: 1, roughness, color: 0xffffff, ...extra });
@@ -170,6 +202,7 @@ function boot() {
         return role === 'case' && pos.getX(vertex) >= config.head.crownMinX ? 'crown' : role;
       };
       const mainGeometry = splitByRole(g, roleOf, HEAD_ROLES);
+      brushUv(mainGeometry);
       const main = new THREE.Mesh(mainGeometry, HEAD_ROLES.map(r => M[r]));
       watch.add(main);
       for (const [hand, roles] of [['hour', ['hour', 'hourLume']], ['minute', ['minute', 'minuteLume']], ['seconds', ['seconds']]]) {
@@ -191,7 +224,9 @@ function boot() {
         gltf.scene.traverse(o => { if (o.isMesh) source = o; });
         const map = parts[kind];
         const roles = [...new Set(Object.values(map))];
-        const mesh = new THREE.Mesh(splitByRole(source.geometry, id => map[id], roles), roles.map(r => M[r]));
+        const strapGeometry = splitByRole(source.geometry, id => map[id], roles);
+        brushUv(strapGeometry);
+        const mesh = new THREE.Mesh(strapGeometry, roles.map(r => M[r]));
         mesh.visible = false;
         watch.add(mesh);
         if (kind === 'leather') {
@@ -528,7 +563,7 @@ function boot() {
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); clearTimeout(clockTimer); fallback.hidden = false; root.classList.add('is-static'); say(ar ? 'توقّف العرض ثلاثي الأبعاد؛ أعد تحميل الصفحة لإعادته.' : '3D rendering stopped; reload the page to restore it.'); });
 
     const ready = (async () => {
-      await Promise.all([loadHead(), environment(), headTextures()]);
+      await Promise.all([loadHead(), environment(), headTextures(), brushMaps()]);
       const apply = await prepare(state);
       apply();
       // the three straps share one authored frame and nearly identical bounds (within 2 %), so framing the head
