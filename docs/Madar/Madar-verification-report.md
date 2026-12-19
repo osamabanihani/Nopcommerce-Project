@@ -22,6 +22,7 @@ Local store, Chromium (Playwright), SQL Server, Ollama `embeddinggemma:300m`.
 | Accessibility samples | visible focus on every tab stop sampled (4 pages); no text contrast failures on 8 pages in light and dark (text over images and video not measured); assistant button clears buying controls on phones |
 | Presentation | 9 editable slides with Arabic notes; opened and rendered in PowerPoint |
 | Delivery database | restored and served on a second instance; demo admin sign-in works; no PayPal keys, mail password or personal addresses found by byte scan |
+| Clean install | source archive extracted to an empty folder: web project and three plugins built with 0 errors (one warning in nopCommerce's own VAT service code), served the delivery database, demo admin sign-in and theme files work |
 
 ## Historical, not repeated
 PayPal Sandbox capture (order #7); CliQ order #11.
