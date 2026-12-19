@@ -40,6 +40,27 @@ FILES = {
     **{f"design-{i}.webp": f"images/design/design-{i}@480.webp" for i in range(1, 4)},
     **{f"still-{n}.webp": f"images/sequence-{n}/beauty@768.webp" for n in ("one", "two", "three")},
 }
+# Collection grid: Cartier's own packshots (main and alternate strap), copied unchanged in their three widths.
+LINEUP = [
+    # rows as on the reference page: two, two, then three tiles
+    [("CRWGRD0012", "Large, Yellow gold", "كبير، ذهب أصفر", "$57,000"),
+     ("CRWGRD0011", "Medium, Yellow gold", "متوسط، ذهب أصفر", "$51,500")],
+    [("CRW2RD0010", "Large, Yellow gold and steel", "كبير، ذهب أصفر وفولاذ", "$20,000"),
+     ("CRW2RD0009", "Medium, Yellow gold and steel", "متوسط، ذهب أصفر وفولاذ", "$18,300")],
+    [("CRWSRD0020", "Large, Steel, white dial", "كبير، فولاذ، ميناء أبيض", "$10,200"),
+     ("CRWSRD0014", "Large, Steel, blue dial", "كبير، فولاذ، ميناء أزرق", "$10,200"),
+     ("CRWSRD0019", "Medium, Steel, white dial", "متوسط، فولاذ، ميناء أبيض", "$9,300")],
+]
+for _row in LINEUP:
+    for _sku, *_ in _row:
+        for _v in (_sku, f"{_sku}_alt"):
+            FILES[f"lineup/{_v}.webp"] = f"images/packshots/{_v}.webp"
+            for _w in (208, 528):
+                FILES[f"lineup/{_v}@{_w}.webp"] = f"images/packshots/{_v}@{_w}.webp"
+
+
+def packshot(v):
+    return f"{URL}lineup/{v}@208.webp 208w, {URL}lineup/{v}@528.webp 528w, {URL}lineup/{v}.webp 627w"
 
 NOTICE = {
     "en": "Local reference preview. The films, gallery and design sequences are Cartier Roadster media, used on this computer for layout comparison only. They are not Madar products and are not published.",
@@ -107,6 +128,20 @@ def manifest():
             "alt": {"en": "Reference film (Cartier Roadster savoir-faire)", "ar": "فيلم مرجعي (حرفة Cartier Roadster)"},
             "footnote": {"en": "Reference film © Cartier, local preview only.", "ar": "فيلم مرجعي © Cartier، للمعاينة المحلية فقط."},
         },
+        # Collection grid as on the reference page: packshots on a light gradient, the alternate strap slides out on
+        # hover. Cartier's names and USD prices are shown as reference text only: no link, no cart, no Madar price.
+        "lineup": {
+            "label": {"en": "The Roadster line", "ar": "مجموعة Roadster"},
+            "name": {"en": "Roadster watch", "ar": "ساعة Roadster"},
+            "width": 627, "height": 900,
+            "rows": [[{
+                "sku": sku, "title": {"en": en, "ar": ar}, "price": price,
+                "srcset": packshot(sku), "altSrcset": packshot(f"{sku}_alt"),
+                "src": f"{URL}lineup/{sku}@528.webp", "altSrc": f"{URL}lineup/{sku}_alt@528.webp",
+            } for sku, en, ar, price in row] for row in LINEUP],
+            "footnote": {"en": "Reference packshots and prices © Cartier, local preview only. These watches are not sold by Madar.",
+                         "ar": "صور وأسعار مرجعية © Cartier، للمعاينة المحلية فقط. هذه الساعات لا تبيعها مدار."},
+        },
         # Real-time 3D reference model, shown in its own section (never inside the Madar purchase configurator).
         # Part map, texture orientation, colours and variants live in model/model.json (hand-written, local only).
         "model": {
@@ -128,6 +163,7 @@ def main():
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     for target, source in FILES.items():
+        (OUT / target).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(args.source / source, OUT / target)
     # 3D reference model: the four Draco-compressed GLB components, the PNG textures and the KTX2 environment,
     # copied unchanged into reference-local/model/ (same relative layout as the download's configurator/ folder)

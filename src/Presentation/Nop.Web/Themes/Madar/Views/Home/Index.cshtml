@@ -43,7 +43,8 @@
     var gallerySet = mediaSet.GetProperty("gallery");
     var designSet = mediaSet.GetProperty("design");
     var hasFilm = Has(mediaSet, "film", out var film);
-    var hasModel = Has(mediaSet, "model", out var modelSet);   // only the local reference manifest has one
+    var hasModel = Has(mediaSet, "model", out var modelSet);
+    var hasLineup = Has(mediaSet, "lineup", out var lineup);   // only the local reference manifest has one   // only the local reference manifest has one
     const string portraitMedia = "(max-width: 767px), (max-aspect-ratio: 4/5)";
 
 
@@ -60,6 +61,10 @@
     if (hasFilm)
     {
         chapters.Add(("ch-film", Txt(film.GetProperty("label"), ar)));
+    }
+    if (hasLineup)
+    {
+        chapters.Add(("ch-lineup", Txt(lineup.GetProperty("label"), ar)));
     }
     chapters.Add(("madar-categories", ar ? "المجموعات" : "Collections"));
     chapters.Add(("featured-parts", ar ? "تسوّق المجموعة" : "Shop the collection"));
@@ -253,6 +258,43 @@
                 </div>
             </div>
             <p class="mz-footnote">@Txt(film.GetProperty("footnote"), ar)</p>
+        </section>
+    }
+
+    @if (hasLineup)
+    {
+        var lineupRows = lineup.GetProperty("rows").EnumerateArray().ToList();
+        var lineupName = Txt(lineup.GetProperty("name"), ar);
+        var lineupCount = lineupRows.Sum(r => r.GetArrayLength());
+        var lineupIndex = 0;
+        <section class="mz-block mz-lineup" id="ch-lineup" data-chapter="@Chapter("ch-lineup")">
+            <h2 class="mz-label">@Chapter("ch-lineup")</h2>
+            <div class="mz-lineup-grid">
+                @foreach (var row in lineupRows)
+                {
+                    var span = row.GetArrayLength() >= 3 ? "mz-lineup-third" : "mz-lineup-half";
+                    foreach (var item in row.EnumerateArray())
+                    {
+                        lineupIndex++;
+                        var title = Txt(item.GetProperty("title"), ar);
+                        @* As on the reference: on phones the second-to-last tile of the last row moves to the end at full width. *@
+                        var wide = lineupIndex == lineupCount - 1 && span == "mz-lineup-third" ? " mz-lineup-wide" : "";
+                        <article class="mz-lineup-item @span@wide">
+                            <div class="mz-lineup-stage">
+                                <div class="mz-lineup-frame" style="aspect-ratio: @lineup.GetProperty("width") / @lineup.GetProperty("height")">
+                                    <img class="mz-lineup-alt" src="@item.GetProperty("altSrc").GetString()@(mv)" srcset="@item.GetProperty("altSrcset").GetString()"
+                                         sizes="(max-width: 1023px) 104px, 264px" alt="" loading="lazy" width="@lineup.GetProperty("width")" height="@lineup.GetProperty("height")" />
+                                    <img class="mz-lineup-main" src="@item.GetProperty("src").GetString()@(mv)" srcset="@item.GetProperty("srcset").GetString()"
+                                         sizes="(max-width: 1023px) 104px, 264px" alt="@lineupName, @title" loading="lazy" width="@lineup.GetProperty("width")" height="@lineup.GetProperty("height")" />
+                                </div>
+                            </div>
+                            <h3 class="mz-lineup-name">@lineupName</h3>
+                            <p class="mz-lineup-meta">@title<br /><span dir="ltr">@item.GetProperty("price").GetString()</span></p>
+                        </article>
+                    }
+                }
+            </div>
+            <p class="mz-footnote mz-lineup-note">@Txt(lineup.GetProperty("footnote"), ar)</p>
         </section>
     }
 

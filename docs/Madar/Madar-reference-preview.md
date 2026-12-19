@@ -48,7 +48,7 @@ Desktop was viewed at 1440×900 and mobile at 390×844, in isolated automated br
 | Find your Roadster | **Real-time 3D**: `.glb` models, `.ktx2` textures and an HDRI load at start; size, material and bracelet options; price; purchase button | network log (configurator/gltf, ktx2, basis transcoder) |
 | Design (three stories) | Small thumbnail and text, with a large pinned frame scrubbed by scroll. The frames are **pre-rendered image sequences** in `.vseq` containers decoded by a video-decoder worker | network log (`video-decoder.worker`, `sequence-*/frames.vseq`); screenshots |
 | Savoir-faire | Full-width **video** with a sound toggle | network log; screenshots |
-| Shop the collection | Packshot grid with names and prices | screenshots |
+| Collection grid | **Static packshots** (`images/packshots/<sku>.png` and `<sku>_alt.png`, 627×900, in 208/528/627 widths) in a six-column grid: rows of 2, 2 and 3 tiles, 4 px gutter, 96 px between rows; each tile a #FAF9F7→#EAE9E4 gradient with 128 px padding around a 264 px packshot, then "Roadster watch", the variant and the USD price. On hover the packshot moves 50 px aside while the alternate-strap packshot slides out from behind it (scale 0.9→1, blur and brightness cleared, 0.8 s, ease (.5, 0, .1, 1)). On phones the tiles are 104 px, the shift 20 px, and the blue-dial tile moves to the end at full width | the public page script: product table, grid component and animation values; screenshots |
 
 Uncertain or not observed: exact easing curves, the pinning distances in pixels, and when frames start decoding. Deep DOM inspection was blocked by shadow roots. All three `.vseq` files are requested on page load, so the reference does not load them lazily.
 
@@ -61,6 +61,7 @@ Uncertain or not observed: exact easing curves, the pinning distances in pixels,
 | Find your Madar (`#find-your-madar`) | removed from the site on 20 December 2026 at the owner's request | removed |
 | Design (`#ch-design`) | thumbnails `design/design-1–3@480.webp`; sequences `sequence-one/two/three/frames.vseq` decoded to 120 desktop frames (768×960) and 60 mobile frames (480×600) each; stills `sequence-*/beauty@768.webp` | 40-frame close-up sequences of Madar's photographs |
 | Craft film (`#ch-film`, reference only) | `videos/savoir-faire_landscape@1280.mp4` / `savoir-faire_portrait@960.mp4` with posters | section not shown |
+| Roadster line (`#ch-lineup`, reference only) | the seven packshots and their `_alt` versions, `.webp` in three widths; Cartier's variant names (with Arabic translations) and USD prices as reference text; no link, no cart, footnote "not sold by Madar" | section not shown |
 | Collections, shop, concierge, offers, delivery, footer | **unchanged** Madar content | same |
 
 The sequence-to-story order was matched from the beauty stills:
@@ -154,5 +155,6 @@ Differences seen:
 | PayPal | offered as "PayPal Sandbox"; `usesandbox` = True; no payment attempted |
 | Errors and overflow | no page errors or 4xx responses; no horizontal overflow (mobile 0 px) |
 | Packaging | reference folder ignored by both repositories, skipped by mirror and package, asserted absent; no `.mp4`/`.vseq` tracked |
+| Roadster line grid (20 December) | 7 tiles in rows 2/2/3; tile 635 px tall at 1905 px wide, as on the reference; hover shows only the hovered tile's alternate strap and hides it on leave; phone 390 px: 2 columns, blue-dial tile last at full width; English LTR and dark mode readable; no errors, no failed requests, no overflow; not present with `?media=madar` |
 
 Not executed this time: a PayPal Sandbox payment (needs a buyer sign-in), real phones, Safari and Firefox, a screen reader. The delivery charge of 3 JOD below 100 JOD was verified earlier (order 12) and not repeated.
