@@ -43,3 +43,32 @@
 @media(max-width:650px){.shopping-cart-page .cart-footer .deals{grid-template-columns:1fr}.shopping-cart-page .cart-footer .coupon-box,.shopping-cart-page .cart-footer .giftcard-box{padding:18px!important}.shopping-cart-page .cart-collaterals .coupon-code input[type=text]{font-size:16px}}
 .shopping-cart-page .cart-footer .deals{max-width:920px!important;justify-self:start}.shopping-cart-page .cart-collaterals .coupon-code{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:650px){.shopping-cart-page .cart-footer .deals{max-width:none!important}}
+
+/* Consistent image actions: isolate SVGs from inherited product-link geometry. */
+.product-item .picture .mv-card-tools{display:flex;flex-direction:row;gap:7px;top:12px;inset-inline-end:12px;align-items:center}
+.product-item .picture .mv-card-tools>a,.product-item .picture .mv-card-tools .add-to-wishlist-button{position:static!important;display:grid!important;place-items:center!important;box-sizing:border-box;width:42px!important;height:42px!important;min-height:42px!important;flex:0 0 42px;padding:10px!important;margin:0!important;border-radius:12px!important;border:1px solid #dbe1e6!important;background:#fff!important;color:#293b48!important;line-height:0!important;box-shadow:0 3px 9px #1926300a;overflow:hidden;transition:background-color .18s,border-color .18s}
+.product-item .picture .mv-card-tools svg{position:static!important;display:block!important;width:20px!important;height:20px!important;min-width:20px;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;fill:none!important;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.product-item .picture .mv-card-tools>a:before,.product-item .picture .mv-card-tools>a:after{content:none!important}
+.product-item .picture .mv-card-tools>a:hover,.product-item .picture .mv-card-tools .add-to-wishlist-button:hover{background:#ffedaa!important;border-color:#d9b731!important}
+.product-item .picture .mv-card-tools>a:focus-visible,.product-item .picture .mv-card-tools button:focus-visible{outline:3px solid #b08b00;outline-offset:2px}
+.mh-bottom nav a.mh-compare{font-weight:700;color:#ffda4a;gap:8px}.mh-bottom nav a.mh-compare svg{display:block;width:18px;height:18px}
+/* Native payment selection, styled as full-size accessible radio cards. */
+.checkout-page .mv-payment-methods{max-width:900px;margin-inline:auto;text-align:start}
+.mv-payment-intro{margin:0 0 18px;font-size:14px;color:var(--madar-muted);line-height:1.8}
+.checkout-page .mv-payment-methods .method-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.checkout-page .mv-payment-methods .method-list>li{float:none;width:auto;max-width:none;min-width:0;margin:0;padding:0;background:none;border:0;text-align:start}
+.checkout-page .mv-payment-methods label.method-name{display:flex;flex-direction:column;align-items:stretch;gap:17px;height:100%;min-height:225px;box-sizing:border-box;margin:0;padding:23px;border:1px solid var(--madar-line);border-radius:15px;background:var(--madar-surface);color:var(--madar-text);cursor:pointer;transition:border-color .18s,box-shadow .18s}
+.checkout-page .mv-payment-methods label.method-name:hover{border-color:#b09a45}
+.checkout-page .mv-payment-methods label.method-name:has(input:checked){border:2px solid #d6ad00;padding:22px;box-shadow:0 0 0 3px #ffca0518}
+.checkout-page .mv-payment-methods label.method-name:has(input:focus-visible){outline:3px solid #b08b00;outline-offset:3px}
+.mv-payment-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:48px}
+.checkout-page .mv-payment-methods .payment-logo{float:none;display:block;width:auto;height:44px;margin:0;text-align:start}
+.checkout-page .mv-payment-methods .payment-logo img{width:auto;max-width:120px;height:44px;object-fit:contain;margin:0;padding:0}
+.checkout-page .mv-payment-methods input[type=radio]{position:static;width:20px;height:20px;margin:0;flex:none;accent-color:#bd9600;cursor:pointer}
+.checkout-page .mv-payment-methods .payment-details{float:none;display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;margin:0;text-align:start}
+.checkout-page .mv-payment-methods .payment-details strong{display:block;font-size:17px;line-height:1.6;font-weight:700;color:var(--madar-text)}
+.checkout-page .mv-payment-methods .payment-description{display:block;margin:0;font-size:13px;line-height:1.9;white-space:normal;overflow-wrap:anywhere;color:var(--madar-muted)}
+.mv-payment-tag{display:block;width:fit-content;margin-top:auto;padding:4px 9px;border-radius:5px;background:var(--madar-soft);color:var(--madar-muted);font-size:10px;line-height:1.7}
+:root[data-madar-mode=dark] .mv-payment-methods .payment-logo{background:#fff;border-radius:7px;padding:3px 8px;height:50px}
+@media(max-width:650px){.checkout-page .mv-payment-methods .method-list{grid-template-columns:1fr;gap:12px}.checkout-page .mv-payment-methods label.method-name{min-height:190px;padding:19px;gap:13px}.checkout-page .mv-payment-methods label.method-name:has(input:checked){padding:18px}.mv-payment-intro{font-size:13px}.product-item .picture .mv-card-tools{gap:5px;top:8px;inset-inline-end:8px}.product-item .picture .mv-card-tools>a,.product-item .picture .mv-card-tools .add-to-wishlist-button{width:38px!important;height:38px!important;min-height:38px!important;flex-basis:38px;padding:9px!important;border-radius:10px!important}.mh-bottom nav a.mh-compare{gap:5px}.mh-bottom nav a.mh-compare svg{width:15px;height:15px}}
+@media(prefers-reduced-motion:reduce){.product-item .picture .mv-card-tools>a,.product-item .picture .mv-card-tools button,.checkout-page .mv-payment-methods label.method-name{transition:none}}

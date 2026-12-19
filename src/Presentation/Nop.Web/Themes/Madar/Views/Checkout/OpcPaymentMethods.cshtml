@@ -1,0 +1,56 @@
+@model CheckoutPaymentMethodModel
+@using Nop.Core
+@inject IWorkContext paymentWorkContext
+@{ var paymentAr = (await paymentWorkContext.GetWorkingLanguageAsync()).Rtl; }
+<div class="checkout-data">
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutPaymentMethodTop, additionalData = Model })
+    <div class="section payment-method mv-payment-methods">
+        @if (Model.DisplayRewardPoints && Model.PaymentMethods.Count > 0)
+        {
+            <div class="use-reward-points">
+                @if (Model.RewardPointsEnoughToPayForOrder) {
+                    <input asp-for="UseRewardPoints" onclick="PaymentMethod.toggleUseRewardPoints(this)" />
+                } else {
+                    <input asp-for="UseRewardPoints" />
+                }
+                <label asp-for="UseRewardPoints">@string.Format(T("Checkout.UseRewardPoints").Text, Model.RewardPointsToUse, Model.RewardPointsBalance, Model.RewardPointsToUseAmount)</label>
+                @if (Model.RewardPointsEnoughToPayForOrder)
+                {
+                    <script>
+                        $(function() {
+                            PaymentMethod.toggleUseRewardPoints($('#@Html.IdFor(model => model.UseRewardPoints)'));
+                        });
+                    </script>
+                }
+            </div>
+        }
+        @if (Model.PaymentMethods.Count > 0)
+        {
+            <p class="mv-payment-intro">@(paymentAr ? "اختار طريقة الدفع التجريبية المناسبة إلك." : "Choose how to pay for your demo order.")</p>
+            <ul class="method-list" id="payment-method-block">
+            @for (var i = 0; i < Model.PaymentMethods.Count; i++)
+            {
+                var method = Model.PaymentMethods[i];
+                var paypal = method.PaymentMethodSystemName == "Payments.PayPalCommerce";
+                var cliq = method.PaymentMethodSystemName == "Payments.CliqDemo";
+                var name = paypal ? "PayPal Sandbox" : cliq ? (paymentAr ? "كليك التجريبي" : "CliQ Demo") : method.Name;
+                var description = paypal ? (paymentAr ? "ادفع من رصيد PayPal الوهمي. بدون أموال حقيقية." : "Use your fictitious PayPal balance. No real money.") : cliq ? (paymentAr ? "محاكاة تحويل محلي. يبقى الطلب بانتظار المراجعة." : "Simulated local transfer. Your order awaits review.") : method.Description;
+                if (!string.IsNullOrEmpty(method.Fee)) { name = T("Checkout.SelectPaymentMethod.MethodAndFee", name, method.Fee).Text; }
+                var logo = cliq ? "/Themes/Madar/Content/images/cliq-demo.svg" : method.LogoUrl;
+                <li class="mv-payment-option">
+                    <label class="method-name" for="paymentmethod_@(i)">
+                        <span class="mv-payment-heading">
+                            @if (!string.IsNullOrEmpty(logo)) { <span class="payment-logo"><img src="@logo" alt="" /></span> }
+                            <input id="paymentmethod_@(i)" type="radio" name="paymentmethod" value="@method.PaymentMethodSystemName" checked="@method.Selected" />
+                        </span>
+                        <span class="payment-details"><strong>@name</strong><span class="payment-description">@description</span></span>
+                        <span class="mv-payment-tag">@(paymentAr ? "تجريبي" : "Test mode")</span>
+                    </label>
+                </li>
+            }
+            </ul>
+        }
+        else { <div class="message-error">@T("Checkout.NoPaymentMethods")</div> }
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutPaymentMethodBottom, additionalData = Model })
+</div>
