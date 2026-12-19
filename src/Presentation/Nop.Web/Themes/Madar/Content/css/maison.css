@@ -647,6 +647,7 @@ body .mz-newsletter button { min-height: 46px; }
 .mz-model-stage canvas:active { cursor: grabbing; }
 .mz-model-stage canvas:focus-visible { outline: 2px solid var(--mz-accent); outline-offset: -2px; }
 .mz-model.is-loading .mz-model-stage > img { opacity: .5; }
+.mz-model.is-static .mz-model-stage canvas { visibility: hidden; }   /* lost GPU context: the still image shows instead */
 .mz-model-status { position: absolute; inset-inline: 0; bottom: 64px; margin: 0; color: var(--mz-muted); font-size: 14px; text-align: center; pointer-events: none; }
 .mz-model-status:empty { display: none; }
 .mz-model-stage .mz-motion { inset-inline-end: 0; bottom: 0; }

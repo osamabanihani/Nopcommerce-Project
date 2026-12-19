@@ -460,7 +460,7 @@ function boot() {
       const strap = config.strapOptions.find(x => x.key === state.strap);
       root.querySelector('[data-model-current="variant"]').textContent = variant.label[ar ? 'ar' : 'en'];
       root.querySelector('[data-model-current="strap"]').textContent = strap.label[ar ? 'ar' : 'en'];
-      canvas.setAttribute('aria-label', (ar ? 'مجسّم مرجعي من Cartier: ' : 'Cartier reference model: ') + variant.label[ar ? 'ar' : 'en'] + (ar ? '، ' : ', ') + strap.label[ar ? 'ar' : 'en']);
+      canvas.setAttribute('aria-label', (config.ariaLabel ? config.ariaLabel[ar ? 'ar' : 'en'] : (ar ? 'مجسّم ساعة' : 'Watch model')) + ': ' + variant.label[ar ? 'ar' : 'en'] + (ar ? '، ' : ', ') + strap.label[ar ? 'ar' : 'en']);
     }
     function buildControls() {
       const variants = root.querySelector('[data-model-variants]');

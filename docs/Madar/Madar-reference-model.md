@@ -39,7 +39,7 @@ With the Madar profile the page has no model section, loads no `model-viewer.js`
 | `Content/reference-local/model/gltf/*.glb`, `watch/**`, `hdris/*.ktx2` | no | Cartier's files, copied unchanged |
 | `Content/reference-local/lab.html`, `ktx-test.html` | no | Local test pages used to work out the part map and texture orientation |
 
-Everything the viewer needs to know about the model is in `model.json`: files, part IDs, texture roles and orientation, colours, the four materials, the straps and the home pose. Replacing the model with a licensed or original one means writing a new `model.json`, not changing the viewer.
+Everything the viewer needs to know about the model is in `model.json`: files, part IDs, texture roles and orientation, colours, the four materials, the straps, the home pose and the screen-reader label. Replacing the model with a licensed or original one means writing a new `model.json`, not changing the viewer. Two limits: the viewer expects the same kind of part-ID attribute (`_id`) in the new files, and `*.glb` and `*.ktx2` are currently ignored by Git and left out of packages everywhere, so a Madar-owned model would need those two rules narrowed to `reference-local/` first.
 
 ## Assembly
 
@@ -133,13 +133,17 @@ Passed:
 - Six rapid clicks end on the last choice (steel and gold with rubber), with matching pressed buttons.
 - Resizing keeps the selection and resizes the canvas.
 - Off screen: no rendering.
-- No WebGL: still image and explanation. Lost GPU context: still image and reload hint.
+- No WebGL: still image and explanation. Lost GPU context: the canvas is hidden, the still image is visible (`naturalWidth > 0`) and a reload hint appears.
+- Hidden tab: 0 renders in 3 s; rendering resumes when the tab is visible again.
 - Mobile 390×844: a vertical swipe over the watch scrolls the page 225 px; a horizontal swipe turns it and does not scroll; canvas at 1.5× pixel ratio; no horizontal overflow.
 - English (LTR) and dark mode read correctly; Arabic (RTL) and light mode read correctly.
 - Madar profile: no model section, no viewer script, no request to `reference-local`; Madar's configurator still works in both profiles and still links to Madar's products.
 - Store: product, search, cart, wishlist, comparison and login pages return 200; adding a watch and applying MADAR10 gives 65 − 6.5 + 3 shipping = 61.5 JOD.
-- Foreign host (`Host: shop.example.com` via 127.0.0.1): GLB, KTX2 and every other reference file return 404.
+- Assistant: on a 390×844 phone the assistant button never covers the material, strap, Reset, pause or "Browse Madar watches" controls (each checked scrolled to the bottom and the middle of the screen); it opens and closes with Escape.
+- Foreign host (`Host: shop.example.com` via 127.0.0.1): `model.json`, GLB, KTX2, textures and the lab page return 404; the publishable `model-viewer.js` and `vendor/three-r187` return 200.
 
-Not executed: real phones, Safari and Firefox, a screen reader, checkout to order confirmation in this round (no checkout code changed), and a GPU without BC6H support (the viewer would fall back to the built-in room lighting).
+Not executed in this round: checkout, payment-method selection (CliQ Demo, PayPal Sandbox) and order confirmation, because no checkout or payment code changed (they passed in the earlier rounds listed in the verification report); real phones; Safari and Firefox; a screen reader; a GPU without BC6H support (the viewer would fall back to the built-in room lighting).
+
+Test data left behind: two guest carts from these runs, each with Madar Classic 01, one with MADAR10 applied. They belong to throwaway browser sessions and can be removed from the admin area.
 
 Screenshots (local only, contain Cartier imagery): `C:\Users\user\Desktop\NopCommerce Project\reference-comparison-local\model-preview-20261220\`: `compare-desktop.jpg`, `variants-sheet.jpg`, `date3-sheet.jpg`, `h-compare.jpg`, `m-sheet.jpg`, `en-dark.png`, `i-fallback.png`.
