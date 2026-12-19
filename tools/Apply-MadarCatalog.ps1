@@ -162,8 +162,9 @@ try {
           AND NOT EXISTS (SELECT 1 FROM ShippingMethodRestrictions r WHERE r.ShippingMethod_Id = m.Id AND r.Country_Id = c.Id)"
 
     # ---------- images: serve thumbnails as large as the layout shows them (sources are 1000px) ----------
-    $null = Query "UPDATE Setting SET Value = CASE Name WHEN N'mediasettings.productdetailspicturesize' THEN N'1000' ELSE N'800' END
-        WHERE Name IN (N'mediasettings.productdetailspicturesize', N'mediasettings.productthumbpicturesize', N'mediasettings.categorythumbpicturesize')"
+    # product pages are shown up to ~760 CSS px wide, so 1600 px stays sharp on high-density screens
+    $null = Query "UPDATE Setting SET Value = CASE Name WHEN N'mediasettings.productdetailspicturesize' THEN N'1600' WHEN N'mediasettings.defaultimagequality' THEN N'90' ELSE N'800' END
+        WHERE Name IN (N'mediasettings.productdetailspicturesize', N'mediasettings.productthumbpicturesize', N'mediasettings.categorythumbpicturesize', N'mediasettings.defaultimagequality')"
 
     # ---------- store record: replace wording left from the earlier car-parts store ----------
     $null = Query "UPDATE Store SET Name=N'Madar Timepieces | مدار للساعات', CompanyName=N'Madar Timepieces | مدار للساعات', DefaultTitle=N'Madar Timepieces | مدار للساعات', HomepageTitle=N'ساعات مدار', HomepageDescription=N'ساعات كلاسيكية وأوتوماتيكية وللمناسبات ورياضية'"

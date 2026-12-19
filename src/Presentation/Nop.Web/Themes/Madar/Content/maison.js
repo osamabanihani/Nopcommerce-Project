@@ -220,7 +220,7 @@
       for (let i = 0; i < total; i++) {
         const image = new Image();
         image.onload = () => { if (Math.abs(i - wanted) <= Math.abs(drawn - wanted)) draw(); };
-        image.src = `${box.dataset.sequence}${String(i).padStart(2, '0')}.webp`;
+        image.src = `${box.dataset.sequence}${String(i).padStart(2, '0')}.webp${box.dataset.version || ''}`;
         frames[i] = image;
       }
       scrollTasks.push(update);

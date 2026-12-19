@@ -1,15 +1,15 @@
 """Build every storefront image from the licensed Unsplash photographs in store-data/photos-src.
 
 Inputs (store-data/photos-src):
-  u<id>.jpg      original downloads (Unsplash licence). They are not shipped because they show the makers' logos:
-                 to rerun this script, download them again from the "image" links in store-data/photos.json
-                 (full width 1800 px), and rerun retouch.py on squares cut with crops.json to rebuild clean/
+  hi/u<id>.jpg   high-resolution downloads (Unsplash licence, "image" link in store-data/photos.json with
+                 ?w=3600&q=90&fm=jpg&fit=max). They are not shipped because they show the makers' logos:
+                 download them again to rerun this script or tools/studio/retouch.py
   crops.json     square crop per photo: centre x, centre y (fractions) and side (fraction of the short edge)
-  clean/<id>.jpg 1000 px squares with the makers' names removed (tools/studio/retouch.py)
+  clean/<id>.jpg 2000 px squares with the makers' names removed (tools/studio/retouch.py)
 
 Outputs:
   store-data/photos-src/full/<id>.jpg           originals with the retouched square pasted back
-  Themes/Madar/Content/photos/<id>.webp         1000 px square used by the 3D stage
+  Themes/Madar/Content/photos/<id>.webp         1800 px square used by the 3D stage
   Themes/Madar/Content/photos/<id>-depth.png    512 px depth map (white = near) for the 3D stage
   Themes/Madar/Content/media/...                hero, gallery, collection tiles, design details and scroll sequences
 """
@@ -38,7 +38,7 @@ def crop_box(key, size):
 
 def full_photo(key):
     """The original photograph with the retouched square pasted back at full resolution."""
-    original = Image.open(SRC / f"u{key}.jpg").convert("RGB")
+    original = Image.open(SRC / "hi" / f"u{key}.jpg").convert("RGB")
     x0, y0, side = crop_box(key, original.size)
     square = Image.open(SRC / "clean" / f"{key}.jpg").convert("RGB")
     check = np.asarray(original.crop((round(x0), round(y0), round(x0 + side), round(y0 + side))).resize((100, 100))).astype(float)
@@ -91,7 +91,9 @@ def main():
         full[key] = full_photo(key)
         full[key].save(SRC / "full" / f"{key}.jpg", quality=92)
         square = Image.open(SRC / "clean" / f"{key}.jpg").convert("RGB")
-        save_webp(square, THEME / "photos" / f"{key}.webp", quality=84)
+        save_webp(square, THEME / "photos" / f"{key}.webp", (1800, 1800), quality=84)
+        side = crop_box(key, full[key].size)[2]
+        print(f"{key}: square cut from {round(side)} px of the original" + ("" if side >= 2000 else " (enlarged to 2000)"))
         depth_map(photo).save(THEME / "photos" / f"{key}-depth.png", optimize=True)
 
     def centre(key):
@@ -100,11 +102,11 @@ def main():
 
     media = THEME / "media"
     for name, key, scale in (("hero-1", "37", 1.0), ("hero-2", "38", 1.15), ("hero-3", "31", 1.0)):
-        save_webp(cover(full[key], centre(key), 16 / 9, scale), media / f"{name}.webp", (1800, 1012))
+        save_webp(cover(full[key], centre(key), 16 / 9, scale), media / f"{name}.webp", (2400, 1350))
     for name, key in (("gallery-1", "102"), ("gallery-2", "110"), ("gallery-3", "39"), ("gallery-4", "21")):
-        save_webp(cover(full[key], centre(key), 1.6), media / f"{name}.webp", (1600, 1000))
+        save_webp(cover(full[key], centre(key), 1.6), media / f"{name}.webp", (2000, 1250))
     for style, key in (("classic", "37"), ("automatic", "39"), ("dress", "110"), ("sport", "21")):
-        save_webp(cover(full[key], centre(key), 0.8, 1.15), media / f"tile-{style}.webp", (800, 1000))
+        save_webp(cover(full[key], centre(key), 0.8, 1.15), media / f"tile-{style}.webp", (960, 1200))
 
     # Design chapters: a slow 40-frame push from the whole watch to one detail, scrubbed by scroll.
     details = {"dial": ("110", (500, 418), 3.2), "case": ("31", (640, 470), 3.0), "bracelet": ("16", (260, 820), 2.6)}
@@ -118,7 +120,7 @@ def main():
             c = (start[0] + (end[0] - start[0]) * ease, start[1] + (end[1] - start[1]) * ease)
             frame = cover(image, c, 900 / 960, 1 + (zoom - 1) * ease)
             save_webp(frame, media / f"chapter-{chapter}-{i:02d}.webp", (900, 960), quality=78)
-        save_webp(cover(image, end, 1, zoom * 1.2), media / f"detail-{chapter}.webp", (600, 600))
+        save_webp(cover(image, end, 1, zoom * 1.2), media / f"detail-{chapter}.webp", (900, 900))
     print("photos:", len(PHOTOS), "media written to", media)
 
 

@@ -22,7 +22,7 @@ Deliberate differences:
 | Behaviour | `Content/maison.js` (page), `watch-stage.js` (3D relief of the photo), `chat.js` (concierge) |
 | Concierge API | `Controllers/MadarAssistantController.cs`, `MadarSpeechController.cs` |
 | Catalogue | `store-data/catalog.json`, `store-data/images/`, `tools/Apply-MadarCatalog.ps1` |
-| Image pipeline | `tools/studio/retouch.py` (logo removal), `build_photo_media.py` (site images, depth maps), `build_catalog.py` (catalogue text from the photos) |
+| Image pipeline | `tools/studio/retouch.py` (logo removal on 2000 px squares cut from the 3600 px downloads), `build_photo_media.py` (site images, depth maps; theme image links carry `?v=` so browsers fetch rebuilt files), `build_catalog.py` (catalogue text from the photos) |
 
 ## 3D and images
 - Real-time 3D: the "Find your Madar" configurator only. The selected watch's photograph is raised into a 3D relief from a hand-made depth map (Three.js) and tilts by drag or arrow keys; pause; reduced motion stops the sway; without WebGL the flat photo is shown.
@@ -30,7 +30,7 @@ Deliberate differences:
 - 12 photographs serve 60 watches: five watches share each photograph and differ in case size. Product pages say the photo shows a similar watch by another maker, not the item sold.
 
 ## Database changes made by `Apply-MadarCatalog.ps1`
-Product text, slugs (old ones redirect), pictures, five filterable specifications, collection text and images, two topics, JOD format, thumbnail sizes (800/1000 px), and nopCommerce's two sample air shipping methods hidden through shipping restrictions (undo in Admin > Configuration > Shipping > Restrictions). Customers, orders, carts, wishlists and plugin settings are not touched.
+Product text, slugs (old ones redirect), pictures, five filterable specifications, collection text and images, two topics, JOD format, picture sizes (800 px thumbnails, 1600 px product pages, JPEG quality 90), and nopCommerce's two sample air shipping methods hidden through shipping restrictions (undo in Admin > Configuration > Shipping > Restrictions). Customers, orders, carts, wishlists and plugin settings are not touched.
 
 The local database also holds test data from 19 December: CliQ order #12 (pending, unpaid) and guest cart, wishlist and comparison rows.
 

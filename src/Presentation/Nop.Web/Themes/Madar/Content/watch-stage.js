@@ -38,6 +38,7 @@ function init() {
   const KEYS = ['finish', 'dial', 'strap', 'size'];
   const WEIGHT = { finish: 3, dial: 2, strap: 1, size: 0.5 };
   const PHOTOS = '/Themes/Madar/Content/photos/';
+  const VERSION = '?v=hd1'; // keep in step with `mv` in Views/Home/Index.cshtml
 
   if (!watches.length) {
     root.querySelector('.mz-config').hidden = true;
@@ -92,7 +93,7 @@ function init() {
     if (collectionChanged) swatches();
     paint();
     if (viewer) viewer.show(current);
-    fallback.src = `${PHOTOS}${current.photo}.webp`;
+    fallback.src = `${PHOTOS}${current.photo}.webp${VERSION}`;
   }
 
   root.addEventListener('click', event => {
@@ -167,7 +168,7 @@ function init() {
           texture.anisotropy = 4;
           return texture;
         });
-        textures.set(id, Promise.all([load(`${PHOTOS}${id}.webp`, true), load(`${PHOTOS}${id}-depth.png`, false)]));
+        textures.set(id, Promise.all([load(`${PHOTOS}${id}.webp${VERSION}`, true), load(`${PHOTOS}${id}-depth.png${VERSION}`, false)]));
       }
       return textures.get(id);
     }

@@ -14,6 +14,7 @@
     var ar = (await workContext.GetWorkingLanguageAsync()).Rtl;
     NopHtml.AppendPageCssClassParts("html-home-page");
     const string media = "/Themes/Madar/Content/media/";
+    const string mv = "?v=hd1"; // bump when the images in media/ or photos/ are rebuilt: they are cached for a year
 
     // Join the model's variant attributes with live catalog data: name, price and URL always come from nopCommerce.
     var variants = JsonSerializer.Deserialize<List<Dictionary<string, JsonElement>>>(
@@ -102,9 +103,9 @@
     <section class="mz-hero" id="ch-intro" data-chapter="@chapters[0].Label">
         <div class="mz-hero-media" data-orbit>
             <div class="mz-hero-reel" data-reel aria-hidden="true">
-                <img src="@(media)hero-1.webp" alt="" width="1800" height="1012" fetchpriority="high" />
-                <img src="@(media)hero-2.webp" alt="" width="1800" height="1012" loading="lazy" />
-                <img src="@(media)hero-3.webp" alt="" width="1800" height="1012" loading="lazy" />
+                <img src="@(media)hero-1.webp@(mv)" alt="" width="2400" height="1350" fetchpriority="high" />
+                <img src="@(media)hero-2.webp@(mv)" alt="" width="2400" height="1350" loading="lazy" />
+                <img src="@(media)hero-3.webp@(mv)" alt="" width="2400" height="1350" loading="lazy" />
             </div>
             <button type="button" class="mz-motion" data-reel-toggle aria-pressed="false"
                     data-play="@(ar ? "تشغيل الحركة" : "Play motion")" data-pause="@(ar ? "إيقاف الحركة" : "Pause motion")">
@@ -124,7 +125,7 @@
             <ul data-track>
                 @foreach (var shot in gallery)
                 {
-                    <li><img src="@(media)@(shot.File).webp" alt="@shot.Alt" width="1600" height="1000" loading="lazy" /></li>
+                    <li><img src="@(media)@(shot.File).webp@(mv)" alt="@shot.Alt" width="2000" height="1250" loading="lazy" /></li>
                 }
             </ul>
             <div class="mz-arrows">
@@ -139,7 +140,7 @@
         <h2 class="mz-label">@chapters[2].Label</h2>
         <div class="mz-finder" data-finder>
             <div class="mz-stage" data-watch-stage>
-                <img src="/Themes/Madar/Content/photos/37.webp" alt="@(ar ? "صورة توضيحية للساعة المختارة" : "Illustrative photo of the selected watch")" width="1000" height="1000" loading="lazy" data-stage-fallback />
+                <img src="/Themes/Madar/Content/photos/37.webp@(mv)" alt="@(ar ? "صورة توضيحية للساعة المختارة" : "Illustrative photo of the selected watch")" width="1800" height="1800" loading="lazy" data-stage-fallback />
                 <p class="mz-stage-hint" data-stage-hint hidden>@(ar ? "اسحب لتميل الصورة وترى عمقها، أو استخدم أسهم لوحة المفاتيح" : "Drag to tilt the photo and see its depth, or use the arrow keys")</p>
                 <button type="button" class="mz-motion" data-stage-pause hidden aria-pressed="false"
                         data-play="@(ar ? "تشغيل الحركة" : "Play motion")" data-pause="@(ar ? "إيقاف الحركة" : "Pause motion")">
@@ -178,13 +179,13 @@
         {
             <article class="mz-design">
                 <div class="mz-design-copy">
-                    <img src="@(media)detail-@(design.Key).webp" alt="" width="600" height="600" loading="lazy" />
+                    <img src="@(media)detail-@(design.Key).webp@(mv)" alt="" width="900" height="900" loading="lazy" />
                     <h3>@design.Title</h3>
                     <p>@design.Text</p>
                 </div>
                 <div class="mz-design-frame">
-                    <div class="mz-sequence" data-sequence="@(media)chapter-@(design.Key)-" data-frames="40">
-                        <img src="@(media)chapter-@(design.Key)-20.webp" alt="@design.Title" width="900" height="960" loading="lazy" />
+                    <div class="mz-sequence" data-sequence="@(media)chapter-@(design.Key)-" data-version="@mv" data-frames="40">
+                        <img src="@(media)chapter-@(design.Key)-20.webp@(mv)" alt="@design.Title" width="900" height="960" loading="lazy" />
                         <canvas width="900" height="960" aria-hidden="true"></canvas>
                     </div>
                 </div>
@@ -199,7 +200,7 @@
             {
                 <li>
                     <a href="/@item.Slug">
-                        <img src="@(media)tile-@(item.Tile).webp" alt="" width="800" height="1000" loading="lazy" />
+                        <img src="@(media)tile-@(item.Tile).webp@(mv)" alt="" width="960" height="1200" loading="lazy" />
                         <strong>@item.Name</strong>
                         <span>@item.Line</span>
                     </a>

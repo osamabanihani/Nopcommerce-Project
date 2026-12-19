@@ -17,6 +17,7 @@ Local store, Chromium (Playwright), SQL Server, Ollama `embeddinggemma:300m`.
 | Concierge (earlier run) | Arabic, English, budget, collection, delivery/coupon/returns/warranty policy, invalid input, missing antiforgery token, model unavailable (503 with guidance) |
 | Voice | unsupported browser fallback; consent before recording and editable transcript with a simulated recognizer; Arabic speech engine absent gives a clean 503 |
 | 3D (photo relief) | loads on desktop and phone; drag and touch drag tilt the photo; the idle sway moves and stops when paused; reduced motion starts paused with identical frames a second apart; without WebGL the selected watch's flat photo is shown and no canvas is created; drawing stops off screen; no script errors; no horizontal overflow |
+| Image sharpness | photos re-downloaded at 3600 px; product page serves a 1600 px picture (was 1000) at JPEG quality 90 (was 80); hero 2400 px, stage 1800 px; side-by-side zoom at device pixel ratio 2 shows sharper fabric, case edges and hands than before; all 60 product pages still show their assigned photo in English and Arabic |
 | Configurator | collection, case, dial, strap and case-size choices reach all 60 watches |
 | Concierge after the photo change | "green dial" (English and Arabic) returns Dress 12 and 14, which use the green-dial photograph; "rubber strap" returns closest sport matches without claiming a rubber strap |
 | Hero reel | cross-fades while visible, stops off screen, shows the first photo still under reduced motion |
@@ -38,5 +39,6 @@ Real microphone; text-to-speech playback in either language; real email delivery
 - Specifications, prices and stock are illustrative; no certification, warranty or water resistance is claimed.
 - The assignment document was not available.
 - Product and site photographs show watches by other makers (Unsplash licence, makers' names removed) and are labelled as illustrations; 12 photographs cover 60 watches, so watches in the same group look alike and differ only by stated size.
-- Logo removal is a local retouch: soft patches remain on some dials under close inspection. Two candidate photographs were dropped because their logos could not be removed cleanly.
+- Logo removal is a local retouch: the patched areas are smoother than the dial around them under close inspection. Two candidate photographs were dropped because their logos could not be removed cleanly.
+- Photos 37 and 21 are cut from about 1450 px of their originals and enlarged to 2000 px; photo 16's source holds little more detail than its 1800 px version. The other nine are cut from 2150 to 3560 px.
 - The 3D stage is a relief of a single photograph from a hand-drawn depth map, not a full model: the back and sides of the watch cannot be seen.
