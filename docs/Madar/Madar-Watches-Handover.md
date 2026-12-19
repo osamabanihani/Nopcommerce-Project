@@ -4,12 +4,12 @@
 An educational watch boutique on nopCommerce 5.00.2 (.NET 10, ASP.NET Core MVC, SQL Server) with its own theme, `Themes/Madar`. 60 illustrative watches in four collections of 15, Arabic and English, JOD, light and dark.
 
 ## Design reference
-The Cartier "Roadster" universe page was inspected live at 1440x900 and 375x812. Madar follows its section order and interaction types with its own name, copy, fonts, imagery and 3D model; no Cartier asset is included. Page heights are within about 5% of the reference at both sizes.
+The Cartier "Roadster" universe page was inspected live at 1440x900 and 375x812. Madar follows its section order and interaction types with its own name, copy and fonts and with licensed Unsplash photographs; no Cartier asset is included. Page heights are within about 5% of the reference at both sizes.
 
 Deliberate differences:
 - Ivory and burgundy palette instead of white and black; the hero closes into a circle.
-- Gallery and films are renders of Madar's model, not lifestyle or workshop photography.
-- The film is an exploded-view render with a pause control, not a filmed video with sound.
+- Hero, gallery, tiles and product images are 12 Unsplash photographs of watches by other makers, with the makers' names removed, used as illustrations.
+- The hero is a slow cross-fade of three photographs with a pause control, not a filmed video; there is no movement film ("Inside the watch" was removed with the renders).
 - Store functions the brief requires are added: collections, cart/compare/wishlist on cards, concierge, offers, services.
 - No social links or boutique finder.
 
@@ -19,15 +19,15 @@ Deliberate differences:
 | Home page | `Themes/Madar/Views/Home/Index.cshtml` |
 | Header, footer | `Themes/Madar/Views/Shared/` |
 | Styles | `Themes/Madar/Content/css/maison.css`, `concierge.css` |
-| Behaviour | `Content/maison.js` (page), `watch-stage.js` + `watch-model.js` (3D), `chat.js` (concierge) |
+| Behaviour | `Content/maison.js` (page), `watch-stage.js` (3D relief of the photo), `chat.js` (concierge) |
 | Concierge API | `Controllers/MadarAssistantController.cs`, `MadarSpeechController.cs` |
 | Catalogue | `store-data/catalog.json`, `store-data/images/`, `tools/Apply-MadarCatalog.ps1` |
-| Render studio | `tools/studio/` |
+| Image pipeline | `tools/studio/retouch.py` (logo removal), `build_photo_media.py` (site images, depth maps), `build_catalog.py` (catalogue text from the photos) |
 
-## 3D, video and images
-- Real-time 3D: the "Find your Madar" configurator only (Three.js, procedural model). Drag, arrow keys, pause; reduced motion shows a still frame; without WebGL a still image is shown.
-- Pre-rendered: hero and film videos, scroll image sequences, product photos.
-- Product images are illustrative renders, not photographs of manufactured watches.
+## 3D and images
+- Real-time 3D: the "Find your Madar" configurator only. The selected watch's photograph is raised into a 3D relief from a hand-made depth map (Three.js) and tilts by drag or arrow keys; pause; reduced motion stops the sway; without WebGL the flat photo is shown.
+- The design chapters scrub 40-frame close-ups cut from the same photographs.
+- 12 photographs serve 60 watches: five watches share each photograph and differ in case size. Product pages say the photo shows a similar watch by another maker, not the item sold.
 
 ## Database changes made by `Apply-MadarCatalog.ps1`
 Product text, slugs (old ones redirect), pictures, five filterable specifications, collection text and images, two topics, JOD format, thumbnail sizes (800/1000 px), and nopCommerce's two sample air shipping methods hidden through shipping restrictions (undo in Admin > Configuration > Shipping > Restrictions). Customers, orders, carts, wishlists and plugin settings are not touched.

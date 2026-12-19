@@ -8,18 +8,20 @@
   "SKU",
   "specifications",
   "JOD price matches catalog",
-  "image decodes and is served",
+  "image decodes, is served and is the photo assigned to that watch",
   "no automotive wording"
  ],
  "results": {
   "en": {
    "passed": 60,
-   "distinctImages": 60,
+   "distinctImages": 12,
+   "assignedPhotos": 12,
    "problems": []
   },
   "ar": {
    "passed": 60,
-   "distinctImages": 60,
+   "distinctImages": 12,
+   "assignedPhotos": 12,
    "problems": []
   }
  },

@@ -1,5 +1,11 @@
 # Theme media
 
-All films, stills and product images in `../media` and `store-data/images` are renders of
-Madar's own illustrative watch model (`../watch-model.js`), produced with `tools/studio`.
-No third-party footage or photography is used.
+The photographs in `../media`, `../photos` and `store-data/images` come from 12 Unsplash photographs
+listed with their photographers in `store-data/photos.json` (Unsplash License: free to use and modify,
+attribution not required).
+
+- They show watches by other makers. The makers' names and logos on the dials were removed, and the
+  photographs are used as illustrations, not as photographs of the items sold.
+- Each square in `../photos` has a depth map (`<id>-depth.png`) drawn for the 3D stage.
+- Everything is rebuilt by `tools/studio/retouch.py`, `tools/studio/build_photo_media.py` and
+  `tools/studio/build_catalog.py`.

@@ -39,7 +39,7 @@
             finish = variant["finish"].GetString(),
             dial = variant["dial"].GetString(),
             strap = variant["strap"].GetString(),
-            date = variant["date"].GetBoolean(),
+            photo = variant["photo"].GetString(),
             name = card.Name,
             price = card.ProductPrice.Price,
             url = "/" + card.SeName,
@@ -54,35 +54,34 @@
         ("ch-gallery", ar ? "المعرض" : "Gallery"),
         ("find-your-madar", ar ? "اختر ساعتك" : "Find your Madar"),
         ("ch-design", ar ? "التصميم" : "Design"),
-        ("ch-inside", ar ? "من الداخل" : "Inside the watch"),
         ("madar-categories", ar ? "المجموعات" : "Collections"),
         ("featured-parts", ar ? "تسوّق المجموعة" : "Shop the collection")
     };
     var gallery = new (string File, string Alt)[]
     {
-        ("still-pair", ar ? "ساعة كلاسيكية بميناء كحلي وساعة مناسبات بسوار خمري" : "A navy-dial classic watch beside a burgundy-strap dress watch"),
-        ("still-fabric", ar ? "ساعة مناسبات ذهبية على خلفية خمرية" : "A gold-tone dress watch on burgundy"),
-        ("still-profile", ar ? "ساعة رياضية سوداء بسوار مطاطي" : "A black sport watch with a rubber strap"),
-        ("still-collections", ar ? "أربع ساعات تمثل المجموعات الأربع" : "Four watches representing the four collections")
+        ("gallery-1", ar ? "ساعة بلون ذهبي وردي بميناء بني وعدادات صغيرة على حامل رمادي" : "A rose-gold-tone watch with a brown sub-dial face on a grey stand"),
+        ("gallery-2", ar ? "ساعة ذهبية بميناء أخضر وسوار حلقات" : "A gold-tone watch with a green dial and a link bracelet"),
+        ("gallery-3", ar ? "ساعة فولاذية بسوار جلد أسود على وسادة جلدية" : "A steel watch with a black leather strap on a leather cushion"),
+        ("gallery-4", ar ? "ساعة سوداء بأرقام ذهبية وسوار جلد عسلي" : "A black watch with gold numerals and a tan leather strap")
     };
     var designs = new (string Key, string Title, string Text)[]
     {
-        ("dial", ar ? "ميناء يُقرأ بهدوء" : "A dial made to be read",
-            ar ? "أرقام رومانية، ومسار دقائق رفيع، وعقارب نحيلة بلون أزرق عميق. كل عنصر في مكانه، ليصلك الوقت من نظرة واحدة."
-               : "Roman numerals, a fine minute track and slender deep-blue hands. Every element keeps to its place, so the time arrives at a glance."),
+        ("dial", ar ? "ميناء يلتقط الضوء" : "A dial that catches the light",
+            ar ? "ميناء أخضر بخطوط شعاعية يتبدّل لونه مع زاوية النظر، تحيط به أرقام رومانية وحلقة من الأحجار."
+               : "A green sunburst dial that shifts with the angle of view, ringed by Roman numerals and a circle of stones."),
         ("case", ar ? "هيكل له ملمس" : "A case you can feel",
-            ar ? "إطار دوّار بحافة مسننة، وتاج محمي بين كتفين. أسطح مصقولة وأخرى مطفأة تفصل بين ما تراه وما تمسكه."
-               : "A toothed rotating bezel and a crown held between two guards. Polished and brushed surfaces separate what you see from what you hold."),
+            ar ? "هيكل فولاذي بحواف مصقولة، وتاج وزرّان على الجانب، وعدادان صغيران على ميناء أبيض."
+               : "A steel case with polished edges, a crown between two pushers, and two small counters on a white dial."),
         ("bracelet", ar ? "حلقة تلتف حولك" : "A loop that closes around you",
-            ar ? "ثلاثة صفوف من الحلقات: وسط لامع وجانبان مطفآن، تضيق تدريجيًا نحو المشبك لتجلس قريبة من المعصم."
-               : "Three rows of links, polished at the centre and brushed at the sides, narrowing toward the clasp to sit close on the wrist.")
+            ar ? "حلقات معدنية متتابعة تتحرك كل واحدة منها وحدها، لتلتف حول المعصم."
+               : "Metal links set one after another, each moving on its own so the bracelet follows the wrist.")
     };
     var collections = new (string Slug, string Tile, string Name, string Line)[]
     {
-        ("classic-watches", "classic", ar ? "الكلاسيكية" : "Classic", ar ? "أرقام رومانية وحضور ثابت" : "Roman numerals, steady presence"),
-        ("automatic-watches", "automatic", ar ? "الأوتوماتيكية" : "Automatic", ar ? "قلب مكشوف عند السادسة" : "An open heart at six"),
-        ("dress-watches", "dress", ar ? "المناسبات" : "Dress", ar ? "نحيلة وهادئة" : "Slim and quiet"),
-        ("sport-watches", "sport", ar ? "الرياضية" : "Sport", ar ? "إطار دوّار وسوار متين" : "Rotating bezel, hard-wearing strap")
+        ("classic-watches", "classic", ar ? "الكلاسيكية" : "Classic", ar ? "ميناء أبيض وخطوط هادئة" : "White dials, quiet lines"),
+        ("automatic-watches", "automatic", ar ? "الأوتوماتيكية" : "Automatic", ar ? "حضور بسيط لكل يوم" : "Plain presence for every day"),
+        ("dress-watches", "dress", ar ? "المناسبات" : "Dress", ar ? "ذهبي وأحجار لامعة" : "Gold tones and bright stones"),
+        ("sport-watches", "sport", ar ? "الرياضية" : "Sport", ar ? "أرقام واضحة وسوار عملي" : "Clear numerals, practical straps")
     };
 }
 <div class="mz-home" data-home>
@@ -102,12 +101,14 @@
 
     <section class="mz-hero" id="ch-intro" data-chapter="@chapters[0].Label">
         <div class="mz-hero-media" data-orbit>
-            <video muted loop playsinline preload="metadata" poster="@(media)hero-poster.webp" data-ambient aria-hidden="true">
-                <source src="@(media)hero.webm" type="video/webm" />
-            </video>
-            <button type="button" class="mz-motion" data-video-toggle aria-pressed="false"
-                    data-play="@(ar ? "تشغيل الفيلم" : "Play film")" data-pause="@(ar ? "إيقاف الفيلم" : "Pause film")">
-                <span>@(ar ? "تشغيل الفيلم" : "Play film")</span>
+            <div class="mz-hero-reel" data-reel aria-hidden="true">
+                <img src="@(media)hero-1.webp" alt="" width="1800" height="1012" fetchpriority="high" />
+                <img src="@(media)hero-2.webp" alt="" width="1800" height="1012" loading="lazy" />
+                <img src="@(media)hero-3.webp" alt="" width="1800" height="1012" loading="lazy" />
+            </div>
+            <button type="button" class="mz-motion" data-reel-toggle aria-pressed="false"
+                    data-play="@(ar ? "تشغيل الحركة" : "Play motion")" data-pause="@(ar ? "إيقاف الحركة" : "Pause motion")">
+                <span>@(ar ? "تشغيل الحركة" : "Play motion")</span>
             </button>
         </div>
         <div class="mz-intro">
@@ -131,15 +132,15 @@
                 <button type="button" data-step="1" aria-label="@(ar ? "الصورة التالية" : "Next image")"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
             </div>
         </div>
-        <p class="mz-footnote">@(ar ? "صور مُنشأة من مجسم مدار التوضيحي." : "Renders of Madar's own illustrative 3D model.")</p>
+        <p class="mz-footnote">@(ar ? "صور فوتوغرافية من Unsplash لساعات من صانعين آخرين، أُزيلت أسماؤهم منها، وتُعرض للتوضيح فقط." : "Unsplash photographs of watches by other makers, with their names removed, shown for illustration only.")</p>
     </section>
 
     <section class="mz-block" id="find-your-madar" data-chapter="@chapters[2].Label">
         <h2 class="mz-label">@chapters[2].Label</h2>
         <div class="mz-finder" data-finder>
             <div class="mz-stage" data-watch-stage>
-                <img src="@(media)tile-classic.webp" alt="@(ar ? "ساعة مدار" : "Madar watch")" width="800" height="1000" loading="lazy" data-stage-fallback />
-                <p class="mz-stage-hint" data-stage-hint hidden>@(ar ? "اسحب لتدير الساعة، أو استخدم أسهم لوحة المفاتيح" : "Drag to turn the watch, or use the arrow keys")</p>
+                <img src="/Themes/Madar/Content/photos/37.webp" alt="@(ar ? "صورة توضيحية للساعة المختارة" : "Illustrative photo of the selected watch")" width="1000" height="1000" loading="lazy" data-stage-fallback />
+                <p class="mz-stage-hint" data-stage-hint hidden>@(ar ? "اسحب لتميل الصورة وترى عمقها، أو استخدم أسهم لوحة المفاتيح" : "Drag to tilt the photo and see its depth, or use the arrow keys")</p>
                 <button type="button" class="mz-motion" data-stage-pause hidden aria-pressed="false"
                         data-play="@(ar ? "تشغيل الحركة" : "Play motion")" data-pause="@(ar ? "إيقاف الحركة" : "Pause motion")">
                     <span>@(ar ? "إيقاف الحركة" : "Pause motion")</span>
@@ -171,6 +172,7 @@
 
     <section class="mz-block" id="ch-design" data-chapter="@chapters[3].Label">
         <h2 class="mz-label">@chapters[3].Label</h2>
+        <p class="mz-footnote">@(ar ? "لقطات مقرّبة من الصور التوضيحية نفسها." : "Close-ups of the same illustrative photographs.")</p>
         @foreach (var design in designs)
         {
             <article class="mz-design">
@@ -189,25 +191,8 @@
         }
     </section>
 
-    <section class="mz-block" id="ch-inside" data-chapter="@chapters[4].Label">
+    <section class="mz-block" id="madar-categories" data-chapter="@chapters[4].Label">
         <h2 class="mz-label">@chapters[4].Label</h2>
-        <div class="mz-film">
-            <div class="mz-film-stick">
-                <video muted loop playsinline preload="none" poster="@(media)film-poster.webp" data-ambient
-                       aria-label="@(ar ? "رسم متحرك يوضح أجزاء الساعة" : "Animation showing the parts of the watch")">
-                    <source src="@(media)film.webm" type="video/webm" />
-                </video>
-                <button type="button" class="mz-motion mz-motion-centre" data-video-toggle aria-pressed="false"
-                        data-play="@(ar ? "تشغيل الفيلم" : "Play film")" data-pause="@(ar ? "إيقاف الفيلم" : "Pause film")">
-                    <span>@(ar ? "تشغيل الفيلم" : "Play film")</span>
-                </button>
-            </div>
-        </div>
-        <p class="mz-footnote">@(ar ? "رسم توضيحي مُعدّ مسبقًا، وليس حركة ميكانيكية لساعة مصنّعة." : "A pre-rendered illustration, not the calibre of a manufactured watch.")</p>
-    </section>
-
-    <section class="mz-block" id="madar-categories" data-chapter="@chapters[5].Label">
-        <h2 class="mz-label">@chapters[5].Label</h2>
         <ul class="mz-collections">
             @foreach (var item in collections)
             {
@@ -222,8 +207,8 @@
         </ul>
     </section>
 
-    <section class="mz-block mz-shop" id="featured-parts" data-chapter="@chapters[6].Label">
-        <h2 class="mz-label">@chapters[6].Label</h2>
+    <section class="mz-block mz-shop" id="featured-parts" data-chapter="@chapters[5].Label">
+        <h2 class="mz-label">@chapters[5].Label</h2>
         @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
     </section>
 

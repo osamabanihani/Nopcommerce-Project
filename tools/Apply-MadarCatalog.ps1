@@ -113,17 +113,17 @@ try {
     # ---------- collections ----------
     $collections = @(
         @{ slug = 'classic-watches'; tile = 'classic'
-           en = 'Roman numerals, a fine minute track and a steady presence for every day.'
-           ar = 'أرقام رومانية ومسار دقائق رفيع وحضور ثابت لكل يوم.' }
+           en = 'White and silver dials with slim markers, on leather straps or a steel bracelet.'
+           ar = 'موانئ بيضاء وفضية بعلامات نحيلة، على سوار جلدي أو معدني.' }
         @{ slug = 'automatic-watches'; tile = 'automatic'
-           en = 'A fluted bezel and an open heart at six, drawn around an automatic movement.'
-           ar = 'إطار محزّز وقلب مكشوف عند السادسة، بتصميم يدور حول الحركة الأوتوماتيكية.' }
+           en = 'Plain black and silver faces for every day, listed with an illustrative automatic movement.'
+           ar = 'موانئ سوداء وفضية بسيطة لكل يوم، بحركة أوتوماتيكية توضيحية.' }
         @{ slug = 'dress-watches'; tile = 'dress'
-           en = 'Slim bezels and quiet dials made to sit under a cuff.'
-           ar = 'إطارات نحيلة وموانئ هادئة تستقر تحت طرف القميص.' }
+           en = 'Gold and rose-gold tones, bright stones and quiet white dials for evenings out.'
+           ar = 'ألوان ذهبية وذهبية وردية وأحجار لامعة وموانئ بيضاء هادئة للمناسبات.' }
         @{ slug = 'sport-watches'; tile = 'sport'
-           en = 'A rotating bezel, luminous markers and straps made for movement.'
-           ar = 'إطار دوّار وعلامات مضيئة وأساور صُممت للحركة.' }
+           en = 'Clear numerals and counters on practical leather and mesh straps.'
+           ar = 'أرقام وعدادات واضحة على أساور عملية من الجلد والشبك المعدني.' }
     )
     foreach ($collection in $collections) {
         $row = Query "SELECT c.Id, c.PictureId, c.Name FROM Category c JOIN UrlRecord u ON u.EntityName='Category' AND u.EntityId=c.Id WHERE u.Slug=@slug" @{ slug = $collection.slug }

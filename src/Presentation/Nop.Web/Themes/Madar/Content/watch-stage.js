@@ -1,8 +1,8 @@
 /**
- * "Find your Madar": real-time 3D configurator bound to catalog products.
- * The 3D library is only downloaded when the stage approaches the viewport,
- * frames are only drawn while the stage is visible, and the static image stays
- * in place when WebGL is unavailable.
+ * "Find your Madar": configurator bound to catalog products. The selected watch's photograph is
+ * raised into a 3D relief from its depth map (photos/<id>-depth.png) and can be tilted by drag or keys.
+ * Three.js is only downloaded when the stage approaches the viewport, frames are only drawn while the
+ * stage is visible, and the plain photograph stays in place when WebGL is unavailable.
  */
 const root = document.querySelector('[data-finder]');
 if (root) init();
@@ -18,25 +18,25 @@ function init() {
 
   const LABELS = {
     finish: { steel: ['فولاذي', 'Steel'], gold: ['ذهبي', 'Gold tone'], rose: ['ذهبي وردي', 'Rose-gold tone'], black: ['أسود', 'Black'] },
-    dial: {
-      ivory: ['عاجي', 'Ivory'], silver: ['فضي', 'Silver'], champagne: ['شمبانيا', 'Champagne'], black: ['أسود', 'Black'],
-      navy: ['كحلي', 'Navy'], green: ['أخضر', 'Green'], burgundy: ['خمري', 'Burgundy'], slate: ['رمادي', 'Slate']
-    },
+    dial: { white: ['أبيض', 'White'], silver: ['فضي', 'Silver'], black: ['أسود', 'Black'], green: ['أخضر', 'Green'], brown: ['بني', 'Brown'] },
     strap: {
-      bracelet: ['معدني', 'Bracelet'], 'leather-brown': ['جلد بني', 'Brown leather'], 'leather-black': ['جلد أسود', 'Black leather'],
-      'leather-burgundy': ['جلد خمري', 'Burgundy leather'], 'leather-green': ['جلد أخضر', 'Green leather'],
-      'leather-navy': ['جلد كحلي', 'Navy leather'], 'leather-tan': ['جلد عسلي', 'Tan leather'],
-      'rubber-black': ['مطاط أسود', 'Black rubber'], 'rubber-navy': ['مطاط كحلي', 'Navy rubber']
+      bracelet: ['حلقات فولاذية', 'Steel links'], 'bracelet-gold': ['حلقات ذهبية', 'Gold-tone links'], 'bracelet-rose': ['حلقات ذهبية وردية', 'Rose-gold-tone links'],
+      mesh: ['شبكي معدني', 'Steel mesh'], 'leather-brown': ['جلد بني', 'Brown leather'], 'leather-black': ['جلد أسود', 'Black leather'],
+      'leather-tan': ['جلد عسلي', 'Tan leather'], 'leather-white': ['جلد أبيض', 'White leather']
     }
   };
   const SWATCH = {
-    steel: '#c9cbce', gold: '#d2ae66', rose: '#d29a83', ivory: '#eee5d2', silver: '#d6d8d8', champagne: '#d8c093', black: '#201e1d',
-    navy: '#203454', green: '#1f4a3c', burgundy: '#6e2235', slate: '#6a6f75', bracelet: 'repeating-linear-gradient(90deg,#c9cbce 0 5px,#8f9296 5px 6px)',
-    'leather-brown': '#5a3521', 'leather-black': '#1d1b1b', 'leather-burgundy': '#571a2a', 'leather-green': '#203c30',
-    'leather-navy': '#1c2a45', 'leather-tan': '#8e5f36', 'rubber-black': '#141517', 'rubber-navy': '#1b2942'
+    steel: '#c9cbce', gold: '#d2ae66', rose: '#d29a83', black: '#201e1d',
+    white: '#f4f3f0', silver: '#d6d8d8', green: '#1f5a4c', brown: '#7a4a2e',
+    bracelet: 'repeating-linear-gradient(90deg,#c9cbce 0 5px,#8f9296 5px 6px)',
+    'bracelet-gold': 'repeating-linear-gradient(90deg,#d2ae66 0 5px,#9c7c3e 5px 6px)',
+    'bracelet-rose': 'repeating-linear-gradient(90deg,#d29a83 0 5px,#9c6a55 5px 6px)',
+    mesh: 'repeating-linear-gradient(45deg,#9a9da1 0 2px,#5f6266 2px 3px)',
+    'leather-brown': '#5a3521', 'leather-black': '#1d1b1b', 'leather-tan': '#a06b3a', 'leather-white': '#ece8e0'
   };
   const label = (kind, value) => LABELS[kind]?.[value]?.[ar ? 0 : 1] ?? value;
   const KEYS = ['finish', 'dial', 'strap'];
+  const PHOTOS = '/Themes/Madar/Content/photos/';
 
   if (!watches.length) {
     root.querySelector('.mz-config').hidden = true;
@@ -90,7 +90,7 @@ function init() {
     if (collectionChanged) swatches();
     paint();
     if (viewer) viewer.show(current);
-    else fallback.src = `/Themes/Madar/Content/media/tile-${current.style}.webp`;
+    fallback.src = `${PHOTOS}${current.photo}.webp`;
   }
 
   root.addEventListener('click', event => {
@@ -119,30 +119,66 @@ function init() {
   async function createViewer() {
     const probe = document.createElement('canvas');
     if (!(probe.getContext('webgl2'))) throw new Error('WebGL 2 is unavailable');
-    const model = await import('./watch-model.js');
-    const { THREE } = model;
-    await model.loadFonts();
+    const THREE = await import('./vendor/three.module.js');
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const renderer = model.createRenderer({ alpha: true, maxPixelRatio: 1.75 });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     const canvas = renderer.domElement;
     canvas.setAttribute('role', 'img');
     canvas.tabIndex = 0;
     const scene = new THREE.Scene();
-    scene.environment = model.createEnvironment(renderer);
-    const key = new THREE.DirectionalLight(0xfff1e2, 0.9);
-    key.position.set(-3, 4, 6);
-    scene.add(key);
     const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 100);
     const pivot = new THREE.Group();
     scene.add(pivot);
 
-    const HOME = { x: -0.16, y: -0.5 };
-    let watch = null, rotation = { ...HOME }, target = { ...HOME }, drag = null;
-    let paused = reduced.matches, visible = false, frame = 0, last = 0, clock = 0;
+    // The photograph as a finely divided plane, pushed forward by its depth map: the watch head stands out of the table.
+    const material = new THREE.ShaderMaterial({
+      transparent: true,
+      uniforms: { map: { value: null }, depth: { value: null }, relief: { value: 0.2 } },
+      vertexShader: `
+        uniform sampler2D depth; uniform float relief; varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          vec3 p = position + vec3(0.0, 0.0, texture2D(depth, uv).r * relief);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }`,
+      fragmentShader: `
+        uniform sampler2D map; varying vec2 vUv;
+        void main() {
+          vec2 e = min(vUv, 1.0 - vUv);
+          float edge = smoothstep(0.0, 0.035, min(e.x, e.y));
+          gl_FragColor = vec4(texture2D(map, vUv).rgb, edge);
+          #include <colorspace_fragment>
+        }`
+    });
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 192, 192), material);
+    pivot.add(plane);
+
+    const loader = new THREE.TextureLoader();
+    const textures = new Map();
+    function texturesFor(id) {
+      if (!textures.has(id)) {
+        const load = (url, srgb) => loader.loadAsync(url).then(texture => {
+          if (srgb) texture.colorSpace = THREE.SRGBColorSpace;
+          texture.anisotropy = 4;
+          return texture;
+        });
+        textures.set(id, Promise.all([load(`${PHOTOS}${id}.webp`, true), load(`${PHOTOS}${id}-depth.png`, false)]));
+      }
+      return textures.get(id);
+    }
+
+    const HOME = { x: -0.12, y: 0.18 };
+    const LIMIT = { x: 0.45, y: 0.6 };
+    let rotation = { ...HOME }, target = { ...HOME }, drag = null;
+    let paused = reduced.matches, visible = false, frame = 0, last = 0, clock = 0, shown = null;
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
 
     function draw() {
-      pivot.rotation.set(rotation.x, rotation.y + (paused || drag ? 0 : Math.sin(clock * 0.45) * 0.16), 0);
+      const sway = paused || drag ? 0 : Math.sin(clock * 0.45) * 0.14;
+      pivot.rotation.set(rotation.x + (paused || drag ? 0 : Math.sin(clock * 0.31) * 0.05), rotation.y + sway, 0);
       renderer.render(scene, camera);
     }
 
@@ -150,10 +186,7 @@ function init() {
       frame = 0;
       const delta = Math.min(0.05, (now - last) / 1000 || 0);
       last = now;
-      if (!paused) {
-        clock += delta;
-        watch?.tick(clock);
-      }
+      if (!paused) clock += delta;
       const k = reduced.matches ? 1 : 1 - Math.exp(-delta * 9);
       rotation.x += (target.x - rotation.x) * k;
       rotation.y += (target.y - rotation.y) * k;
@@ -171,17 +204,16 @@ function init() {
       if (!width || !height) return;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      camera.position.set(0, 0, Math.max(12.6, 9.4 / camera.aspect));
+      const fit = 0.5 / 0.74 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      camera.position.set(0, 0, camera.aspect < 1 ? fit / camera.aspect : fit);
       camera.updateProjectionMatrix();
       draw();
       schedule();
     }
 
     stage.prepend(canvas);
-    fallback.hidden = true;
     hint.hidden = false;
     pauseButton.hidden = false;
-    stage.dataset.ready = 'true';
 
     const syncPause = () => {
       pauseButton.setAttribute('aria-pressed', String(paused));
@@ -204,18 +236,18 @@ function init() {
     canvas.addEventListener('pointerdown', event => {
       drag = { x: event.clientX, y: event.clientY };
       canvas.setPointerCapture(event.pointerId);
-      // Freeze the idle sway where it is so the watch does not jump under the pointer.
+      // Freeze the idle sway where it is so the photo does not jump under the pointer.
       if (!paused) {
-        const sway = Math.sin(clock * 0.45) * 0.16;
-        rotation.y += sway;
-        target.y = rotation.y;
+        rotation.y += Math.sin(clock * 0.45) * 0.14;
+        rotation.x += Math.sin(clock * 0.31) * 0.05;
+        target = { ...rotation };
       }
       schedule();
     });
     canvas.addEventListener('pointermove', event => {
       if (!drag) return;
-      target.y += (event.clientX - drag.x) * 0.009;
-      target.x = Math.max(-1.3, Math.min(1.1, target.x + (event.clientY - drag.y) * 0.007));
+      target.y = clamp(target.y + (event.clientX - drag.x) * 0.006, LIMIT.y);
+      target.x = clamp(target.x + (event.clientY - drag.y) * 0.005, LIMIT.x);
       drag = { x: event.clientX, y: event.clientY };
       schedule();
     });
@@ -224,12 +256,12 @@ function init() {
     canvas.addEventListener('pointercancel', release);
     canvas.addEventListener('dblclick', () => { target = { ...HOME }; schedule(); });
     canvas.addEventListener('keydown', event => {
-      const step = { ArrowLeft: [0, -0.25], ArrowRight: [0, 0.25], ArrowUp: [-0.2, 0], ArrowDown: [0.2, 0] }[event.key];
+      const step = { ArrowLeft: [0, -0.15], ArrowRight: [0, 0.15], ArrowUp: [-0.12, 0], ArrowDown: [0.12, 0] }[event.key];
       if (!step && event.key !== 'Home') return;
       event.preventDefault();
       if (step) {
-        target.x = Math.max(-1.3, Math.min(1.1, target.x + step[0]));
-        target.y += step[1];
+        target.x = clamp(target.x + step[0], LIMIT.x);
+        target.y = clamp(target.y + step[1], LIMIT.y);
       } else target = { ...HOME };
       schedule();
     });
@@ -265,23 +297,24 @@ function init() {
       sizeObserver.disconnect();
       visibilityObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
-      watch?.dispose();
-      scene.environment.dispose();
+      textures.forEach(p => p.then(list => list.forEach(t => t.dispose())));
+      plane.geometry.dispose();
+      material.dispose();
       renderer.dispose();
     });
 
     return {
-      show(spec) {
-        const next = model.createWatch(spec, { textureSize: 1024 });
-        next.group.position.z = 1.0 * next.group.scale.z;
-        next.tick(clock);
-        if (watch) {
-          pivot.remove(watch.group);
-          watch.dispose();
+      async show(spec) {
+        shown = spec.photo;
+        const [map, depth] = await texturesFor(spec.photo);
+        if (shown !== spec.photo) return; // a newer choice arrived while loading
+        material.uniforms.map.value = map;
+        material.uniforms.depth.value = depth;
+        canvas.setAttribute('aria-label', `${spec.name}. ${ar ? 'صورة توضيحية بعمق ثلاثي الأبعاد، اسحب لإمالتها' : 'Illustrative photo in 3D relief; drag to tilt'}`);
+        if (!stage.dataset.ready) {
+          fallback.hidden = true;
+          stage.dataset.ready = 'true';
         }
-        watch = next;
-        pivot.add(watch.group);
-        canvas.setAttribute('aria-label', `${spec.name}. ${ar ? 'مجسم ثلاثي الأبعاد قابل للتدوير' : 'Rotatable 3D model'}`);
         draw();
         schedule();
       }

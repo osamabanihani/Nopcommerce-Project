@@ -140,6 +140,33 @@
     sync();
   });
 
+  /* ---------- hero reel: slow cross-fade of photographs, only while visible, always pausable ---------- */
+  document.querySelectorAll('[data-reel]').forEach(reel => {
+    const button = reel.parentElement.querySelector('[data-reel-toggle]');
+    let visible = false;
+    let choice = null;
+    const playing = () => visible && !document.hidden && (choice ?? (!reduced.matches && !navigator.connection?.saveData));
+    const apply = () => {
+      const on = playing();
+      reel.classList.toggle('is-playing', on);
+      button.setAttribute('aria-pressed', String(!on));
+      button.classList.toggle('is-playing', on);
+      button.firstElementChild.textContent = on ? button.dataset.pause : button.dataset.play;
+    };
+    button.addEventListener('click', () => {
+      choice = !reel.classList.contains('is-playing');
+      if (choice && reduced.matches) choice = false;
+      apply();
+    });
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      apply();
+    }, { threshold: 0.15 }).observe(reel);
+    document.addEventListener('visibilitychange', apply);
+    reduced.addEventListener('change', apply);
+    apply();
+  });
+
   /* ---------- gallery ---------- */
   document.querySelectorAll('.mz-gallery').forEach(gallery => {
     const track = gallery.querySelector('[data-track]');
@@ -153,7 +180,7 @@
     }));
   });
 
-  /* ---------- pre-rendered sequences scrubbed by scroll ---------- */
+  /* ---------- photo sequences scrubbed by scroll ---------- */
   document.querySelectorAll('[data-sequence]').forEach(box => {
     if (reduced.matches || navigator.connection?.saveData) return;
     const canvas = box.querySelector('canvas');

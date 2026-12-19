@@ -6,7 +6,7 @@ Local store, Chromium (Playwright), SQL Server, Ollama `embeddinggemma:300m`.
 | Area | Result |
 |---|---|
 | Build | Web project and plugins: 0 errors; a full rebuild shows one warning in nopCommerce's own VAT service code |
-| Product pages | 60/60 in English and Arabic: status, name, SKU, specifications, catalogue price, image, no car wording; 60 distinct images (`watch-product-verification.json`) |
+| Product pages | 60/60 in English and Arabic: status, name, SKU, specifications, catalogue price, image served and identical to the photograph assigned to that watch, no car wording; 12 photographs across the 60 watches by design (`watch-product-verification.json`) |
 | Collections, search | 15 watches in each collection; filters shown; search by name finds the watch |
 | Wishlist, compare | add, remove, empty states |
 | Cart | quantity, removal, coupons without stacking, 3 JOD delivery, free from 100 JOD |
@@ -16,7 +16,8 @@ Local store, Chromium (Playwright), SQL Server, Ollama `embeddinggemma:300m`.
 | Forms | validation messages on contact, share by email, login |
 | Concierge | Arabic, English, budget, collection, delivery/coupon/returns/warranty policy, invalid input, missing antiforgery token, model unavailable (503 with guidance) |
 | Voice | unsupported browser fallback; consent before recording and editable transcript with a simulated recognizer; Arabic speech engine absent gives a clean 503 |
-| 3D | loads, drag, touch drag, vertical swipe still scrolls the page, pause, reduced motion, resize, WebGL failure fallback, stops off screen |
+| 3D (photo relief) | loads on desktop and phone, drag tilts the photo, collection change swaps the photo; no script errors; no horizontal overflow. Touch drag, pause, reduced motion, resize, WebGL fallback and off-screen stop reuse the earlier tested code paths and were not re-measured one by one |
+| Hero reel | cross-fades while visible, stops off screen, shows the first photo still under reduced motion |
 | Layout | no horizontal overflow on 48 page/language/viewport combinations; no broken images on sampled pages |
 | Phone category pages | filters fold behind a button, watches visible on the first screen, filtering still works (English and Arabic) |
 | Accessibility samples | visible focus on every tab stop sampled (4 pages); no text contrast failures on 8 pages in light and dark (text over images and video not measured); assistant button clears buying controls on phones |
@@ -34,3 +35,6 @@ Real microphone; text-to-speech playback in either language; real email delivery
 - Arabic spoken replies need `piper-tts`, which is not installed on this machine.
 - Specifications, prices and stock are illustrative; no certification, warranty or water resistance is claimed.
 - The assignment document was not available.
+- Product and site photographs show watches by other makers (Unsplash licence, makers' names removed) and are labelled as illustrations; 12 photographs cover 60 watches, so watches in the same group look alike and differ only by stated size.
+- Logo removal is a local retouch: soft patches remain on some dials under close inspection. Two candidate photographs were dropped because their logos could not be removed cleanly.
+- The 3D stage is a relief of a single photograph from a hand-drawn depth map, not a full model: the back and sides of the watch cannot be seen.
