@@ -1,0 +1,27 @@
+from pathlib import Path
+import zipfile,os
+root=Path(__file__).resolve().parent.parent
+out=root.parent.parent/'outputs'
+archive=out/'MadarAuto-source.zip'
+tmp=out/'MadarAuto-source.clean.zip'
+def include(p):
+ r=p.relative_to(root); s=r.as_posix(); parts=set(r.parts)
+ if parts.intersection({'.git','.vs','bin','obj','TestResults','node_modules','__pycache__','logs','.idea'}): return False
+ if s.startswith('src/Build/src/'): return False
+ if s.startswith('src/Presentation/Nop.Web/App_Data/'):
+  sub=s.split('App_Data/',1)[1]
+  if sub.startswith(('Gmail/','DataProtectionKeys/','TempUploads/','Localization/')): return False
+  if sub=='appsettings.json': return False
+ if p.suffix.lower() in {'.bak','.mdf','.ldf','.log','.pdb','.user','.suo','.pyc'}: return False
+ if p.name.startswith('.env'): return False
+ if 'appsettings' in p.name.lower() and p.suffix=='.json' and p.name!='appsettings.Madar.example.json': return False
+ return True
+files=[p for p in root.rglob('*') if p.is_file() and include(p)]
+with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED) as z:
+ for p in files:z.write(p,'MadarAuto/'+p.relative_to(root).as_posix())
+with zipfile.ZipFile(tmp) as z:
+ assert z.testzip() is None
+ assert 'MadarAuto/src/Libraries/Nop.Services/Installation/IInstallationService.cs' in z.namelist()
+ assert 'Payments.PayPalCommerce' in z.read('MadarAuto/src/Presentation/Nop.Web/App_Data/plugins.json').decode('utf-8-sig')
+os.replace(tmp,archive)
+print('Clean source package verified:',len(files),'files')

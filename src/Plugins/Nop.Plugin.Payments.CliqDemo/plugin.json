@@ -1,0 +1,13 @@
+{
+  "Group": "Payment methods",
+  "FriendlyName": "CliQ Demo | كليك تجريبي",
+  "SystemName": "Payments.CliqDemo",
+  "Version": "5.00.3",
+  "SupportedVersions": [
+    "5.00"
+  ],
+  "Author": "Madar / based on nopCommerce",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Payments.CliqDemo.dll",
+  "Description": "Educational simulation only. No banking connection or real transfers. Orders remain unpaid."
+}

@@ -1,0 +1,545 @@
+{
+  "status": "Educational catalogue: internal SKUs, demonstration prices and stock, no certified vehicle fitment",
+  "products": [
+    {
+      "sku": "MAD-FILTERS-001",
+      "category": "filters",
+      "name": "Oil filter, spin-on",
+      "nameAr": "فلتر زيت لولبي",
+      "price": 6.0,
+      "descriptionEn": "Oil filter, spin-on — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-001. Vehicle compatibility is not certified.",
+      "descriptionAr": "فلتر زيت لولبي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-001. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-002",
+      "category": "filters",
+      "name": "Oil filter cartridge",
+      "nameAr": "خرطوشة فلتر زيت",
+      "price": 9.5,
+      "descriptionEn": "Oil filter cartridge — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-002. Vehicle compatibility is not certified.",
+      "descriptionAr": "خرطوشة فلتر زيت — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-002. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-003",
+      "category": "filters",
+      "name": "Engine air filter, panel",
+      "nameAr": "فلتر هواء محرك مسطح",
+      "price": 13.0,
+      "descriptionEn": "Engine air filter, panel — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-003. Vehicle compatibility is not certified.",
+      "descriptionAr": "فلتر هواء محرك مسطح — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-003. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-004",
+      "category": "filters",
+      "name": "Engine air filter, cylindrical",
+      "nameAr": "فلتر هواء محرك أسطواني",
+      "price": 16.5,
+      "descriptionEn": "Engine air filter, cylindrical — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-004. Vehicle compatibility is not certified.",
+      "descriptionAr": "فلتر هواء محرك أسطواني — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-004. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-005",
+      "category": "filters",
+      "name": "Cabin pollen filter",
+      "nameAr": "فلتر مقصورة لحبوب اللقاح",
+      "price": 20.0,
+      "descriptionEn": "Cabin pollen filter — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-005. Vehicle compatibility is not certified.",
+      "descriptionAr": "فلتر مقصورة لحبوب اللقاح — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-005. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-006",
+      "category": "filters",
+      "name": "Cabin activated carbon filter",
+      "nameAr": "فلتر مقصورة بالكربون النشط",
+      "price": 23.5,
+      "descriptionEn": "Cabin activated carbon filter — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-006. Vehicle compatibility is not certified.",
+      "descriptionAr": "فلتر مقصورة بالكربون النشط — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-006. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-007",
+      "category": "filters",
+      "name": "Fuel filter, inline",
+      "nameAr": "فلتر وقود خطي",
+      "price": 27.0,
+      "descriptionEn": "Fuel filter, inline — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-007. Vehicle compatibility is not certified.",
+      "descriptionAr": "فلتر وقود خطي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-007. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-008",
+      "category": "filters",
+      "name": "Diesel fuel filter cartridge",
+      "nameAr": "خرطوشة فلتر وقود ديزل",
+      "price": 30.5,
+      "descriptionEn": "Diesel fuel filter cartridge — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-008. Vehicle compatibility is not certified.",
+      "descriptionAr": "خرطوشة فلتر وقود ديزل — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-008. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-009",
+      "category": "filters",
+      "name": "Fuel water separator",
+      "nameAr": "فاصل ماء الوقود",
+      "price": 34.0,
+      "descriptionEn": "Fuel water separator — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-009. Vehicle compatibility is not certified.",
+      "descriptionAr": "فاصل ماء الوقود — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-009. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-010",
+      "category": "filters",
+      "name": "Transmission filter",
+      "nameAr": "فلتر ناقل حركة",
+      "price": 37.5,
+      "descriptionEn": "Transmission filter — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-010. Vehicle compatibility is not certified.",
+      "descriptionAr": "فلتر ناقل حركة — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-010. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-011",
+      "category": "filters",
+      "name": "Transmission filter and gasket kit",
+      "nameAr": "طقم فلتر ناقل حركة وحشية",
+      "price": 41.0,
+      "descriptionEn": "Transmission filter and gasket kit — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-011. Vehicle compatibility is not certified.",
+      "descriptionAr": "طقم فلتر ناقل حركة وحشية — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-011. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-012",
+      "category": "filters",
+      "name": "Power steering filter",
+      "nameAr": "فلتر زيت التوجيه",
+      "price": 44.5,
+      "descriptionEn": "Power steering filter — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-012. Vehicle compatibility is not certified.",
+      "descriptionAr": "فلتر زيت التوجيه — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-012. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-013",
+      "category": "filters",
+      "name": "Crankcase breather filter",
+      "nameAr": "فلتر تهوية علبة المرفق",
+      "price": 48.0,
+      "descriptionEn": "Crankcase breather filter — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-013. Vehicle compatibility is not certified.",
+      "descriptionAr": "فلتر تهوية علبة المرفق — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-013. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-014",
+      "category": "filters",
+      "name": "Air intake pre-filter",
+      "nameAr": "فلتر أولي لسحب الهواء",
+      "price": 51.5,
+      "descriptionEn": "Air intake pre-filter — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-014. Vehicle compatibility is not certified.",
+      "descriptionAr": "فلتر أولي لسحب الهواء — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-014. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-FILTERS-015",
+      "category": "filters",
+      "name": "Cabin fine particle filter",
+      "nameAr": "فلتر مقصورة للجسيمات الدقيقة",
+      "price": 55.0,
+      "descriptionEn": "Cabin fine particle filter — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-FILTERS-015. Vehicle compatibility is not certified.",
+      "descriptionAr": "فلتر مقصورة للجسيمات الدقيقة — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-FILTERS-015. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-001",
+      "category": "brakes",
+      "name": "Front brake pad set",
+      "nameAr": "طقم فحمات فرامل أمامية",
+      "price": 6.0,
+      "descriptionEn": "Front brake pad set — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-001. Vehicle compatibility is not certified.",
+      "descriptionAr": "طقم فحمات فرامل أمامية — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-001. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-002",
+      "category": "brakes",
+      "name": "Rear brake pad set",
+      "nameAr": "طقم فحمات فرامل خلفية",
+      "price": 9.5,
+      "descriptionEn": "Rear brake pad set — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-002. Vehicle compatibility is not certified.",
+      "descriptionAr": "طقم فحمات فرامل خلفية — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-002. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-003",
+      "category": "brakes",
+      "name": "Front brake disc",
+      "nameAr": "قرص فرامل أمامي",
+      "price": 13.0,
+      "descriptionEn": "Front brake disc — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-003. Vehicle compatibility is not certified.",
+      "descriptionAr": "قرص فرامل أمامي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-003. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-004",
+      "category": "brakes",
+      "name": "Rear brake disc",
+      "nameAr": "قرص فرامل خلفي",
+      "price": 16.5,
+      "descriptionEn": "Rear brake disc — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-004. Vehicle compatibility is not certified.",
+      "descriptionAr": "قرص فرامل خلفي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-004. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-005",
+      "category": "brakes",
+      "name": "Rear brake shoe set",
+      "nameAr": "طقم أحذية فرامل خلفية",
+      "price": 20.0,
+      "descriptionEn": "Rear brake shoe set — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-005. Vehicle compatibility is not certified.",
+      "descriptionAr": "طقم أحذية فرامل خلفية — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-005. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-006",
+      "category": "brakes",
+      "name": "Brake drum",
+      "nameAr": "طنبورة فرامل",
+      "price": 23.5,
+      "descriptionEn": "Brake drum — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-006. Vehicle compatibility is not certified.",
+      "descriptionAr": "طنبورة فرامل — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-006. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-007",
+      "category": "brakes",
+      "name": "Front brake caliper",
+      "nameAr": "كاليبر فرامل أمامي",
+      "price": 27.0,
+      "descriptionEn": "Front brake caliper — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-007. Vehicle compatibility is not certified.",
+      "descriptionAr": "كاليبر فرامل أمامي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-007. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-008",
+      "category": "brakes",
+      "name": "Rear brake caliper",
+      "nameAr": "كاليبر فرامل خلفي",
+      "price": 30.5,
+      "descriptionEn": "Rear brake caliper — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-008. Vehicle compatibility is not certified.",
+      "descriptionAr": "كاليبر فرامل خلفي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-008. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-009",
+      "category": "brakes",
+      "name": "Brake master cylinder",
+      "nameAr": "مضخة فرامل رئيسية",
+      "price": 34.0,
+      "descriptionEn": "Brake master cylinder — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-009. Vehicle compatibility is not certified.",
+      "descriptionAr": "مضخة فرامل رئيسية — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-009. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-010",
+      "category": "brakes",
+      "name": "Brake wheel cylinder",
+      "nameAr": "أسطوانة فرامل عجلة",
+      "price": 37.5,
+      "descriptionEn": "Brake wheel cylinder — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-010. Vehicle compatibility is not certified.",
+      "descriptionAr": "أسطوانة فرامل عجلة — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-010. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-011",
+      "category": "brakes",
+      "name": "Front brake hose",
+      "nameAr": "خرطوم فرامل أمامي",
+      "price": 41.0,
+      "descriptionEn": "Front brake hose — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-011. Vehicle compatibility is not certified.",
+      "descriptionAr": "خرطوم فرامل أمامي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-011. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-012",
+      "category": "brakes",
+      "name": "Rear brake hose",
+      "nameAr": "خرطوم فرامل خلفي",
+      "price": 44.5,
+      "descriptionEn": "Rear brake hose — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-012. Vehicle compatibility is not certified.",
+      "descriptionAr": "خرطوم فرامل خلفي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-012. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-013",
+      "category": "brakes",
+      "name": "Brake pad wear sensor",
+      "nameAr": "حساس تآكل فحمات",
+      "price": 48.0,
+      "descriptionEn": "Brake pad wear sensor — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-013. Vehicle compatibility is not certified.",
+      "descriptionAr": "حساس تآكل فحمات — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-013. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-014",
+      "category": "brakes",
+      "name": "Brake caliper slide pin kit",
+      "nameAr": "طقم مسامير انزلاق الكاليبر",
+      "price": 51.5,
+      "descriptionEn": "Brake caliper slide pin kit — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-014. Vehicle compatibility is not certified.",
+      "descriptionAr": "طقم مسامير انزلاق الكاليبر — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-014. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-BRAKES-015",
+      "category": "brakes",
+      "name": "Parking brake cable",
+      "nameAr": "سلك فرامل الاصطفاف",
+      "price": 55.0,
+      "descriptionEn": "Parking brake cable — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-BRAKES-015. Vehicle compatibility is not certified.",
+      "descriptionAr": "سلك فرامل الاصطفاف — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-BRAKES-015. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-001",
+      "category": "suspension-steering",
+      "name": "Front shock absorber",
+      "nameAr": "ممتص صدمات أمامي",
+      "price": 6.0,
+      "descriptionEn": "Front shock absorber — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-001. Vehicle compatibility is not certified.",
+      "descriptionAr": "ممتص صدمات أمامي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-001. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-002",
+      "category": "suspension-steering",
+      "name": "Rear shock absorber",
+      "nameAr": "ممتص صدمات خلفي",
+      "price": 9.5,
+      "descriptionEn": "Rear shock absorber — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-002. Vehicle compatibility is not certified.",
+      "descriptionAr": "ممتص صدمات خلفي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-002. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-003",
+      "category": "suspension-steering",
+      "name": "Front coil spring",
+      "nameAr": "نابض حلزوني أمامي",
+      "price": 13.0,
+      "descriptionEn": "Front coil spring — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-003. Vehicle compatibility is not certified.",
+      "descriptionAr": "نابض حلزوني أمامي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-003. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-004",
+      "category": "suspension-steering",
+      "name": "Rear coil spring",
+      "nameAr": "نابض حلزوني خلفي",
+      "price": 16.5,
+      "descriptionEn": "Rear coil spring — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-004. Vehicle compatibility is not certified.",
+      "descriptionAr": "نابض حلزوني خلفي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-004. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-005",
+      "category": "suspension-steering",
+      "name": "Strut top mount",
+      "nameAr": "قاعدة علوية للمساعد",
+      "price": 20.0,
+      "descriptionEn": "Strut top mount — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-005. Vehicle compatibility is not certified.",
+      "descriptionAr": "قاعدة علوية للمساعد — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-005. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-006",
+      "category": "suspension-steering",
+      "name": "Strut bearing",
+      "nameAr": "رولمان قاعدة المساعد",
+      "price": 23.5,
+      "descriptionEn": "Strut bearing — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-006. Vehicle compatibility is not certified.",
+      "descriptionAr": "رولمان قاعدة المساعد — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-006. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-007",
+      "category": "suspension-steering",
+      "name": "Lower control arm",
+      "nameAr": "ذراع تعليق سفلي",
+      "price": 27.0,
+      "descriptionEn": "Lower control arm — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-007. Vehicle compatibility is not certified.",
+      "descriptionAr": "ذراع تعليق سفلي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-007. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-008",
+      "category": "suspension-steering",
+      "name": "Control arm bush",
+      "nameAr": "جلدة ذراع تعليق",
+      "price": 30.5,
+      "descriptionEn": "Control arm bush — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-008. Vehicle compatibility is not certified.",
+      "descriptionAr": "جلدة ذراع تعليق — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-008. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-009",
+      "category": "suspension-steering",
+      "name": "Lower ball joint",
+      "nameAr": "مفصل كروي سفلي",
+      "price": 34.0,
+      "descriptionEn": "Lower ball joint — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-009. Vehicle compatibility is not certified.",
+      "descriptionAr": "مفصل كروي سفلي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-009. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-010",
+      "category": "suspension-steering",
+      "name": "Outer tie rod end",
+      "nameAr": "رأس طرف توجيه خارجي",
+      "price": 37.5,
+      "descriptionEn": "Outer tie rod end — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-010. Vehicle compatibility is not certified.",
+      "descriptionAr": "رأس طرف توجيه خارجي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-010. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-011",
+      "category": "suspension-steering",
+      "name": "Inner tie rod",
+      "nameAr": "ذراع توجيه داخلي",
+      "price": 41.0,
+      "descriptionEn": "Inner tie rod — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-011. Vehicle compatibility is not certified.",
+      "descriptionAr": "ذراع توجيه داخلي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-011. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-012",
+      "category": "suspension-steering",
+      "name": "Anti-roll bar link",
+      "nameAr": "وصلة عمود التوازن",
+      "price": 44.5,
+      "descriptionEn": "Anti-roll bar link — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-012. Vehicle compatibility is not certified.",
+      "descriptionAr": "وصلة عمود التوازن — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-012. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-013",
+      "category": "suspension-steering",
+      "name": "Anti-roll bar bush",
+      "nameAr": "جلدة عمود التوازن",
+      "price": 48.0,
+      "descriptionEn": "Anti-roll bar bush — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-013. Vehicle compatibility is not certified.",
+      "descriptionAr": "جلدة عمود التوازن — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-013. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-014",
+      "category": "suspension-steering",
+      "name": "Steering rack boot",
+      "nameAr": "جلدة حماية علبة التوجيه",
+      "price": 51.5,
+      "descriptionEn": "Steering rack boot — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-014. Vehicle compatibility is not certified.",
+      "descriptionAr": "جلدة حماية علبة التوجيه — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-014. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-SUSPENSION-015",
+      "category": "suspension-steering",
+      "name": "Wheel bearing hub",
+      "nameAr": "مجموعة محور ورولمان عجلة",
+      "price": 55.0,
+      "descriptionEn": "Wheel bearing hub — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-SUSPENSION-015. Vehicle compatibility is not certified.",
+      "descriptionAr": "مجموعة محور ورولمان عجلة — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-SUSPENSION-015. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-001",
+      "category": "electrical-lighting",
+      "name": "Spark plug",
+      "nameAr": "شمعة إشعال",
+      "price": 6.0,
+      "descriptionEn": "Spark plug — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-001. Vehicle compatibility is not certified.",
+      "descriptionAr": "شمعة إشعال — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-001. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-002",
+      "category": "electrical-lighting",
+      "name": "Ignition coil",
+      "nameAr": "ملف إشعال",
+      "price": 9.5,
+      "descriptionEn": "Ignition coil — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-002. Vehicle compatibility is not certified.",
+      "descriptionAr": "ملف إشعال — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-002. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-003",
+      "category": "electrical-lighting",
+      "name": "Glow plug",
+      "nameAr": "شمعة تسخين ديزل",
+      "price": 13.0,
+      "descriptionEn": "Glow plug — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-003. Vehicle compatibility is not certified.",
+      "descriptionAr": "شمعة تسخين ديزل — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-003. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-004",
+      "category": "electrical-lighting",
+      "name": "Starter motor",
+      "nameAr": "محرك تشغيل",
+      "price": 16.5,
+      "descriptionEn": "Starter motor — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-004. Vehicle compatibility is not certified.",
+      "descriptionAr": "محرك تشغيل — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-004. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-005",
+      "category": "electrical-lighting",
+      "name": "Alternator",
+      "nameAr": "مولد كهرباء",
+      "price": 20.0,
+      "descriptionEn": "Alternator — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-005. Vehicle compatibility is not certified.",
+      "descriptionAr": "مولد كهرباء — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-005. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-006",
+      "category": "electrical-lighting",
+      "name": "Alternator voltage regulator",
+      "nameAr": "منظم جهد المولد",
+      "price": 23.5,
+      "descriptionEn": "Alternator voltage regulator — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-006. Vehicle compatibility is not certified.",
+      "descriptionAr": "منظم جهد المولد — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-006. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-007",
+      "category": "electrical-lighting",
+      "name": "Headlamp bulb",
+      "nameAr": "لمبة مصباح أمامي",
+      "price": 27.0,
+      "descriptionEn": "Headlamp bulb — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-007. Vehicle compatibility is not certified.",
+      "descriptionAr": "لمبة مصباح أمامي — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-007. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-008",
+      "category": "electrical-lighting",
+      "name": "Fog lamp bulb",
+      "nameAr": "لمبة ضباب",
+      "price": 30.5,
+      "descriptionEn": "Fog lamp bulb — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-008. Vehicle compatibility is not certified.",
+      "descriptionAr": "لمبة ضباب — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-008. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-009",
+      "category": "electrical-lighting",
+      "name": "Brake light bulb",
+      "nameAr": "لمبة ضوء فرامل",
+      "price": 34.0,
+      "descriptionEn": "Brake light bulb — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-009. Vehicle compatibility is not certified.",
+      "descriptionAr": "لمبة ضوء فرامل — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-009. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-010",
+      "category": "electrical-lighting",
+      "name": "Indicator bulb",
+      "nameAr": "لمبة إشارة انعطاف",
+      "price": 37.5,
+      "descriptionEn": "Indicator bulb — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-010. Vehicle compatibility is not certified.",
+      "descriptionAr": "لمبة إشارة انعطاف — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-010. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-011",
+      "category": "electrical-lighting",
+      "name": "Wiper motor",
+      "nameAr": "محرك مساحات",
+      "price": 41.0,
+      "descriptionEn": "Wiper motor — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-011. Vehicle compatibility is not certified.",
+      "descriptionAr": "محرك مساحات — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-011. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-012",
+      "category": "electrical-lighting",
+      "name": "Washer pump",
+      "nameAr": "مضخة غسيل زجاج",
+      "price": 44.5,
+      "descriptionEn": "Washer pump — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-012. Vehicle compatibility is not certified.",
+      "descriptionAr": "مضخة غسيل زجاج — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-012. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-013",
+      "category": "electrical-lighting",
+      "name": "Horn",
+      "nameAr": "بوق سيارة",
+      "price": 48.0,
+      "descriptionEn": "Horn — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-013. Vehicle compatibility is not certified.",
+      "descriptionAr": "بوق سيارة — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-013. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-014",
+      "category": "electrical-lighting",
+      "name": "Automotive fuse assortment",
+      "nameAr": "مجموعة فيوزات سيارات",
+      "price": 51.5,
+      "descriptionEn": "Automotive fuse assortment — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-014. Vehicle compatibility is not certified.",
+      "descriptionAr": "مجموعة فيوزات سيارات — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-014. توافق السيارات غير معتمد."
+    },
+    {
+      "sku": "MAD-ELECTRICAL-015",
+      "category": "electrical-lighting",
+      "name": "Battery terminal set",
+      "nameAr": "طقم أقطاب بطارية",
+      "price": 55.0,
+      "descriptionEn": "Battery terminal set — educational catalogue item. Confirm the vehicle, dimensions, part number and specification before purchase. Demonstration price and stock. Internal reference: MAD-ELECTRICAL-015. Vehicle compatibility is not certified.",
+      "descriptionAr": "طقم أقطاب بطارية — عنصر كتالوج تعليمي. يجب تأكيد السيارة والأبعاد ورقم القطعة والمواصفة قبل الشراء. السعر والمخزون تجريبيان. المرجع الداخلي: MAD-ELECTRICAL-015. توافق السيارات غير معتمد."
+    }
+  ]
+}

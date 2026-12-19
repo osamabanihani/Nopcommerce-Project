@@ -1,0 +1,716 @@
+[
+  {
+    "sku": "MAD-FILTERS-001",
+    "query": "Oil filter  spin-on automobile",
+    "candidates": [],
+    "error": {
+      "code": "cirrussearch-too-busy-error",
+      "info": "Search is currently too busy. Please try again later.",
+      "*": "See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes."
+    }
+  },
+  {
+    "sku": "MAD-FILTERS-002",
+    "query": "Oil filter cartridge automobile",
+    "candidates": [],
+    "error": {
+      "code": "cirrussearch-too-busy-error",
+      "info": "Search is currently too busy. Please try again later.",
+      "*": "See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes."
+    }
+  },
+  {
+    "sku": "MAD-FILTERS-003",
+    "query": "Engine air filter  panel automobile",
+    "candidates": [
+      {
+        "pageid": 11751764,
+        "ns": 6,
+        "title": "File:1954 Hudson Hornet Twin H sedan green e4.jpg",
+        "index": 1,
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/1954_Hudson_Hornet_Twin_H_sedan_green_e4.jpg/1280px-1954_Hudson_Hornet_Twin_H_sedan_green_e4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 1000,
+            "thumbheight": 750,
+            "responsiveUrls": {
+              "2": "https://upload.wikimedia.org/wikipedia/commons/6/6d/1954_Hudson_Hornet_Twin_H_sedan_green_e4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/1954_Hudson_Hornet_Twin_H_sedan_green_e4.jpg/1280px-1954_Hudson_Hornet_Twin_H_sedan_green_e4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 1000,
+              "height": 750,
+              "srcset": "https://upload.wikimedia.org/wikipedia/commons/6/6d/1954_Hudson_Hornet_Twin_H_sedan_green_e4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/1954_Hudson_Hornet_Twin_H_sedan_green_e4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:1954_Hudson_Hornet_Twin_H_sedan_green_e4.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11751764",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2010-10-10 22:48:06",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "1954 Hudson Hornet Twin H sedan green e4",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Taken with Canon PowerShot A460|Self-published work|PD-self|Photographs by CZmarlin|Automobile engine air filters|Hudson engines|1954 Hudson Hornet",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "1954 Hudson Hornet Hudson \"Twin H-power\" engine’s dual oil bath filters viewed from the car's left side. The 308 cu in (5.0 L) straight-six engine produces 170 hp (127 kW). Picture taken at a local car show in North Carolina, USA.",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "2010-10-09",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/wiki/User:CZmarlin\" title=\"User:CZmarlin\">CZmarlin</a>  — Christopher Ziemnowicz, releases all rights but a photo credit would be appreciated if this image is used anywhere other than Wikipedia. Please leave a note at Wikipedia <a class=\"external text\" data-mw-original-href=\"http://en.wikipedia.org/w/index.php?title=User_talk:CZmarlin&amp;action=edit&amp;section=new\" href=\"https://en.wikipedia.org/w/index.php?title=User_talk:CZmarlin&amp;action=edit&amp;section=new\">here</a>. Thank you!",
+                "source": "commons-desc-page"
+              },
+              "Permission": {
+                "value": "I, the copyright holder of this work, hereby release it into the public domain. This applies worldwide.",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseShortName": {
+                "value": "Public domain",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Public domain",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "false",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Copyrighted": {
+                "value": "False",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "pd",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      },
+      {
+        "pageid": 42412531,
+        "ns": 6,
+        "title": "File:1977 AMC Pacer 300,000 mile one-owner at 2015 AMO meet 7of9.jpg",
+        "index": 2,
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/1977_AMC_Pacer_300%2C000_mile_one-owner_at_2015_AMO_meet_7of9.jpg/1280px-1977_AMC_Pacer_300%2C000_mile_one-owner_at_2015_AMO_meet_7of9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 1000,
+            "thumbheight": 1333,
+            "responsiveUrls": {
+              "2": "https://upload.wikimedia.org/wikipedia/commons/8/8f/1977_AMC_Pacer_300%2C000_mile_one-owner_at_2015_AMO_meet_7of9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/1977_AMC_Pacer_300%2C000_mile_one-owner_at_2015_AMO_meet_7of9.jpg/1280px-1977_AMC_Pacer_300%2C000_mile_one-owner_at_2015_AMO_meet_7of9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 1000,
+              "height": 1333,
+              "srcset": "https://upload.wikimedia.org/wikipedia/commons/8/8f/1977_AMC_Pacer_300%2C000_mile_one-owner_at_2015_AMO_meet_7of9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/1977_AMC_Pacer_300%2C000_mile_one-owner_at_2015_AMO_meet_7of9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:1977_AMC_Pacer_300,000_mile_one-owner_at_2015_AMO_meet_7of9.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/42412531",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2015-08-16 22:20:06",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "1977 AMC Pacer 300,000 mile one-owner at 2015 AMO meet 7of9",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Self-published work|Files with coordinates missing SDC location of creation|Photographs by CZmarlin|Automobile engine air filters|1977 AMC Pacer|AMO 2015 convention",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "GPSLatitude": {
+                "value": "41.374844",
+                "source": "commons-desc-page"
+              },
+              "GPSLongitude": {
+                "value": "-81.649444",
+                "source": "commons-desc-page"
+              },
+              "GPSMapDatum": {
+                "value": "WGS-84",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "1977 AMC Pacer coupe, an innovative compact-sized car built by American Motors Corporation. This is an original owner car with over 300,000 miles. It has been upgraded, customized, and is \"ultra clean\" and polished everywhere, including the underside chassis, rocker panel, and floor pans. Note: the cargo cover is an original factory accessory. Photograph taken during the American Motors Owners Association (AMO) annual convention that was held July 2015 near Cleveland, Ohio.",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "2015-07-25",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/wiki/User:CZmarlin\" title=\"User:CZmarlin\">CZmarlin</a> — Christopher Ziemnowicz — a photo credit is required if this image is used anywhere other than Wikipedia.",
+                "source": "commons-desc-page"
+              },
+              "Permission": {
+                "value": "<p><i><b>Want to use this image? Please attribute it this way:</b></i>\n<b>Christopher Ziemnowicz (<a rel=\"nofollow\" class=\"external text\" href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>)</b>\n</p>\n<ul><li>Please include the link to the license. Moreover, you can link directly back to this image.</li>\n<li>Any questions? Ask me at my Wikipedia talk page <a class=\"external text\" data-mw-original-href=\"http://en.wikipedia.org/w/index.php?title=User_talk:CZmarlin&amp;action=edit&amp;section=new\" href=\"https://en.wikipedia.org/w/index.php?title=User_talk:CZmarlin&amp;action=edit&amp;section=new\">here</a>.</li>\n<li>If you use my image, please leave the url to it, or a note describing where it is, on my Wikipedia talk page <a class=\"external text\" data-mw-original-href=\"http://en.wikipedia.org/w/index.php?title=User_talk:CZmarlin&amp;action=edit&amp;section=new\" href=\"https://en.wikipedia.org/w/index.php?title=User_talk:CZmarlin&amp;action=edit&amp;section=new\">here</a>.</li>\n<li>Thank you for using my freely licensed image!</li></ul>",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseShortName": {
+                "value": "CC BY-SA 4.0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Attribution-Share Alike 4.0",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "true",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc-by-sa-4.0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "error": null
+  },
+  {
+    "sku": "MAD-FILTERS-004",
+    "query": "Engine air filter  cylindrical automobile",
+    "candidates": [],
+    "error": {
+      "code": "cirrussearch-too-busy-error",
+      "info": "Search is currently too busy. Please try again later.",
+      "*": "See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes."
+    }
+  },
+  {
+    "sku": "MAD-FILTERS-005",
+    "query": "Cabin pollen filter automobile",
+    "candidates": [],
+    "error": {
+      "code": "cirrussearch-too-busy-error",
+      "info": "Search is currently too busy. Please try again later.",
+      "*": "See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes."
+    }
+  },
+  {
+    "sku": "MAD-FILTERS-006",
+    "query": "Cabin activated carbon filter automobile",
+    "candidates": [],
+    "error": {
+      "code": "cirrussearch-too-busy-error",
+      "info": "Search is currently too busy. Please try again later.",
+      "*": "See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes."
+    }
+  },
+  {
+    "sku": "MAD-FILTERS-007",
+    "query": "Fuel filter  inline automobile",
+    "candidates": [
+      {
+        "pageid": 35297488,
+        "ns": 6,
+        "title": "File:1977 AMC Gremlin 2 Liter Custom 2014-AMO-NC-j.jpg",
+        "index": 2,
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/1977_AMC_Gremlin_2_Liter_Custom_2014-AMO-NC-j.jpg/1280px-1977_AMC_Gremlin_2_Liter_Custom_2014-AMO-NC-j.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 1000,
+            "thumbheight": 1339,
+            "responsiveUrls": {
+              "2": "https://upload.wikimedia.org/wikipedia/commons/0/08/1977_AMC_Gremlin_2_Liter_Custom_2014-AMO-NC-j.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+            },
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/1977_AMC_Gremlin_2_Liter_Custom_2014-AMO-NC-j.jpg/1280px-1977_AMC_Gremlin_2_Liter_Custom_2014-AMO-NC-j.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 1000,
+              "height": 1339,
+              "srcset": "https://upload.wikimedia.org/wikipedia/commons/0/08/1977_AMC_Gremlin_2_Liter_Custom_2014-AMO-NC-j.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/1977_AMC_Gremlin_2_Liter_Custom_2014-AMO-NC-j.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:1977_AMC_Gremlin_2_Liter_Custom_2014-AMO-NC-j.jpg",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/35297488",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2014-09-11 15:03:03",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "1977 AMC Gremlin 2 Liter Custom 2014-AMO-NC-j",
+                "source": "mediawiki-metadata"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "Taken with iPhone 4|Self-published work|Files with coordinates missing SDC location of creation|Photographs by CZmarlin|Automobile engine air filters|1977 AMC Gremlin|VW EA831|AMO 2014 convention",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "GPSLatitude": {
+                "value": "32.871667",
+                "source": "commons-desc-page"
+              },
+              "GPSLongitude": {
+                "value": "-80.009167",
+                "source": "commons-desc-page"
+              },
+              "GPSMapDatum": {
+                "value": "WGS-84",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "ImageDescription": {
+                "value": "1977 AMC Gremlin 2 Liter Custom. A sub-compact automobile manufactured by American Motors Corporation (AMC). This car has the optional carbureted four-cylinder engine (standard was AMC's 232 cu in (3.8 L) straight six that was only available with the \"Custom\" package. This engine is a version of the Volkswagen/Audi 2.0 L (120 cu in) inline-four that was also used in the Porsche 924 with fuel-injection. Photographed at the 2014 American Motors Owners (AMO) convention that was held in North Charleston, North Carolina, USA.",
+                "source": "commons-desc-page"
+              },
+              "DateTimeOriginal": {
+                "value": "2014-08-02 09:19:20",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+                "source": "commons-desc-page"
+              },
+              "Artist": {
+                "value": "<a href=\"//commons.wikimedia.org/wiki/User:CZmarlin\" title=\"User:CZmarlin\">CZmarlin</a>  — Christopher Ziemnowicz, releases all rights but a photo credit would be appreciated if this image is used anywhere other than Wikipedia. Please leave a note at Wikipedia <a class=\"external text\" data-mw-original-href=\"http://en.wikipedia.org/w/index.php?title=User_talk:CZmarlin&amp;action=edit&amp;section=new\" href=\"https://en.wikipedia.org/w/index.php?title=User_talk:CZmarlin&amp;action=edit&amp;section=new\">here</a>. Thank you!",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "CC BY-SA 4.0",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Creative Commons Attribution-Share Alike 4.0",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "true",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "LicenseUrl": {
+                "value": "https://creativecommons.org/licenses/by-sa/4.0",
+                "source": "commons-desc-page"
+              },
+              "Copyrighted": {
+                "value": "True",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "cc-by-sa-4.0",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      },
+      {
+        "pageid": 92417784,
+        "ns": 6,
+        "title": "File:Final report of a 1991 Ford F150 pickup frontal impact CNG fuel tank integrity (IA finalreportof19900mark 0).pdf",
+        "index": 1,
+        "imagerepository": "local",
+        "imageinfo": [
+          {
+            "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Final_report_of_a_1991_Ford_F150_pickup_frontal_impact_CNG_fuel_tank_integrity_%28IA_finalreportof19900mark_0%29.pdf/page1-960px-Final_report_of_a_1991_Ford_F150_pickup_frontal_impact_CNG_fuel_tank_integrity_%28IA_finalreportof19900mark_0%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "thumbwidth": 1000,
+            "thumbheight": 1318,
+            "thumbattribs": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Final_report_of_a_1991_Ford_F150_pickup_frontal_impact_CNG_fuel_tank_integrity_%28IA_finalreportof19900mark_0%29.pdf/page1-960px-Final_report_of_a_1991_Ford_F150_pickup_frontal_impact_CNG_fuel_tank_integrity_%28IA_finalreportof19900mark_0%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+              "decoding": "async",
+              "loading": "lazy",
+              "width": 1000,
+              "height": 1318
+            },
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Final_report_of_a_1991_Ford_F150_pickup_frontal_impact_CNG_fuel_tank_integrity_%28IA_finalreportof19900mark_0%29.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "descriptionurl": "https://commons.wikimedia.org/wiki/File:Final_report_of_a_1991_Ford_F150_pickup_frontal_impact_CNG_fuel_tank_integrity_(IA_finalreportof19900mark_0).pdf",
+            "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/92417784",
+            "extmetadata": {
+              "DateTime": {
+                "value": "2020-07-20 14:36:11",
+                "source": "mediawiki-metadata",
+                "hidden": ""
+              },
+              "ObjectName": {
+                "value": "<div class=\"fn\">\nFinal report of a 1991 Ford F150 pickup frontal impact CNG fuel tank integrity</div>",
+                "source": "commons-desc-page"
+              },
+              "CommonsMetadataExtension": {
+                "value": 1.2,
+                "source": "extension",
+                "hidden": ""
+              },
+              "Categories": {
+                "value": "PD US Government|FEDLINK - United States Federal Collection|Scans from the Internet Archive/unverified|CC-PD-Mark|Scans from the Internet Archive|Books uploaded by Fæ|Books without Wikidata item",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Assessments": {
+                "value": "",
+                "source": "commons-categories",
+                "hidden": ""
+              },
+              "Artist": {
+                "value": "<div class=\"fn value\">\n<dl><dd>Markusic, C. A</dd>\n<dd>United States. National Highway Traffic Safety Administration</dd>\n<dd>Vehicle Research and Test Center (U.S.)</dd></dl></div>",
+                "source": "commons-desc-page"
+              },
+              "ImageDescription": {
+                "value": "<div class=\"description\">\n<dl><dd>Cover title</dd>\n<dd>\"August 1994.\"</dd>\n<dd>\"DOT HS 808 253.\"</dd>\n<dd>Final report</dd>\n<dd>Performed by the Vehicle Research and Test Center under contract no</dd></dl>\n<br>Subjects: Automobiles; Ford trucks</div>",
+                "source": "commons-desc-page"
+              },
+              "Credit": {
+                "value": "<dl><dd><a href=\"//archive.org/details/finalreportof19900mark_0\" class=\"extiw\" title=\"iarchive:finalreportof19900mark 0\"><bdi class=\"description en\" lang=\"en\" dir=\"ltr\">Internet Archive identifier:</bdi> finalreportof19900mark_0</a></dd>\n<dd><a rel=\"nofollow\" class=\"external free\" href=\"https://archive.org/download/finalreportof19900mark_0/finalreportof19900mark_0.pdf\">https://archive.org/download/finalreportof19900mark_0/finalreportof19900mark_0.pdf</a></dd></dl>",
+                "source": "commons-desc-page"
+              },
+              "LicenseShortName": {
+                "value": "Public domain",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "UsageTerms": {
+                "value": "Public domain",
+                "source": "commons-desc-page"
+              },
+              "AttributionRequired": {
+                "value": "false",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Copyrighted": {
+                "value": "False",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "Restrictions": {
+                "value": "",
+                "source": "commons-desc-page",
+                "hidden": ""
+              },
+              "License": {
+                "value": "pd",
+                "source": "commons-templates",
+                "hidden": ""
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "error": null
+  },
+  {
+    "sku": "MAD-FILTERS-008",
+    "query": "Diesel fuel filter cartridge automobile",
+    "candidates": [],
+    "error": {
+      "code": "cirrussearch-too-busy-error",
+      "info": "Search is currently too busy. Please try again later.",
+      "*": "See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes."
+    }
+  },
+  {
+    "sku": "MAD-FILTERS-009",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-FILTERS-010",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-FILTERS-011",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-FILTERS-012",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-FILTERS-013",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-FILTERS-014",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-FILTERS-015",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-001",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-002",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-003",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-004",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-005",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-006",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-007",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-008",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-009",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-010",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-011",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-012",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-013",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-014",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-BRAKES-015",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-001",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-002",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-003",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-004",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-005",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-006",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-007",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-008",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-009",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-010",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-011",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-012",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-013",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-014",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-SUSPENSION-015",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-001",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-002",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-003",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-004",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-005",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-006",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-007",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-008",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-009",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-010",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-011",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-012",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-013",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-014",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "sku": "MAD-ELECTRICAL-015",
+    "error": "HTTP Error 429: Too Many Requests"
+  }
+]
