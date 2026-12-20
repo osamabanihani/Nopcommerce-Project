@@ -61,3 +61,7 @@ Real microphone; text-to-speech playback in either language; real email delivery
 - `tools/studio/build_catalog.py` assigns one photograph per product and writes the case finish, dial and strap from it. The seven products on the homepage grid keep the photographs their cut-outs were made from.
 - Database (after a verified backup, `MadarAutoStore-before-unique-photos.bak`): 60 products, 60 distinct picture hashes, picture file names changed to `-p2` so thumbnails are regenerated and browser caches are bypassed. Orders: 16, unchanged.
 - Browser check at 1440 px: the four collection pages, the Madar homepage and a product page: every product image distinct, no broken images, no console errors, no failed requests, no horizontal overflow. Product page specifications match the photograph (e.g. MAD-WATCH-048: blue dial, steel mesh strap).
+
+## Cart gift-card box (20 December 2026)
+
+- The store has no gift cards (0 rows in GiftCard, no gift-card products), so the gift-card code box in the cart is turned off. Database backed up first (`MadarAutoStore-before-giftcard-box.bak`). Checked with a product in the cart: gift-card box absent, discount-code box present.

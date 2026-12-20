@@ -167,6 +167,9 @@ try {
     $null = Query "UPDATE Setting SET Value = CASE Name WHEN N'mediasettings.productdetailspicturesize' THEN N'1600' WHEN N'mediasettings.defaultimagequality' THEN N'90' ELSE N'800' END
         WHERE Name IN (N'mediasettings.productdetailspicturesize', N'mediasettings.productthumbpicturesize', N'mediasettings.categorythumbpicturesize', N'mediasettings.defaultimagequality')"
 
+    # ---------- cart: the store sells no gift cards, so the gift-card code box is hidden (discount codes stay) ----------
+    $null = Query "UPDATE Setting SET Value = N'False' WHERE Name = N'shoppingcartsettings.showgiftcardbox'"
+
     # ---------- store record: replace wording left from the earlier car-parts store ----------
     $null = Query "UPDATE Store SET Name=N'Madar Timepieces | مدار للساعات', CompanyName=N'Madar Timepieces | مدار للساعات', DefaultTitle=N'Madar Timepieces | مدار للساعات', HomepageTitle=N'ساعات مدار', HomepageDescription=N'ساعات كلاسيكية وأوتوماتيكية وللمناسبات ورياضية'"
 

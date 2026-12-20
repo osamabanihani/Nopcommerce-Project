@@ -31,6 +31,7 @@ All homepage media paths come from one manifest. `Themes/Madar/Content/data/medi
 ## 3D and images
 - The "Find your Madar" configurator (photo relief in 3D) was removed from the whole site at the owner's request on 20 December 2026: its home-page section, its header link and its scripts. Its files are kept in `backups-20261219-1931/finder-removed-20261220/`. The published site has no real-time 3D now; the only 3D is the local-only reference model ([docs/Madar/Madar-reference-model.md](docs/Madar/Madar-reference-model.md)).
 - The design chapters scrub 40-frame close-ups cut from the same photographs.
+- The cart shows only the discount-code box: the store sells no gift cards, so nopCommerce's gift-card code box is turned off (`shoppingcartsettings.showgiftcardbox`).
 - Every one of the 60 watches has its own photograph; its specifications (case finish, dial, strap) are written from that photograph. Product pages say the photo shows a similar watch by another maker, not the item sold.
 
 ## Database changes made by `Apply-MadarCatalog.ps1`
