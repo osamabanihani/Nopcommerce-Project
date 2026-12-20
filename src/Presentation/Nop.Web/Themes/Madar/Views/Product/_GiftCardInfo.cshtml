@@ -1,0 +1,40 @@
+@model ProductDetailsModel.GiftCardModel
+@inject Nop.Core.IWorkContext giftWorkContext
+@{var giftAr=(await giftWorkContext.GetWorkingLanguageAsync()).Rtl;}
+@if (Model.IsGiftCard)
+{
+    <div class="giftcard mz-gift-form">
+<h2>@(giftAr?"هدية على ذوقك":"Make it personal")</h2>
+<p class="mz-gift-note">@(giftAr?"أضف بيانات المستلم ورسالتك. البطاقة تجريبية وتحتاج تفعيل الإدارة قبل الاستخدام.":"Add the recipient details and your message. Demo cards need administrator activation before use.")</p>
+        <div>
+            <label for="@Html.IdFor(model => model.RecipientName)">@(giftAr?"اسم المستلم":"Recipient name")</label>
+            <input asp-for="RecipientName" class="recipient-name"/>
+            <nop-required />
+        </div>
+        @if (Model.GiftCardType == Nop.Core.Domain.Catalog.GiftCardType.Virtual)
+        {
+            <div>
+                <label for="@Html.IdFor(model => model.RecipientEmail)">@(giftAr?"بريد المستلم":"Recipient email")</label>
+                <input asp-for="RecipientEmail" class="recipient-email"/>
+                <nop-required />
+            </div>
+        }
+        <div>
+            <label for="@Html.IdFor(model => model.SenderName)">@(giftAr?"اسم المرسل":"Your name")</label>
+            <input asp-for="SenderName" class="sender-name"/>
+                <nop-required />
+        </div>
+        @if (Model.GiftCardType == Nop.Core.Domain.Catalog.GiftCardType.Virtual)
+        {
+            <div>
+                <label for="@Html.IdFor(model => model.SenderEmail)">@(giftAr?"بريد المرسل":"Your email")</label>
+                <input asp-for="SenderEmail" class="sender-email"/>
+                <nop-required />
+            </div>
+        }
+        <div>
+            <label for="@Html.IdFor(model => model.Message)">@(giftAr?"رسالتك مع الهدية":"Your gift message")</label>
+            <textarea asp-for="Message" class="message"></textarea>
+        </div>
+    </div>
+}

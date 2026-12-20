@@ -65,3 +65,7 @@ Real microphone; text-to-speech playback in either language; real email delivery
 ## Cart gift-card box (20 December 2026)
 
 - The store has no gift cards (0 rows in GiftCard, no gift-card products), so the gift-card code box in the cart is turned off. Database backed up first (`MadarAutoStore-before-giftcard-box.bak`). Checked with a product in the cart: gift-card box absent, discount-code box present.
+
+
+## Gift cards update
+Three additional virtual gift products (25 / 50 / 100 JOD) are available at /gift-cards. The existing 60 watches are unchanged. Cart redemption and balance lookup are enabled. Purchase, invalid/inactive rejection and redemption were tested: order 21 issues an inactive card; manual activation was performed for the demo test; order 22 redeems 68 JOD from 100 JOD, leaving 32 JOD. New cards require administrator activation. Email delivery was not tested. See Madar-gift-cards.md.

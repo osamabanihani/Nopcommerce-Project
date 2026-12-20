@@ -741,3 +741,25 @@ a.mz-lineup-item:focus-visible { outline: 2px solid var(--mz-accent); outline-of
   .mz-lineup-swap:hover .mz-lineup-main { transform: none; }
   .mz-lineup-swap:hover .mz-lineup-alt { opacity: 0; }
 }
+
+/* Gift card forms and cart redemption share the Madar form language. */
+body .mz-gift-form{margin:28px 0;padding:24px;border:1px solid var(--mz-line);background:var(--mz-surface);text-align:start}
+body .mz-gift-form h2{font-size:23px;margin:0 0 10px;line-height:1.4}
+body .mz-gift-note{font-size:13px;line-height:1.8;margin:0 0 22px;max-width:55ch;color:var(--mz-ink)}
+body .mz-gift-form>div{margin:0 0 16px;text-align:start}
+body .mz-gift-form label{display:block;width:auto;text-align:start;margin:0 0 7px;font-size:13px}
+body .mz-gift-form input,body .mz-gift-form textarea{width:100%;max-width:none;min-height:46px;border:1px solid var(--mz-line);background:var(--mz-field);color:var(--mz-ink);padding:11px 12px;font:inherit;box-sizing:border-box}
+body .mz-gift-form textarea{min-height:96px;resize:vertical}
+body .cart-collaterals .giftcard-box{padding:20px;border:1px solid var(--mz-line);background:transparent}
+body .giftcard-box .title{font-size:18px;margin-bottom:10px}
+body .giftcard-box .coupon-code{display:flex;gap:8px;flex-wrap:wrap}
+body .giftcard-box .coupon-code input{flex:1;min-width:130px;min-height:46px;padding:10px 12px;border:1px solid var(--mz-line);font:inherit;background:var(--mz-field);color:var(--mz-ink)}
+body .giftcard-box .coupon-code button{min-height:46px;padding:10px 18px;background:var(--mz-accent);color:var(--mz-on-accent);border:1px solid var(--mz-accent);font:inherit;cursor:pointer}
+@media(max-width:650px){body .mz-gift-form{padding:18px}body .mz-gift-form input,body .mz-gift-form textarea,body .giftcard-box input{font-size:16px}}
+
+.mz-gift-shop-link{display:inline-block;margin:9px 0 14px;color:var(--mz-accent);text-decoration:underline;text-underline-offset:4px;font-size:13px}
+
+body .mz-gift-form>div{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin:0 0 18px!important;align-items:center}
+body .mz-gift-form>div label{grid-column:1;grid-row:1;margin:0}
+body .mz-gift-form>div input,body .mz-gift-form>div textarea{grid-column:1/-1;grid-row:2;margin:0!important}
+body .mz-gift-form>div .required{grid-column:2;grid-row:1;position:static;float:none;margin:0;padding:0;min-height:0}

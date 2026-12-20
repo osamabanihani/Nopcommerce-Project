@@ -60,7 +60,7 @@
     @await Html.PartialAsync("_ProductBreadcrumb", Model.Breadcrumb)
 }
 @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsAfterBreadcrumb, additionalData = Model })
-<div class="page product-details-page mv-product-page"><nav class="mv-product-nav"><a href="#product-details-form">@(pdAr?"نظرة عامة":"Overview")</a><a href="#mv-product-description">@(pdAr?"تفاصيل الساعة":"Watch details")</a><a href="#mv-product-reviews">@(pdAr?"مراجعات":"reviews")</a></nav>
+<div class="page product-details-page mv-product-page"><nav class="mv-product-nav"><a href="#product-details-form">@(pdAr?"نظرة عامة":"Overview")</a><a href="#mv-product-description">@(pdAr?(Model.GiftCard.IsGiftCard?"تفاصيل البطاقة":"تفاصيل الساعة"):(Model.GiftCard.IsGiftCard?"Gift card details":"Watch details"))</a><a href="#mv-product-reviews">@(pdAr?"مراجعات":"reviews")</a></nav>
     <div class="page-body">
         @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsTop, additionalData = Model })
         <form asp-route="Product" asp-route-sename="@Model.SeName" method="post" id="product-details-form">
@@ -150,7 +150,7 @@
                     </div>
                     @if (!string.IsNullOrEmpty(Model.FullDescription))
                     {
-                        <section class="full-description" id="mv-product-description"><h2>@(pdAr?"تفاصيل الساعة":"Watch details")</h2>
+                        <section class="full-description" id="mv-product-description"><h2>@(pdAr?(Model.GiftCard.IsGiftCard?"تفاصيل البطاقة":"تفاصيل الساعة"):(Model.GiftCard.IsGiftCard?"Gift card details":"Watch details"))</h2>
                             @Html.Raw(Model.FullDescription)
                         </section>
                     }

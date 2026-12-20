@@ -15,3 +15,7 @@
 | مساعد محلي: بحث دلالي، ميزانية وقسم، سياسات، صوت اختياري | مطبّق ومفحوص؛ الميكروفون الحقيقي والنطق غير مختبرين |
 | ساعة ثلاثية الأبعاد تفاعلية مع بدائل | كان مطبّقًا ومفحوصًا، ثم أُزيل قسم «اختر ساعتك» من الموقع بطلب صاحب المشروع في 20 ديسمبر 2026. المجسّم المتبقي مرجعي ومحلي فقط |
 | عرض PowerPoint، دليل تشغيل، تقرير تحقق، رخص، قاعدة منقحة، حزمة | مرفقة |
+
+
+## Gift cards update
+Three additional virtual gift products (25 / 50 / 100 JOD) are available at /gift-cards. The existing 60 watches are unchanged. Cart redemption and balance lookup are enabled. Purchase, invalid/inactive rejection and redemption were tested: order 21 issues an inactive card; manual activation was performed for the demo test; order 22 redeems 68 JOD from 100 JOD, leaving 32 JOD. New cards require administrator activation. Email delivery was not tested. See Madar-gift-cards.md.

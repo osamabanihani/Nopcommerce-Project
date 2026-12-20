@@ -45,3 +45,7 @@ Pre-redesign database and source, and the previous package, are kept locally in 
 
 ## Older notes
 Other dated files in this folder are historical records of earlier stages.
+
+
+## Gift cards update
+Three additional virtual gift products (25 / 50 / 100 JOD) are available at /gift-cards. The existing 60 watches are unchanged. Cart redemption and balance lookup are enabled. Purchase, invalid/inactive rejection and redemption were tested: order 21 issues an inactive card; manual activation was performed for the demo test; order 22 redeems 68 JOD from 100 JOD, leaving 32 JOD. New cards require administrator activation. Email delivery was not tested. See Madar-gift-cards.md.
