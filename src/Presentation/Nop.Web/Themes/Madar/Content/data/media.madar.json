@@ -143,5 +143,60 @@
       }
     ]
   },
-  "film": null
+  "film": null,
+  "lineup": {
+    "label": {
+      "en": "The Madar line",
+      "ar": "مختارات مدار"
+    },
+    "width": 627,
+    "height": 900,
+    "rows": [
+      [
+        {
+          "productSku": "MAD-WATCH-036",
+          "src": "/Themes/Madar/Content/lineup/102@528.webp",
+          "srcset": "/Themes/Madar/Content/lineup/102@208.webp?v=l2 208w, /Themes/Madar/Content/lineup/102@528.webp?v=l2 528w, /Themes/Madar/Content/lineup/102.webp?v=l2 627w"
+        },
+        {
+          "productSku": "MAD-WATCH-041",
+          "src": "/Themes/Madar/Content/lineup/110@528.webp",
+          "srcset": "/Themes/Madar/Content/lineup/110@208.webp?v=l2 208w, /Themes/Madar/Content/lineup/110@528.webp?v=l2 528w, /Themes/Madar/Content/lineup/110.webp?v=l2 627w"
+        }
+      ],
+      [
+        {
+          "productSku": "MAD-WATCH-031",
+          "src": "/Themes/Madar/Content/lineup/40@528.webp",
+          "srcset": "/Themes/Madar/Content/lineup/40@208.webp?v=l2 208w, /Themes/Madar/Content/lineup/40@528.webp?v=l2 528w, /Themes/Madar/Content/lineup/40.webp?v=l2 627w"
+        },
+        {
+          "productSku": "MAD-WATCH-001",
+          "src": "/Themes/Madar/Content/lineup/37@528.webp",
+          "srcset": "/Themes/Madar/Content/lineup/37@208.webp?v=l2 208w, /Themes/Madar/Content/lineup/37@528.webp?v=l2 528w, /Themes/Madar/Content/lineup/37.webp?v=l2 627w"
+        }
+      ],
+      [
+        {
+          "productSku": "MAD-WATCH-056",
+          "src": "/Themes/Madar/Content/lineup/31@528.webp",
+          "srcset": "/Themes/Madar/Content/lineup/31@208.webp?v=l2 208w, /Themes/Madar/Content/lineup/31@528.webp?v=l2 528w, /Themes/Madar/Content/lineup/31.webp?v=l2 627w"
+        },
+        {
+          "productSku": "MAD-WATCH-051",
+          "src": "/Themes/Madar/Content/lineup/21@528.webp",
+          "srcset": "/Themes/Madar/Content/lineup/21@208.webp?v=l2 208w, /Themes/Madar/Content/lineup/21@528.webp?v=l2 528w, /Themes/Madar/Content/lineup/21.webp?v=l2 627w"
+        },
+        {
+          "productSku": "MAD-WATCH-026",
+          "src": "/Themes/Madar/Content/lineup/10@528.webp",
+          "srcset": "/Themes/Madar/Content/lineup/10@208.webp?v=l2 208w, /Themes/Madar/Content/lineup/10@528.webp?v=l2 528w, /Themes/Madar/Content/lineup/10.webp?v=l2 627w"
+        }
+      ]
+    ],
+    "footnote": {
+      "en": "Photographs from Unsplash with the background removed; makers' names were removed earlier. For illustration only.",
+      "ar": "صور من Unsplash أُزيلت خلفيتها، وكانت أسماء صانعيها قد أُزيلت من قبل. للتوضيح فقط."
+    }
+  }
 }

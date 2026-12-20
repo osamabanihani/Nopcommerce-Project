@@ -679,6 +679,10 @@ body .mz-model-sizes button[aria-pressed="false"]:disabled { opacity: .5; }
 .mz-lineup-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 4px; row-gap: 96px; margin-top: 48px; }
 .mz-lineup-half { grid-column: span 3; }
 .mz-lineup-third { grid-column: span 2; }
+.mz-lineup-item { display: block; color: inherit; text-decoration: none; }
+a.mz-lineup-item:not([href]) { cursor: default; }
+a.mz-lineup-item[href]:hover .mz-lineup-name { text-decoration: underline; text-underline-offset: 4px; }
+a.mz-lineup-item:focus-visible { outline: 2px solid var(--mz-accent); outline-offset: 4px; }
 .mz-lineup-stage { display: flex; align-items: center; justify-content: center; padding: 128px 0; overflow: hidden; background: linear-gradient(to bottom, #faf9f7, #eae9e4); }
 .mz-lineup-frame { position: relative; width: 264px; --mz-shift: 50px; }
 .mz-lineup-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -687,8 +691,8 @@ body .mz-model-sizes button[aria-pressed="false"]:disabled { opacity: .5; }
   opacity: 0; transform: translateX(0) scale(.9); filter: blur(1px) brightness(.7);
   transition: transform .8s cubic-bezier(.5, 0, .1, 1), opacity 0s .8s, filter .7s cubic-bezier(.5, 0, .1, 1);
 }
-.mz-lineup-item:hover .mz-lineup-main { transform: translateX(calc(var(--mz-shift) * -1)); }
-.mz-lineup-item:hover .mz-lineup-alt {
+.mz-lineup-swap:hover .mz-lineup-main { transform: translateX(calc(var(--mz-shift) * -1)); }
+.mz-lineup-swap:hover .mz-lineup-alt {
   opacity: 1; transform: translateX(var(--mz-shift)) scale(1); filter: blur(0) brightness(1);
   transition: transform .8s cubic-bezier(.5, 0, .1, 1), opacity .3s cubic-bezier(.5, 0, .1, 1), filter .8s cubic-bezier(.5, 0, .1, 1);
 }
@@ -705,6 +709,6 @@ body .mz-model-sizes button[aria-pressed="false"]:disabled { opacity: .5; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mz-lineup-main, .mz-lineup-alt { transition: none; }
-  .mz-lineup-item:hover .mz-lineup-main { transform: none; }
-  .mz-lineup-item:hover .mz-lineup-alt { opacity: 0; }
+  .mz-lineup-swap:hover .mz-lineup-main { transform: none; }
+  .mz-lineup-swap:hover .mz-lineup-alt { opacity: 0; }
 }

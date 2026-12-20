@@ -44,7 +44,41 @@
     var designSet = mediaSet.GetProperty("design");
     var hasFilm = Has(mediaSet, "film", out var film);
     var hasModel = Has(mediaSet, "model", out var modelSet);
-    var hasLineup = Has(mediaSet, "lineup", out var lineup);   // only the local reference manifest has one   // only the local reference manifest has one
+    var hasLineup = Has(mediaSet, "lineup", out var lineup);
+    // Madar's grid names catalog products by SKU: name, price and link always come from nopCommerce.
+    var lineupCards = new Dictionary<string, Nop.Web.Models.Catalog.ProductOverviewModel>();
+    var lineupSpecs = new Dictionary<string, string>();
+    if (hasLineup)
+    {
+        var skus = lineup.GetProperty("rows").EnumerateArray().SelectMany(r => r.EnumerateArray())
+            .Where(i => Has(i, "productSku", out _)).Select(i => i.GetProperty("productSku").GetString()).ToList();
+        if (skus.Count > 0)
+        {
+            var found = new List<Nop.Core.Domain.Catalog.Product>();
+            foreach (var sku in skus)
+            {
+                var product = await productService.GetProductBySkuAsync(sku);
+                if (product is { Published: true, Deleted: false })
+                {
+                    found.Add(product);
+                }
+            }
+            foreach (var card in await productModelFactory.PrepareProductOverviewModelsAsync(found))
+            {
+                lineupCards[found.First(p => p.Id == card.Id).Sku] = card;
+            }
+            var variants = JsonSerializer.Deserialize<List<Dictionary<string, JsonElement>>>(
+                await fileProvider.ReadAllTextAsync(fileProvider.MapPath("~/Themes/Madar/Content/data/variants.json"), System.Text.Encoding.UTF8));
+            var finishes = new Dictionary<string, (string En, string Ar)> { ["rose"] = ("Rose gold", "ذهبي وردي"), ["gold"] = ("Gold", "ذهبي"), ["steel"] = ("Steel", "فولاذ"), ["black"] = ("Black", "أسود") };
+            var dials = new Dictionary<string, (string En, string Ar)> { ["white"] = ("white dial", "ميناء أبيض"), ["brown"] = ("brown dial", "ميناء بني"), ["green"] = ("green dial", "ميناء أخضر"), ["silver"] = ("silver dial", "ميناء فضي"), ["black"] = ("black dial", "ميناء أسود") };
+            foreach (var v in variants.Where(v => skus.Contains(v["sku"].GetString())))
+            {
+                var f = finishes.GetValueOrDefault(v["finish"].GetString(), (En: v["finish"].GetString(), Ar: v["finish"].GetString()));
+                var d = dials.GetValueOrDefault(v["dial"].GetString(), (En: v["dial"].GetString(), Ar: v["dial"].GetString()));
+                lineupSpecs[v["sku"].GetString()] = ar ? $"{v["size"].GetInt32()} مم، {f.Ar}، {d.Ar}" : $"{v["size"].GetInt32()} mm, {f.En}, {d.En}";
+            }
+        }
+    }
     const string portraitMedia = "(max-width: 767px), (max-aspect-ratio: 4/5)";
 
 
@@ -264,7 +298,7 @@
     @if (hasLineup)
     {
         var lineupRows = lineup.GetProperty("rows").EnumerateArray().ToList();
-        var lineupName = Txt(lineup.GetProperty("name"), ar);
+        var lineupName = Has(lineup, "name", out var lineupNameValue) ? Txt(lineupNameValue, ar) : "";
         var lineupCount = lineupRows.Sum(r => r.GetArrayLength());
         var lineupIndex = 0;
         <section class="mz-block mz-lineup" id="ch-lineup" data-chapter="@Chapter("ch-lineup")">
@@ -276,21 +310,42 @@
                     foreach (var item in row.EnumerateArray())
                     {
                         lineupIndex++;
-                        var title = Txt(item.GetProperty("title"), ar);
                         @* As on the reference: on phones the second-to-last tile of the last row moves to the end at full width. *@
                         var wide = lineupIndex == lineupCount - 1 && span == "mz-lineup-third" ? " mz-lineup-wide" : "";
-                        <article class="mz-lineup-item @span@wide">
+                        var hasAlt = Has(item, "altSrc", out var altSrc);
+                        string name, title, price, href = null;
+                        if (Has(item, "productSku", out var skuValue))
+                        {
+                            if (!lineupCards.TryGetValue(skuValue.GetString(), out var card))
+                            {
+                                continue;
+                            }
+                            name = card.Name;
+                            title = lineupSpecs.GetValueOrDefault(skuValue.GetString(), "");
+                            price = card.ProductPrice.Price;
+                            href = "/" + card.SeName;
+                        }
+                        else
+                        {
+                            name = lineupName;
+                            title = Txt(item.GetProperty("title"), ar);
+                            price = item.GetProperty("price").GetString();
+                        }
+                        <a class="mz-lineup-item @span@wide@(hasAlt ? " mz-lineup-swap" : "")" href="@href">
                             <div class="mz-lineup-stage">
                                 <div class="mz-lineup-frame" style="aspect-ratio: @lineup.GetProperty("width") / @lineup.GetProperty("height")">
-                                    <img class="mz-lineup-alt" src="@item.GetProperty("altSrc").GetString()@(mv)" srcset="@item.GetProperty("altSrcset").GetString()"
-                                         sizes="(max-width: 1023px) 104px, 264px" alt="" loading="lazy" width="@lineup.GetProperty("width")" height="@lineup.GetProperty("height")" />
+                                    @if (hasAlt)
+                                    {
+                                        <img class="mz-lineup-alt" src="@altSrc.GetString()@(mv)" srcset="@item.GetProperty("altSrcset").GetString()"
+                                             sizes="(max-width: 1023px) 104px, 264px" alt="" loading="lazy" width="@lineup.GetProperty("width")" height="@lineup.GetProperty("height")" />
+                                    }
                                     <img class="mz-lineup-main" src="@item.GetProperty("src").GetString()@(mv)" srcset="@item.GetProperty("srcset").GetString()"
-                                         sizes="(max-width: 1023px) 104px, 264px" alt="@lineupName, @title" loading="lazy" width="@lineup.GetProperty("width")" height="@lineup.GetProperty("height")" />
+                                         sizes="(max-width: 1023px) 104px, 264px" alt="@name, @title" loading="lazy" width="@lineup.GetProperty("width")" height="@lineup.GetProperty("height")" />
                                 </div>
                             </div>
-                            <h3 class="mz-lineup-name">@lineupName</h3>
-                            <p class="mz-lineup-meta">@title<br /><span dir="ltr">@item.GetProperty("price").GetString()</span></p>
-                        </article>
+                            <h3 class="mz-lineup-name">@name</h3>
+                            <p class="mz-lineup-meta">@title<br /><span dir="ltr">@price</span></p>
+                        </a>
                     }
                 }
             </div>

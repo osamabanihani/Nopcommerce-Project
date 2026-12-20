@@ -3,6 +3,8 @@
 | Asset | Source and licence |
 |---|---|
 | Product images, hero, gallery, collection tiles, design close-ups, 3D stage photos | 12 photographs from Unsplash, [Unsplash License](https://unsplash.com/license) (free to use and modify, attribution not required). Listed below and in `store-data/photos.json` |
+| Cut-out packshots for the "Madar line" grid (`Content/lineup/`) | Made from seven of the same Unsplash photographs (retouched originals, makers' names already removed) by `tools/studio/cutout_packshots.py`; background removed with the U²-Net model |
+| U²-Net salient-object model (`u2net.onnx`, 176 MB) | Apache-2.0 ([xuebinqin/U-2-Net](https://github.com/xuebinqin/U-2-Net)); file as published by the rembg project, MD5 `60024c5c889badc19c04ad937298a77b`. Used offline on the build machine only; not in the repository or the delivery package |
 | Depth maps for the 3D stage | Drawn for this project (`tools/studio/build_photo_media.py`) |
 | Three.js r187 with its loaders, Draco and Basis decoders | MIT and Apache-2.0, `Content/vendor/three-r187/` (LICENSE and README files) |
 | Tenor Sans, EB Garamond, Noto Naskh Arabic, Tajawal | SIL Open Font License, `Content/fonts/OFL-*.txt` |

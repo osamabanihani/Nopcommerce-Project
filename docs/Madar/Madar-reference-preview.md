@@ -61,7 +61,7 @@ Uncertain or not observed: exact easing curves, the pinning distances in pixels,
 | Find your Madar (`#find-your-madar`) | removed from the site on 20 December 2026 at the owner's request | removed |
 | Design (`#ch-design`) | thumbnails `design/design-1–3@480.webp`; sequences `sequence-one/two/three/frames.vseq` decoded to 120 desktop frames (768×960) and 60 mobile frames (480×600) each; stills `sequence-*/beauty@768.webp` | 40-frame close-up sequences of Madar's photographs |
 | Craft film (`#ch-film`, reference only) | `videos/savoir-faire_landscape@1280.mp4` / `savoir-faire_portrait@960.mp4` with posters | section not shown |
-| Roadster line (`#ch-lineup`, reference only) | the seven packshots and their `_alt` versions, `.webp` in three widths; Cartier's variant names (with Arabic translations) and USD prices as reference text; no link, no cart, footnote "not sold by Madar" | section not shown |
+| Collection grid (`#ch-lineup`) | the seven Cartier packshots and their `_alt` versions, `.webp` in three widths; Cartier's variant names (with Arabic translations) and USD prices as reference text; no link, no cart, footnote "not sold by Madar" | "Madar line": seven Madar products named by SKU in `media.madar.json`; cut-out packshots of their Unsplash photographs (`Content/lineup/`); name, price and link from the live catalogue, size/case/dial line from `variants.json`; each tile links to its product page; no alternate-strap image, so no hover swap |
 | Collections, shop, concierge, offers, delivery, footer | **unchanged** Madar content | same |
 
 The sequence-to-story order was matched from the beauty stills:
@@ -155,6 +155,6 @@ Differences seen:
 | PayPal | offered as "PayPal Sandbox"; `usesandbox` = True; no payment attempted |
 | Errors and overflow | no page errors or 4xx responses; no horizontal overflow (mobile 0 px) |
 | Packaging | reference folder ignored by both repositories, skipped by mirror and package, asserted absent; no `.mp4`/`.vseq` tracked |
-| Roadster line grid (20 December) | 7 tiles in rows 2/2/3; tile 635 px tall at 1905 px wide, as on the reference; hover shows only the hovered tile's alternate strap and hides it on leave; phone 390 px: 2 columns, blue-dial tile last at full width; English LTR and dark mode readable; no errors, no failed requests, no overflow; not present with `?media=madar` |
+| Roadster line grid (20 December) | 7 tiles in rows 2/2/3; tile 635 px tall at 1905 px wide, as on the reference; hover shows only the hovered tile's alternate strap and hides it on leave; phone 390 px: 2 columns, blue-dial tile last at full width; English LTR and dark mode readable; no errors, no failed requests, no overflow; with `?media=madar` the Madar line shows 7 linked tiles (first opens `/madar-dress-06`), all 7 packshots load, no failed requests, no overflow at 1905 and 390 px |
 
 Not executed this time: a PayPal Sandbox payment (needs a buyer sign-in), real phones, Safari and Firefox, a screen reader. The delivery charge of 3 JOD below 100 JOD was verified earlier (order 12) and not repeated.

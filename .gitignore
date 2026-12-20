@@ -207,31 +207,11 @@ src/Presentation/Nop.Web/wwwroot/sitemaps/*
 !src/Presentation/Nop.Web/wwwroot/sitemaps/Index.htm
 src/packages/*
 src/Tests/Nop.Tests/Connections.resx
-# Madar private/local data
-*.bak
-*.mdf
-*.ldf
-*.zip
-*.env
-.env*
-ADMIN-DEMO.txt
-**/App_Data/Gmail/
-**/App_Data/DataProtectionKeys/
-**/App_Data/TempUploads/
-**/App_Data/Localization/
-**/App_Data/appsettings.json
-**/App_Data/plugins.json
-**/App_Data/appsettings.*.json
-!**/App_Data/appsettings.Madar.example.json
-# Upstream automation is not configured for this educational repository
-.github/workflows/
-
-# Required upstream globalization distribution
-!src/Presentation/Nop.Web/wwwroot/lib_npm/cldr-data/main/main.zip
-
 # Local-only reference media (Cartier Roadster). No publication rights: never commit, package or deploy.
 src/Presentation/Nop.Web/Themes/Madar/Content/reference-local/
 *.vseq
 # Reference 3D files (Cartier Roadster) never leave this machine
 *.glb
 *.ktx2
+# Mask previews from tools/studio/cutout_packshots.py
+store-data/cutouts/

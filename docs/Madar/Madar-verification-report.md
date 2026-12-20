@@ -33,6 +33,13 @@ Local store, Chromium (Playwright), SQL Server, Ollama `embeddinggemma:300m`.
 
 The local-only Cartier Roadster model section was tested on its own: assembly of all straps and materials, hands and date, drag, touch, keyboard, reset, pause, reduced motion, rapid choices, resize, off-screen suspension, no-WebGL and lost-context fallbacks, English and Arabic, light and dark, separation from the Madar profile, and a store smoke test (product, search, cart with MADAR10, wishlist, comparison, login). All passed; details and limits in [Madar-reference-model.md](Madar-reference-model.md).
 
+## Collection grid (20 December 2026)
+
+- Reference profile: the Cartier packshot grid (7 tiles, rows 2/2/3) with the hover strap reveal; no links or cart.
+- Madar profile: "Madar line" with seven cut-out Madar watches; names, prices and links from the catalogue; tiles open the product pages.
+- Both: desktop 1905 and 1440 px, phone 390 px; no errors, no failed requests, no horizontal overflow.
+- Cut-outs are automatic (U²-Net) with three manual fixes recorded in the script: a backdrop streak beside watch 102, the cloth under watch 37's strap, and watch 31 turned upright.
+
 ## Historical, not repeated
 PayPal Sandbox capture (order #7); CliQ order #11.
 
