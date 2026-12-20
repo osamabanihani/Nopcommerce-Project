@@ -27,7 +27,7 @@ Deliberate differences:
 ## 3D and images
 - The "Find your Madar" configurator (photo relief in 3D) was removed from the whole site at the owner's request on 20 December 2026: its home-page section, its header link and its scripts. Its files are kept in `backups-20261219-1931/finder-removed-20261220/`. The published site has no real-time 3D now; the only 3D is the local-only reference model ([docs/Madar/Madar-reference-model.md](Madar-reference-model.md)).
 - The design chapters scrub 40-frame close-ups cut from the same photographs.
-- 12 photographs serve 60 watches: five watches share each photograph and differ in case size. Product pages say the photo shows a similar watch by another maker, not the item sold.
+- Every one of the 60 watches has its own photograph; its specifications (case finish, dial, strap) are written from that photograph. Product pages say the photo shows a similar watch by another maker, not the item sold.
 
 ## Database changes made by `Apply-MadarCatalog.ps1`
 Product text, slugs (old ones redirect), pictures, five filterable specifications, collection text and images, two topics, JOD format, picture sizes (800 px thumbnails, 1600 px product pages, JPEG quality 90), and nopCommerce's two sample air shipping methods hidden through shipping restrictions (undo in Admin > Configuration > Shipping > Restrictions). Customers, orders, carts, wishlists and plugin settings are not touched.

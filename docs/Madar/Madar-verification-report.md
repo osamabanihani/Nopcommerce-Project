@@ -50,7 +50,14 @@ Real microphone; text-to-speech playback in either language; real email delivery
 - Arabic spoken replies need `piper-tts`, which is not installed on this machine.
 - Specifications, prices and stock are illustrative; no certification, warranty or water resistance is claimed.
 - The assignment document was not available.
-- Product and site photographs show watches by other makers (Unsplash licence, makers' names removed) and are labelled as illustrations; 12 photographs cover 60 watches, so watches in the same group look alike and differ only by stated size.
+- Product and site photographs show watches by other makers (Unsplash licence, makers' names removed) and are labelled as illustrations; each of the 60 watches has its own photograph (60 distinct images, checked by hash in the database on 20 December 2026).
 - Logo removal is a local retouch: the patched areas are smoother than the dial around them under close inspection. Two candidate photographs were dropped because their logos could not be removed cleanly.
 - Photos 37 and 21 are cut from about 1450 px of their originals and enlarged to 2000 px; photo 16's source holds little more detail than its 1800 px version. The other nine are cut from 2150 to 3560 px.
 - The "Find your Madar" section with its photo-relief 3D was removed on 20 December 2026; the published site has no real-time 3D.
+
+## One photograph per product (20 December 2026)
+
+- 48 more Unsplash photographs were added so every product has its own (60 in all); the makers' names were removed and checked one by one in before/after close-ups.
+- `tools/studio/build_catalog.py` assigns one photograph per product and writes the case finish, dial and strap from it. The seven products on the homepage grid keep the photographs their cut-outs were made from.
+- Database (after a verified backup, `MadarAutoStore-before-unique-photos.bak`): 60 products, 60 distinct picture hashes, picture file names changed to `-p2` so thumbnails are regenerated and browser caches are bypassed. Orders: 16, unchanged.
+- Browser check at 1440 px: the four collection pages, the Madar homepage and a product page: every product image distinct, no broken images, no console errors, no failed requests, no horizontal overflow. Product page specifications match the photograph (e.g. MAD-WATCH-048: blue dial, steel mesh strap).

@@ -86,7 +86,7 @@ def save_webp(image, path, size=None, quality=82):
 def main():
     full = {}
     (SRC / "full").mkdir(exist_ok=True)
-    for photo in PHOTOS:
+    for photo in [p for p in PHOTOS if "dial" in p]:  # catalogue-only photographs have no dial box
         key = photo["id"]
         full[key] = full_photo(key)
         full[key].save(SRC / "full" / f"{key}.jpg", quality=92)

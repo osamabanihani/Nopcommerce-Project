@@ -16,10 +16,14 @@ FINISH = {
     "gold": ("Gold-tone finish", "بلون ذهبي"),
     "rose": ("Rose-gold-tone finish", "بلون ذهبي وردي"),
     "black": ("Black finish", "أسود"),
+    "two-tone": ("Two-tone steel and gold finish", "ثنائي اللون (فولاذي وذهبي)"),
 }
 DIAL = {
     "white": ("White", "أبيض"), "silver": ("Silver", "فضي"), "black": ("Black", "أسود"),
     "green": ("Green", "أخضر"), "brown": ("Brown", "بني"),
+    "blue": ("Blue", "أزرق"), "grey": ("Grey", "رمادي"), "cream": ("Cream", "كريمي"),
+    "champagne": ("Champagne", "شمبانيا"), "purple": ("Purple", "بنفسجي"), "turquoise": ("Turquoise", "فيروزي"),
+    "skeleton": ("Open skeleton", "مفرّغ يُظهر الحركة"),
 }
 STRAP = {
     "bracelet": ("Steel-link bracelet", "سوار معدني بحلقات"),
@@ -30,6 +34,13 @@ STRAP = {
     "leather-black": ("Black leather strap", "سوار جلد أسود"),
     "leather-tan": ("Tan leather strap", "سوار جلد عسلي"),
     "leather-white": ("White leather strap", "سوار جلد أبيض"),
+    "leather-red": ("Red-brown leather strap", "سوار جلد بني محمر"),
+    "bracelet-two-tone": ("Two-tone link bracelet", "سوار حلقات ثنائي اللون"),
+    "bracelet-blue": ("Blue link bracelet", "سوار حلقات أزرق"),
+    "mesh-gold": ("Gold-tone mesh strap", "سوار شبكي بلون ذهبي"),
+    "mesh-black": ("Black mesh strap", "سوار شبكي أسود"),
+    "rubber-black": ("Black rubber strap", "سوار مطاطي أسود"),
+    "fabric": ("Fabric strap", "سوار قماشي"),
 }
 MOVEMENT = {"automatic": ("Automatic (illustrative)", "أوتوماتيكية (توضيحية)"),
             "quartz": ("Quartz (illustrative)", "كوارتز (توضيحية)")}
@@ -38,7 +49,10 @@ def article(phrase):
     return ("an " if phrase[0].lower() in "aeiou" else "a ") + phrase.lower()
 
 
-# Each collection uses three photographs (store-data/photos.json); five watches share a photograph and differ in case size.
+# Each collection has fifteen photographs (store-data/photos.json): every product has its own.
+# The products on the homepage grid keep the photographs their cut-outs were made from.
+FIXED = {"MAD-WATCH-001": "37", "MAD-WATCH-026": "10", "MAD-WATCH-031": "40", "MAD-WATCH-036": "102",
+         "MAD-WATCH-041": "110", "MAD-WATCH-051": "21", "MAD-WATCH-056": "31"}
 COLLECTIONS = {
     "classic-watches": ("classic", "automatic", "Classic", "الكلاسيكية", [36, 38, 39, 40, 41]),
     "automatic-watches": ("automatic", "automatic", "Automatic", "الأوتوماتيكية", [38, 39, 40, 41, 42]),
@@ -58,15 +72,16 @@ NOTE_AR = ("كتالوج تعليمي. الصورة لساعة مشابهة من
 def main():
     data = json.loads(CATALOG.read_text(encoding="utf-8-sig"))
     variants, seen, counters = [], set(), {}
+    pool = {c: [p for p in PHOTOS if p["collection"] == c and p["id"] not in FIXED.values()] for c in COLLECTIONS}
     for index, product in enumerate(data["products"], 1):
         category = product["category"]
         style, movement, label, label_ar, sizes = COLLECTIONS[category]
         n = counters.get(category, 0)
         counters[category] = n + 1
-        photo = [p for p in PHOTOS if p["collection"] == category][n // 5]
+        photo = next(p for p in PHOTOS if p["id"] == FIXED[product["sku"]]) if product["sku"] in FIXED else pool[category].pop(0)
         size = sizes[n % 5]
         finish, dial, strap = photo["finish"], photo["dialColour"], photo["strap"]
-        key = (category, photo["id"], size)
+        key = photo["id"]
         assert key not in seen, key
         seen.add(key)
         dial_en, dial_ar = DIAL[dial]
@@ -92,7 +107,7 @@ def main():
         shutil.copyfile(ROOT / "store-data" / "photos-src" / "clean" / f"{photo['id']}.jpg", IMAGES / f"watch-{index:03d}.jpg")
         variants.append({"index": index, "sku": product["sku"], "category": category, "style": style, "size": size,
                          "finish": finish, "dial": dial, "strap": strap, "photo": photo["id"]})
-    assert len(variants) == 60 and all(v == 15 for v in counters.values())
+    assert len(variants) == 60 and all(v == 15 for v in counters.values()) and not any(pool.values())
     CATALOG.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     VARIANTS.parent.mkdir(parents=True, exist_ok=True)
     VARIANTS.write_text(json.dumps(variants, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

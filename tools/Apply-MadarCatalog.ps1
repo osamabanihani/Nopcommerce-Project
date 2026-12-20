@@ -83,7 +83,8 @@ try {
         $number = $item.sku.Substring($item.sku.Length - 3)
         $pictureId = [int](Scalar 'SELECT TOP 1 PictureId FROM Product_Picture_Mapping WHERE ProductId=@id ORDER BY DisplayOrder, Id' @{ id = $productId })
         if (!$pictureId) { throw "Product $($item.sku) has no picture mapping." }
-        SetPicture $pictureId (Join-Path $root "store-data/images/watch-$number.jpg") 'image/jpeg' $slug "$($item.nameAr) | $($item.name)"
+        # "-p2": a new picture file name, so thumbnails are regenerated and browsers do not show cached copies of the old photograph
+        SetPicture $pictureId (Join-Path $root "store-data/images/watch-$number.jpg") 'image/jpeg' "$slug-p2" "$($item.nameAr) | $($item.name)"
 
         $null = Query 'DELETE m FROM Product_SpecificationAttribute_Mapping m JOIN SpecificationAttributeOption o ON o.Id=m.SpecificationAttributeOptionId WHERE m.ProductId=@id AND o.SpecificationAttributeId IN (SELECT Id FROM SpecificationAttribute WHERE Name IN (N''Case diameter'',N''Case finish'',N''Dial colour'',N''Strap'',N''Movement''))' @{ id = $productId }
         $position = 0
