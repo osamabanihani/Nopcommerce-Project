@@ -383,11 +383,12 @@
 
     <section class="mz-offers" id="madar-offers">
         <h2 class="mz-label">@(ar ? "العروض" : "Offers")</h2>
+        <p class="mz-offers-lead">@(ar ? "انسخ أحد الكودين وأدخله في سلة التسوق قبل الدفع." : "Copy one of the codes and enter it in your cart before checkout.")</p>
         <div>
             <button class="madar-copy-code" data-code="MADAR10" type="button"><strong>@(ar ? "خصم 10٪" : "10% off")</strong><span>MADAR10</span><em>@(ar ? "انسخ الكود" : "Copy code")</em></button>
             <button class="madar-copy-code" data-code="MADAR5" type="button"><strong>@(ar ? "خصم 5 دنانير" : "5 JOD off")</strong><span>MADAR5</span><em>@(ar ? "انسخ الكود" : "Copy code")</em></button>
         </div>
-        <p>@(ar ? "لا يُجمع الكودان؛ يُطبّق الخصم الأكبر." : "The codes do not stack; the larger discount applies.")</p>
+        <p class="mz-offers-note">@(ar ? "لا يُجمع الكودان؛ يُطبّق الخصم الأكبر." : "The codes do not stack; the larger discount applies.")</p>
         <p id="madar-copy-status" class="madar-sr-only" aria-live="polite"></p>
     </section>
 

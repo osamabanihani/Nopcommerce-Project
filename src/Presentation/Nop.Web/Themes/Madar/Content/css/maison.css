@@ -281,15 +281,21 @@ body .mz-shop .item-grid .item-box:nth-child(-n+2) { grid-column: span 3; }
 .mz-concierge { margin-top: clamp(72px, 10vw, 132px); padding: clamp(64px, 9vw, 110px) 20px; background: var(--mz-surface); text-align: center; }
 .mz-concierge h2 { margin: 0 0 14px; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.5; text-transform: uppercase; }
 .mz-concierge p { max-width: 52ch; margin: 0 auto 28px; }
-.mz-offers { padding: 0 var(--mz-gutter) 72px; text-align: center; }
-.mz-offers .mz-label { text-align: center; padding-bottom: 24px; }
-.mz-offers > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-body .madar-copy-code { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 250px; padding: 26px 20px; border: 1px solid var(--mz-line); background: transparent; color: var(--mz-ink); cursor: pointer; }
-body .madar-copy-code:hover { border-color: var(--mz-ink); }
-.madar-copy-code strong { font: 400 26px var(--mz-serif); }
-.madar-copy-code span { font: 13px var(--mz-sans); letter-spacing: .12em; direction: ltr; }
-.madar-copy-code em { margin-top: 8px; font: normal var(--mz-label) var(--mz-sans); text-transform: uppercase; letter-spacing: var(--mz-track); border-bottom: 1px solid currentColor; }
-.mz-offers > p { margin: 18px 0 0; color: var(--mz-muted); font-size: 15px; }
+.mz-offers { padding: 0 var(--mz-gutter) clamp(80px, 9vw, 120px); text-align: center; }
+.mz-offers .mz-label { text-align: center; padding-bottom: 18px; }
+.mz-offers-lead { margin: 0 auto 40px; max-width: 34em; font: 400 clamp(20px, 2vw, 26px)/1.45 var(--mz-serif); color: var(--mz-ink); }
+.mz-offers > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1040px; margin: 0 auto; }
+body .madar-copy-code { display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0; padding: clamp(40px, 5vw, 64px) 24px; border: 1px solid var(--mz-line); background: var(--mz-surface-deep); color: var(--mz-ink); cursor: pointer; transition: border-color .25s ease, transform .25s ease; }
+body .madar-copy-code:hover { border-color: var(--mz-accent); transform: translateY(-2px); }
+body .madar-copy-code:focus-visible { outline: 2px solid var(--mz-accent); outline-offset: 3px; }
+.madar-copy-code strong { font: 400 clamp(40px, 5vw, 64px)/1.05 var(--mz-serif); }
+.madar-copy-code span { padding: 10px 22px; border: 1.5px dashed currentColor; font: 600 clamp(18px, 1.6vw, 22px) var(--mz-sans); letter-spacing: .18em; direction: ltr; }
+.madar-copy-code em { margin-top: 6px; padding: 13px 30px; min-height: 48px; box-sizing: border-box; background: var(--mz-accent); color: #fff; font: normal 600 15px var(--mz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.mz-offers-note { margin: 28px 0 0; color: var(--mz-ink); font-size: 17px; }
+@media (max-width: 640px) {
+  .mz-offers > div { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { body .madar-copy-code { transition: none; } body .madar-copy-code:hover { transform: none; } }
 .mz-services { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--mz-line); }
 .mz-services > div { padding: 40px var(--mz-gutter); text-align: center; }
 .mz-services h2 { margin: 0 0 8px; font-size: var(--mz-label); text-transform: uppercase; }
